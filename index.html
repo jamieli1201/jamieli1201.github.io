@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamie Li | Economics, risk and fraud analytics</title>
+<meta name="description" content="Jamie Li is an economics senior at the University of Michigan (May 2027) and former Financial Risk & Fraud intern at Tencent, working on credit and fraud risk analysis in R and Excel.">
+<link rel="canonical" href="https://jamieli1201.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jamie Li | Economics, risk and fraud analytics">
+<meta property="og:description" content="Economics senior at the University of Michigan. Former Financial Risk & Fraud intern at Tencent. Looking for full-time analyst roles starting in 2027.">
+<meta property="og:url" content="https://jamieli1201.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F4E79'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='%23F3F5F7'%3EJL%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jamie Li",
+  "alternateName": "Qingzhi Li",
+  "url": "https://jamieli1201.github.io/",
+  "email": "mailto:jamieli1201@icloud.com",
+  "jobTitle": "Economics student",
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "University of Michigan"},
+    {"@type": "CollegeOrUniversity", "name": "University of Pittsburgh"}
+  ],
+  "address": {"@type": "PostalAddress", "addressLocality": "Ann Arbor", "addressRegion": "MI", "addressCountry": "US"},
+  "knowsAbout": ["Fraud analytics", "Credit risk", "Econometrics", "R", "Data analysis"],
+  "knowsLanguage": ["English", "Mandarin Chinese"],
+  "sameAs": [
+    "https://www.linkedin.com/in/jamieli1201",
+    "https://github.com/jamieli1201"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F5F7;
+    --surface: #FFFFFF;
+    --ink: #14212E;
+    --muted: #5B6B7A;
+    --rule: #D5DCE3;
+    --steel: #1F4E79;
+    --steel-soft: #DCE6F0;
+    --risk: #C0392B;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--steel); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--steel);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  .site-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 26px 0 0;
+  }
+  .wordmark {
+    font-family: var(--serif); font-weight: 600; font-size: 19px;
+    color: var(--ink); text-decoration: none;
+  }
+  .site-nav { display: flex; gap: 22px; font-size: 15px; }
+  .site-nav a { color: var(--muted); text-decoration: none; }
+  .site-nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding: 72px 0 80px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(44px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+  }
+  .lede { font-size: 20px; line-height: 1.55; margin: 0 0 14px; max-width: 34em; }
+  .status { color: var(--muted); margin: 0 0 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 6px;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    border: 1.5px solid var(--steel);
+  }
+  .btn-primary { background: var(--steel); color: #fff; }
+  .btn-primary:hover { background: #173D60; border-color: #173D60; }
+  .btn-quiet { color: var(--steel); background: transparent; }
+  .btn-quiet:hover { background: var(--steel-soft); }
+
+  /* Hero chart */
+  .curve {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 22px 22px 18px;
+    margin: 0;
+  }
+  .curve svg { display: block; width: 100%; height: auto; }
+  .curve figcaption { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
+  .curve figcaption strong { color: var(--ink); font-weight: 600; }
+  .axis { stroke: var(--rule); stroke-width: 1; }
+  .tick { fill: var(--muted); font: 12px var(--sans); }
+  .axis-title { fill: var(--muted); font: 500 12.5px var(--sans); }
+  .line {
+    fill: none; stroke: var(--steel); stroke-width: 2.75;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw 1.6s cubic-bezier(.4,0,.2,1) .25s forwards;
+  }
+  .pt { fill: var(--steel); opacity: 0; animation: appear .3s ease 1.6s forwards; }
+  .pick { fill: var(--risk); opacity: 0; animation: appear .35s ease 1.85s forwards; }
+  .pick-label { fill: var(--ink); font: 600 13px var(--sans); opacity: 0; animation: appear .35s ease 1.95s forwards; }
+  .pick-sub { fill: var(--muted); font: 12.5px var(--sans); opacity: 0; animation: appear .35s ease 1.95s forwards; }
+  .leader { stroke: var(--risk); stroke-width: 1; opacity: 0; animation: appear .35s ease 1.85s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .line { animation: none; stroke-dashoffset: 0; }
+    .pt, .pick, .pick-label, .pick-sub, .leader { animation: none; opacity: 1; }
+  }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 30px; line-height: 1.2; margin: 0 0 30px;
+  }
+  .two-col { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .two-col h2 { margin: 0; }
+
+  /* Experience timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 20px;
+    padding: 0 0 30px;
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .when { color: var(--muted); font-size: 15px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .role { font-weight: 600; margin: 0; }
+  .org { color: var(--muted); margin: 0 0 6px; }
+  .what { margin: 0; max-width: 40em; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .project { padding: 26px 0; border-top: 1px solid var(--rule); }
+  .project:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+  .project h3 { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.3; margin: 0 0 8px; }
+  .project h3 a { color: var(--ink); text-decoration: none; }
+  .project h3 a:hover { color: var(--steel); text-decoration: underline; }
+  .finding { margin: 0 0 10px; }
+  .figure-stat { font-family: var(--serif); font-weight: 600; color: var(--steel); }
+  .meta { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+  /* Education + skills */
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .facts h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+  .facts p { margin: 0; color: var(--muted); }
+
+  /* Footer */
+  .site-foot { padding: 56px 0 64px; border-top: 1px solid var(--rule); }
+  .site-foot h2 { margin-bottom: 12px; }
+  .site-foot p { margin: 0 0 22px; max-width: 36em; }
+  .small { color: var(--muted); font-size: 14px; margin-top: 40px !important; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 56px; }
+    .two-col { grid-template-columns: 1fr; gap: 24px; }
+    .projects, .facts { grid-template-columns: 1fr; }
+    .project:nth-child(2) { border-top: 1px solid var(--rule); padding-top: 26px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .site-nav { gap: 14px; font-size: 14px; }
+    .site-nav .nav-optional { display: none; }
+    .lede { font-size: 18px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="wordmark" href="/">Jamie Li</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-optional" href="#experience">Experience</a>
+      <a class="nav-optional" href="#projects">Projects</a>
+      <a href="https://www.linkedin.com/in/jamieli1201">LinkedIn</a>
+      <a href="https://github.com/jamieli1201">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Jamie Li</h1>
+        <p class="lede">I'm an economics senior at the University of Michigan. I work on credit and fraud risk: finding where losses concentrate, and testing rules that stop fraud without turning away good customers.</p>
+        <p class="status">Ann Arbor, MI. Looking for full-time analyst roles starting in 2027.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201">View LinkedIn</a>
+          <a class="btn btn-quiet" href="mailto:jamieli1201@icloud.com">Email me</a>
+        </div>
+      </div>
+
+      <figure class="curve">
+        <svg viewBox="0 0 440 300" role="img" aria-labelledby="curve-title curve-desc">
+          <title id="curve-title">Fraud caught versus good customers flagged</title>
+          <desc id="curve-desc">As the risk score threshold rises, fewer legitimate applications are flagged. At a score of 4 or more, 77 percent of fraud is caught while 0.16 percent of legitimate applications are flagged.</desc>
+          <!-- plot area: x 52..420 (0..20%), y 24..252 (100%..0%) -->
+          <line class="axis" x1="52" y1="252" x2="420" y2="252"/>
+          <line class="axis" x1="52" y1="24" x2="52" y2="252"/>
+          <line class="axis" x1="52" y1="138" x2="420" y2="138" stroke-dasharray="2 4"/>
+          <line class="axis" x1="52" y1="24" x2="420" y2="24" stroke-dasharray="2 4"/>
+          <text class="tick" x="44" y="256" text-anchor="end">0%</text>
+          <text class="tick" x="44" y="142" text-anchor="end">50%</text>
+          <text class="tick" x="44" y="28" text-anchor="end">100%</text>
+          <text class="tick" x="52" y="270" text-anchor="middle">0%</text>
+          <text class="tick" x="144" y="270" text-anchor="middle">5%</text>
+          <text class="tick" x="236" y="270" text-anchor="middle">10%</text>
+          <text class="tick" x="328" y="270" text-anchor="middle">15%</text>
+          <text class="tick" x="420" y="270" text-anchor="middle">20%</text>
+          <text class="axis-title" x="236" y="292" text-anchor="middle">Legitimate applications flagged</text>
+          <text class="axis-title" x="14" y="138" text-anchor="middle" transform="rotate(-90 14 138)">Fraud caught</text>
+          <path class="line" pathLength="1"
+                d="M52,230.7 L52,181.3 L52,154.4 L52,103.1 L52.6,92.6 L54.9,76.9 L81.2,66.4 L143.3,52.8 L379.3,40.0"/>
+          <circle class="pt" cx="81.2" cy="66.4" r="3.5"/>
+          <circle class="pt" cx="143.3" cy="52.8" r="3.5"/>
+          <circle class="pt" cx="379.3" cy="40.0" r="3.5"/>
+          <circle class="pt" cx="52.6" cy="92.6" r="3.5"/>
+          <circle class="pt" cx="52" cy="103.1" r="3.5"/>
+          <circle class="pick" cx="54.9" cy="76.9" r="6"/>
+          <line class="leader" x1="61" y1="80" x2="150" y2="112"/>
+          <text class="pick-label" x="154" y="114">Score ≥ 4</text>
+          <text class="pick-sub" x="154" y="131">77% of fraud caught,</text>
+          <text class="pick-sub" x="154" y="147">0.16% of good customers flagged</text>
+        </svg>
+        <figcaption><strong>From my fraud rule backtest.</strong> Each point is a risk score threshold. Raising it flags fewer good customers but lets more fraud through. Synthetic data. <a href="https://github.com/jamieli1201/fraud-rule-backtesting">See the analysis</a></figcaption>
+      </figure>
+    </div>
+
+    <section id="experience" class="two-col" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="timeline" reversed>
+        <li>
+          <div class="when">May – Aug 2026</div>
+          <div>
+            <p class="role">Security Strategy Intern, Financial Risk &amp; Fraud</p>
+            <p class="org">Tencent, Shenzhen</p>
+            <p class="what">Consumer-loan risk and fraud analysis. I traced higher risk among new borrowers to one acquisition channel, reviewed clusters of linked applications that existing rules didn't fully catch, backtested candidate fraud rules, and tested the team's early AI agents for risk analysis.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Jan – Jun 2025</div>
+          <div>
+            <p class="role">Economic Data Research Assistant</p>
+            <p class="org">Carnegie Mellon University</p>
+            <p class="what">Built a county-level employment dataset with SQL and R for a faculty-led study of job recovery after the pandemic, and produced the charts and research memo.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Feb – Apr 2025</div>
+          <div>
+            <p class="role">Undergraduate Research Assistant</p>
+            <p class="org">University of Pittsburgh, Department of Economics</p>
+            <p class="what">Ran sentiment analysis, a two-sample KS test, and regressions in R on comments from about 400 BBC breaking-news videos.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Sep 2023 – Apr 2025</div>
+          <div>
+            <p class="role">IT Consultant</p>
+            <p class="org">University of Pittsburgh</p>
+            <p class="what">Handled daily support tickets for about 150 faculty and staff, and tracked and audited hardware inventory for the team.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3><a href="https://github.com/jamieli1201/fraud-rule-backtesting">Fraud rule backtesting</a></h3>
+          <p class="finding">Finds the riskiest acquisition channel, spots linked applications on shared devices, and scores six candidate rules on fraud caught versus good customers flagged. A combined score catches <span class="figure-stat">77%</span> of fraud while flagging about 1 in 600 good applicants.</p>
+          <p class="meta">R, synthetic loan applications</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/jamieli1201/credit-card-application-risk">What drives credit card approval?</a></h3>
+          <p class="finding">Logistic regression on 1,319 real applications. One more derogatory report cuts the odds of approval by about 79%. Held-out AUC <span class="figure-stat">0.84</span>, with two leaking variables removed.</p>
+          <p class="meta">R, CreditCard data from the AER package</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/jamieli1201/us-employment-recovery">Job losses and recovery after the Great Recession</a></h3>
+          <p class="finding">Peak, trough, and recovery time for 16 U.S. industries. Total payrolls took <span class="figure-stat">76 months</span> to recover, while construction and durable goods were still 14% below peak at the end of 2015.</p>
+          <p class="meta">R, BLS Current Employment Statistics</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/jamieli1201/growth-convergence">Do poorer countries grow faster?</a></h3>
+          <p class="finding">Cross-country growth regressions for 111 countries, 1970–2014. No catch-up on its own, but after controlling for investment, population growth, and schooling, poorer countries converge at about <span class="figure-stat">1.4%</span> a year.</p>
+          <p class="meta">R, Penn World Table 9.1</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="edu-h" class="two-col">
+      <h2 id="edu-h">Education and skills</h2>
+      <div class="facts">
+        <div>
+          <h3>University of Michigan</h3>
+          <p>B.A. in Economics, expected May 2027. Coursework in econometrics, statistics and data analysis, monetary and fiscal policy, and programming in R and C++.</p>
+        </div>
+        <div>
+          <h3>University of Pittsburgh</h3>
+          <p>Economics and philosophy coursework, 2023–2025, before transferring to Michigan. Dean's List.</p>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <p>R and Excel every day. SQL and Python when the work needs them. AI tools like Claude Code and Codex, with the output checked before I rely on it.</p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <p>English and Mandarin Chinese (native).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <h2>Get in touch</h2>
+    <p>I'm looking for full-time analyst roles in risk, finance, and consulting starting in 2027. If you work in these areas, I'd be happy to connect.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:jamieli1201@icloud.com">jamieli1201@icloud.com</a>
+      <a class="btn btn-quiet" href="https://www.linkedin.com/in/jamieli1201">LinkedIn</a>
+      <a class="btn btn-quiet" href="https://github.com/jamieli1201">GitHub</a>
+    </div>
+    <p class="small">© 2026 Jamie Li</p>
+  </footer>
+
+</div>
+</body>
+</html>
