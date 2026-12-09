@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos | Jamie Li</title>
+<meta name="description" content="Landscape and wildlife photos by Jamie Li, from Sleeping Bear Dunes and the Upper Peninsula to Yosemite and Michigan parks.">
+<link rel="canonical" href="https://jamieli1201.github.io/photos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photos | Jamie Li">
+<meta property="og:description" content="Landscape and wildlife photos, oldest first.">
+<meta property="og:url" content="https://jamieli1201.github.io/photos.html">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="google-site-verification" content="RV7K8LGI9V2WpwhDVYkM0YOiB_CUw6L2rPK7NyUgmHU" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5D8A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23FFFFFF'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #F6F8FA;
+    --ink: #1A2330;
+    --ink-2: #4A5868;
+    --muted: #7B8794;
+    --rule: #E8ECF0;
+    --accent: #2F5D8A;
+    --accent-soft: #EDF3F9;
+    --risk: #C2453A;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  .site-head .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+  .brand { font: 500 19px/1 var(--serif); color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .site-nav { display: flex; gap: 28px; font-size: 15px; }
+  .site-nav a { color: var(--ink-2); }
+  .site-nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 56px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .hero h1 {
+    font: 500 clamp(48px, 6vw, 72px)/1.02 var(--serif);
+    letter-spacing: -0.02em; margin: 0 0 24px;
+  }
+  .lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); margin: 0 0 16px; max-width: 30em; }
+  .status { font-size: 15px; color: var(--muted); margin: 0 0 32px; }
+  .status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3BA776; margin-right: 8px; vertical-align: 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px;
+    font-size: 15px; font-weight: 500; border: 1px solid var(--rule);
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #274F76; border-color: #274F76; }
+  .btn-secondary { background: var(--bg); color: var(--ink); }
+  .btn-secondary:hover { border-color: #C9D2DC; background: var(--bg-soft); }
+
+  /* Demo card */
+  .demo { margin: 0; background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; box-shadow: 0 1px 2px rgba(26, 35, 48, .04), 0 12px 32px -18px rgba(26, 35, 48, .16); }
+  .demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .demo h2 { font: 500 18px/1.3 var(--serif); margin: 0; }
+  .demo .src { font-size: 13px; color: var(--muted); }
+  .demo svg.plot { display: block; width: 100%; height: auto; margin: 8px 0 4px; overflow: visible; }
+  .axis { stroke: #D5DCE3; stroke-width: 1; }
+  .grid { stroke: #F0F3F6; stroke-width: 1; }
+  .tick { fill: var(--muted); font: 11.5px var(--sans); }
+  .axis-title { fill: var(--muted); font: 12px var(--sans); }
+  .line {
+    fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.4, 0, .2, 1) .15s forwards;
+  }
+  .pt { fill: var(--bg); stroke: var(--accent); stroke-width: 1.75; opacity: 0; animation: appear .3s ease 1.4s forwards; }
+  .sel-ring { fill: var(--risk); opacity: .14; }
+  .sel { fill: var(--risk); }
+  .sel-group { opacity: 0; animation: appear .3s ease 1.55s forwards; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+
+  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 16px; }
+  .readout div { background: var(--bg-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .readout dt { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-bottom: 4px; }
+  .readout dd { margin: 0; font: 500 23px/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+  .readout .caught dd { color: var(--accent); }
+  .readout .flagged dd { color: var(--risk); }
+
+  .slider-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+  .slider-row label { font-size: 14px; color: var(--ink-2); }
+  .slider-row output { font-size: 14px; font-weight: 600; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #DCE3EA; }
+  input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #DCE3EA; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 1px 3px rgba(26, 35, 48, .2); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 1px 3px rgba(26, 35, 48, .2); }
+  .demo-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line { animation: none; stroke-dashoffset: 0; }
+    .pt, .sel-group { animation: none; opacity: 1; }
+    .sel-group, .btn, .shot { transition: none; }
+  }
+
+  /* Sections */
+  .section { padding: 88px 0; border-top: 1px solid var(--rule); }
+  .section.soft { background: var(--bg-soft); border-top: 0; }
+  .section h2 { font: 500 34px/1.15 var(--serif); letter-spacing: -0.015em; margin: 0 0 44px; }
+
+  /* Experience */
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .jobs > li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; padding: 0 0 40px; }
+  .jobs > li:last-child { padding-bottom: 0; }
+  .when { font-size: 15px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .role { font-size: 18px; font-weight: 600; margin: 0; }
+  .org { color: var(--accent); margin: 2px 0 8px; }
+  .what { margin: 0; color: var(--ink-2); max-width: 42em; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 44px; }
+  .project { display: flex; flex-direction: column; }
+  .shot { display: block; aspect-ratio: 16 / 10; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-bottom: 20px; transition: border-color .15s ease; }
+  .shot:hover { border-color: #C9D2DC; }
+  .shot img { width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; }
+  .project h3 { font: 500 22px/1.3 var(--serif); margin: 0 0 8px; }
+  .project h3 a { color: var(--ink); }
+  .project h3 a:hover { color: var(--accent); text-decoration: none; }
+  .finding { margin: 0 0 12px; color: var(--ink-2); }
+  .meta { margin-top: auto; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+  .meta a { font-weight: 500; white-space: nowrap; }
+
+  /* Education */
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .facts h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  .facts p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
+  /* Contact */
+  .contact .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .contact h2 { margin-bottom: 10px; }
+  .contact p { margin: 0; color: var(--ink-2); max-width: 32em; }
+  .site-foot .wrap { padding-top: 28px; padding-bottom: 36px; font-size: 14px; color: var(--muted); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding: 32px 0 72px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact .wrap { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 680px) {
+    .projects { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+    .section h2 { font-size: 30px; margin-bottom: 32px; }
+    .jobs > li { grid-template-columns: 1fr; gap: 2px; padding-bottom: 32px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .site-nav { gap: 18px; font-size: 14px; }
+    .site-nav .nav-optional { display: none; }
+    .lede { font-size: 18px; }
+    .demo { padding: 18px 16px 16px; }
+    .demo-head { display: block; }
+    .readout { gap: 6px; }
+    .readout dd { font-size: 20px; }
+    .facts { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* Photo gallery */
+  .site-nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+  .gal-head { padding: 40px 0 8px; }
+  .gal-head h1 { font: 500 clamp(36px, 4.6vw, 48px)/1.1 var(--serif); letter-spacing: -0.015em; margin: 0 0 10px; }
+  .gal-head p { margin: 0; color: var(--ink-2); max-width: 40em; }
+  .trip { padding: 40px 0 8px; }
+  .trip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 28px; }
+  .trip-head h2 { font: 500 24px/1.25 var(--serif); margin: 0; }
+  .trip-head span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .feed { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .card { margin: 0; width: 100%; max-width: 880px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .card.tall { max-width: 560px; }
+  .card button { display: block; width: 100%; padding: 0; border: 0; background: var(--bg-soft); cursor: zoom-in; }
+  .card img { display: block; width: 100%; height: auto; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; }
+  .bar .l, .bar .r { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .bar .r { align-items: flex-end; text-align: right; padding-left: 16px; border-left: 1px solid var(--rule); }
+  .cam { font-size: 13.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink); }
+  .cam .red { color: #C8201A; }
+  .lens, .place { font-size: 12.5px; color: var(--muted); }
+  .set { font-size: 14px; font-weight: 600; word-spacing: 0.3em; color: var(--ink); }
+  .place b { color: var(--ink); font-weight: 600; }
+  .place svg { vertical-align: -1px; margin-right: 3px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(12,14,17,.94); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px 76px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lb-btn { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 22px; line-height: 44px; cursor: pointer; }
+  .lb-btn:hover { background: rgba(255,255,255,.22); }
+  .lb-close { top: 16px; right: 16px; } .lb-prev { left: 16px; top: 50%; margin-top: -22px; } .lb-next { right: 16px; top: 50%; margin-top: -22px; }
+  @media (max-width: 600px) {
+    .feed { gap: 28px; }
+    .bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .bar .r { align-items: flex-start; text-align: left; border-left: 0; padding-left: 0; }
+    .trip-head { flex-direction: column; gap: 2px; }
+    .lightbox { padding: 64px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">Jamie Li</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-optional" href="./#experience">Experience</a>
+      <a class="nav-optional" href="./#projects">Projects</a>
+      <a href="photos.html" aria-current="page">Photos</a>
+      <a href="https://www.linkedin.com/in/jamieli1201">LinkedIn</a>
+      <a href="https://github.com/jamieli1201">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="gal-head">
+    <div class="wrap">
+      <h1>Photos</h1>
+      <p>Landscapes and wildlife from road trips and local parks, oldest first. Shot on a Sony α7R VI and FX30, edited in DaVinci Resolve.</p>
+    </div>
+  </div>
+  <section class="trip" aria-labelledby="t0">
+    <div class="wrap">
+      <div class="trip-head"><h2 id="t0">Sleeping Bear Dunes to Copper Harbor</h2><span>October 2025 · 21 photos</span></div>
+      <div class="feed">
+      <figure class="card">
+        <button type="button" data-i="0" aria-label="View larger: Dune grass and trees at golden hour"><img src="photos/20251011_DSC00347.jpg" width="2000" height="1333" alt="Dune grass and trees at golden hour" loading="eager" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/8 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sleeping Bear Dunes</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="1" aria-label="View larger: A lone tree on the dunes"><img src="photos/20251011_DSC00351.jpg" width="2000" height="1125" alt="A lone tree on the dunes" loading="eager" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/10 1/160s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sleeping Bear Dunes</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="2" aria-label="View larger: Wind ripples in the sand"><img src="photos/20251011_DSC00377.jpg" width="2000" height="1333" alt="Wind ripples in the sand" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/4.5 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sleeping Bear Dunes</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="3" aria-label="View larger: Mackinac Bridge in a side mirror"><img src="photos/20251012_DSC00409.jpg" width="2000" height="1333" alt="Mackinac Bridge in a side mirror" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/8 1/320s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mackinac Bridge</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="4" aria-label="View larger: The viewing raft on Kitch-iti-kipi"><img src="photos/20251012_DSC00483.jpg" width="2000" height="1333" alt="The viewing raft on Kitch-iti-kipi" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/9 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kitch-iti-kipi</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="5" aria-label="View larger: Turquoise water of the spring"><img src="photos/20251012_DSC00552.jpg" width="2000" height="1333" alt="Turquoise water of the spring" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">30mm f/4.5 1/60s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kitch-iti-kipi</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="6" aria-label="View larger: Sunburst over the ore dock"><img src="photos/20251012_DSC00589.jpg" width="2000" height="1333" alt="Sunburst over the ore dock" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">19mm f/10 1/500s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Marquette Lower Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="7" aria-label="View larger: Fall color around a quiet lake"><img src="photos/20251013_DSC00858.jpg" width="2000" height="1000" alt="Fall color around a quiet lake" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">50mm f/4 1/80s ISO125</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Keweenaw Peninsula</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="8" aria-label="View larger: Red pines above a fall valley"><img src="photos/20251013_DSC01257.jpg" width="2000" height="1333" alt="Red pines above a fall valley" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/7.1 1/100s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Brockway Mountain</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="9" aria-label="View larger: Raindrops on a fallen leaf"><img src="photos/20251013_DSC01274.jpg" width="2000" height="1333" alt="Raindrops on a fallen leaf" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/5.6 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Brockway Mountain</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="10" aria-label="View larger: A golden tree framed by pines"><img src="photos/20251013_DSC01509.jpg" width="1600" height="2000" alt="A golden tree framed by pines" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">26mm f/7.1 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Brockway Mountain</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="11" aria-label="View larger: Orange maple leaves"><img src="photos/20251013_DSC01517.jpg" width="2000" height="1333" alt="Orange maple leaves" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">35mm f/5.6 1/320s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Brockway Mountain</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="12" aria-label="View larger: Standing at the edge of Lake Superior"><img src="photos/20251013_DSC01687.jpg" width="2000" height="1125" alt="Standing at the edge of Lake Superior" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/10 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="13" aria-label="View larger: A wave breaking on a pebble beach"><img src="photos/20251013_DSC01733.jpg" width="2000" height="1333" alt="A wave breaking on a pebble beach" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">30mm f/4 1/160s ISO160</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="14" aria-label="View larger: The rocky shoreline"><img src="photos/20251013_DSC01778.jpg" width="2000" height="1333" alt="The rocky shoreline" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">30mm f/8 1/250s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="15" aria-label="View larger: Red rocks and a splash"><img src="photos/20251013_DSC01829.jpg" width="2000" height="1333" alt="Red rocks and a splash" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">32mm f/10 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="16" aria-label="View larger: Waves around the rocks"><img src="photos/20251013_DSC01946.jpg" width="2000" height="1333" alt="Waves around the rocks" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">41mm f/9 1/160s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="17" aria-label="View larger: Waves on Horseshoe Harbor Beach"><img src="photos/20251013_DSC01947.jpg" width="2000" height="1125" alt="Waves on Horseshoe Harbor Beach" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">41mm f/9 1/160s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Horseshoe Harbor Beach</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="18" aria-label="View larger: The road through fall trees"><img src="photos/20251013_DSC02209.jpg" width="2000" height="1333" alt="The road through fall trees" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">18mm f/4 1/60s ISO160</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>US-41, Copper Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="19" aria-label="View larger: Blue hour reflection"><img src="photos/20251013_DSC02241.jpg" width="2000" height="1333" alt="Blue hour reflection" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">21mm f/2.8 1/5s ISO6400</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Lake Fanny Hooe</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="20" aria-label="View larger: Stars over a lone tree"><img src="photos/20251013_DSC02250.jpg" width="2000" height="1333" alt="Stars over a lone tree" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILME-FX30</span><span class="lens">18–50mm F2.8 DC DN</span></span>
+          <span class="r"><span class="set">19mm f/2.8 30s ISO800</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Copper Harbor</b> · October 2025</span></span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="trip" aria-labelledby="t1">
+    <div class="wrap">
+      <div class="trip-head"><h2 id="t1">Yosemite and Sequoia</h2><span>August 2026 · 11 photos</span></div>
+      <div class="feed">
+      <figure class="card">
+        <button type="button" data-i="21" aria-label="View larger: The High Sierra in black and white"><img src="photos/20260818_R6_00192.jpg" width="2000" height="1000" alt="The High Sierra in black and white" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">59mm f/10 1/250s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sentinel Dome, Yosemite</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="22" aria-label="View larger: The High Sierra in color"><img src="photos/20260818_R6_00192_color.jpg" width="2000" height="1000" alt="The High Sierra in color" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">59mm f/10 1/250s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sentinel Dome, Yosemite</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="23" aria-label="View larger: Layered ridges of the High Sierra"><img src="photos/20260818_R6_00195.jpg" width="2000" height="1125" alt="Layered ridges of the High Sierra" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">59mm f/10 1/320s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="24" aria-label="View larger: Ridges and domes of the High Sierra"><img src="photos/20260818_R6_00197.jpg" width="2000" height="1125" alt="Ridges and domes of the High Sierra" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">48mm f/10 1/320s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="25" aria-label="View larger: A squirrel blending into the rock"><img src="photos/20260818_R6_00344.jpg" width="2000" height="1334" alt="A squirrel blending into the rock" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/4 1/160s ISO200</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="26" aria-label="View larger: Yosemite Valley walls"><img src="photos/20260818_R6_00373.jpg" width="2000" height="1333" alt="Yosemite Valley walls" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">24mm f/8 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="27" aria-label="View larger: The road under the cliffs"><img src="photos/20260818_R6_00427.jpg" width="2000" height="1125" alt="The road under the cliffs" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">24mm f/10 1/160s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="28" aria-label="View larger: A giant sequoia"><img src="photos/20260819_R6_00513.jpg" width="1500" height="2000" alt="A giant sequoia" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">58mm f/4 1/160s ISO160</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sequoia National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="29" aria-label="View larger: A ground squirrel on a boulder"><img src="photos/20260819_R6_00543.jpg" width="1600" height="2000" alt="A ground squirrel on a boulder" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/4.5 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Sequoia National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="30" aria-label="View larger: A deer in the forest"><img src="photos/20260819_R6_00556.jpg" width="2000" height="1333" alt="A deer in the forest" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/5.6 1/100s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="31" aria-label="View larger: A deer grazing"><img src="photos/20260819_R6_00569.jpg" width="1600" height="2000" alt="A deer grazing" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/6.3 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Yosemite National Park</b> · August 2026</span></span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section class="trip" aria-labelledby="t2">
+    <div class="wrap">
+      <div class="trip-head"><h2 id="t2">Michigan in the fall</h2><span>October – November 2026 · 14 photos</span></div>
+      <div class="feed">
+      <figure class="card">
+        <button type="button" data-i="32" aria-label="View larger: Fall color across the lake"><img src="photos/20261011_R6_00668.jpg" width="2000" height="1125" alt="Fall color across the lake" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">35mm f/9 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Island Lake Recreation Area</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="33" aria-label="View larger: A lake through the branches"><img src="photos/20261011_R6_00675.jpg" width="2000" height="1125" alt="A lake through the branches" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">47mm f/6.3 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Island Lake Recreation Area</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="34" aria-label="View larger: A maple over the lake"><img src="photos/20261011_R6_00677.jpg" width="2000" height="1333" alt="A maple over the lake" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">40mm f/4.5 1/200s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Island Lake Recreation Area</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="35" aria-label="View larger: Golden forest"><img src="photos/20261018_R6_00715.jpg" width="1600" height="2000" alt="Golden forest" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">52mm f/4 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="36" aria-label="View larger: Backlit green forest"><img src="photos/20261018_R6_00745.jpg" width="1600" height="2000" alt="Backlit green forest" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">59mm f/2.8 1/60s ISO125</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="37" aria-label="View larger: A mossy log"><img src="photos/20261018_R6_00744.jpg" width="2000" height="1333" alt="A mossy log" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/2.8 1/80s ISO1600</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="38" aria-label="View larger: Golden treetops"><img src="photos/20261018_R6_00772.jpg" width="2000" height="1333" alt="Golden treetops" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">67mm f/3.5 1/125s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="39" aria-label="View larger: Sandhill cranes at dusk"><img src="photos/20261018_R6_00856.jpg" width="2000" height="1125" alt="Sandhill cranes at dusk" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">35mm f/2.8 1/60s ISO320</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-i="40" aria-label="View larger: Emergency lights at night"><img src="photos/20261018_R6_00949.jpg" width="2000" height="1000" alt="Emergency lights at night" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/2.8 1/80s ISO8000</span><span class="place">October 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="41" aria-label="View larger: A chickadee in warm light"><img src="photos/20261108_DSC00005.jpg" width="1600" height="2000" alt="A chickadee in warm light" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/2.8 1/1000s ISO500</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · November 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="42" aria-label="View larger: A chickadee silhouette"><img src="photos/20261108_DSC00008.jpg" width="1600" height="2000" alt="A chickadee silhouette" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/3.5 1/1000s ISO100</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · November 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="43" aria-label="View larger: A sandhill crane"><img src="photos/20261109_DSC00103.jpg" width="1600" height="2000" alt="A sandhill crane" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/4 1/250s ISO160</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · November 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="44" aria-label="View larger: A chipmunk on a branch"><img src="photos/20261109_DSC00113.jpg" width="1600" height="2000" alt="A chipmunk on a branch" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/2.8 1/1000s ISO640</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · November 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="card tall">
+        <button type="button" data-i="45" aria-label="View larger: A small bird on a railing"><img src="photos/20261109_DSC00138.jpg" width="1600" height="2000" alt="A small bird on a railing" loading="lazy" decoding="async"></button>
+        <figcaption class="bar">
+          <span class="l"><span class="cam">ILCE-7<span class="red">R</span>M6</span><span class="lens">FE 24–70mm F2.8 GM II</span></span>
+          <span class="r"><span class="set">70mm f/2.8 1/1000s ISO1000</span><span class="place"><svg width="10" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kensington Metropark</b> · November 2026</span></span>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">© 2026 Jamie Li</div>
+</footer>
+
+<script>
+(function () {
+  var srcs = ["photos/20251011_DSC00347.jpg", "photos/20251011_DSC00351.jpg", "photos/20251011_DSC00377.jpg", "photos/20251012_DSC00409.jpg", "photos/20251012_DSC00483.jpg", "photos/20251012_DSC00552.jpg", "photos/20251012_DSC00589.jpg", "photos/20251013_DSC00858.jpg", "photos/20251013_DSC01257.jpg", "photos/20251013_DSC01274.jpg", "photos/20251013_DSC01509.jpg", "photos/20251013_DSC01517.jpg", "photos/20251013_DSC01687.jpg", "photos/20251013_DSC01733.jpg", "photos/20251013_DSC01778.jpg", "photos/20251013_DSC01829.jpg", "photos/20251013_DSC01946.jpg", "photos/20251013_DSC01947.jpg", "photos/20251013_DSC02209.jpg", "photos/20251013_DSC02241.jpg", "photos/20251013_DSC02250.jpg", "photos/20260818_R6_00192.jpg", "photos/20260818_R6_00192_color.jpg", "photos/20260818_R6_00195.jpg", "photos/20260818_R6_00197.jpg", "photos/20260818_R6_00344.jpg", "photos/20260818_R6_00373.jpg", "photos/20260818_R6_00427.jpg", "photos/20260819_R6_00513.jpg", "photos/20260819_R6_00543.jpg", "photos/20260819_R6_00556.jpg", "photos/20260819_R6_00569.jpg", "photos/20261011_R6_00668.jpg", "photos/20261011_R6_00675.jpg", "photos/20261011_R6_00677.jpg", "photos/20261018_R6_00715.jpg", "photos/20261018_R6_00745.jpg", "photos/20261018_R6_00744.jpg", "photos/20261018_R6_00772.jpg", "photos/20261018_R6_00856.jpg", "photos/20261018_R6_00949.jpg", "photos/20261108_DSC00005.jpg", "photos/20261108_DSC00008.jpg", "photos/20261109_DSC00103.jpg", "photos/20261109_DSC00113.jpg", "photos/20261109_DSC00138.jpg"], alts = ["Dune grass and trees at golden hour", "A lone tree on the dunes", "Wind ripples in the sand", "Mackinac Bridge in a side mirror", "The viewing raft on Kitch-iti-kipi", "Turquoise water of the spring", "Sunburst over the ore dock", "Fall color around a quiet lake", "Red pines above a fall valley", "Raindrops on a fallen leaf", "A golden tree framed by pines", "Orange maple leaves", "Standing at the edge of Lake Superior", "A wave breaking on a pebble beach", "The rocky shoreline", "Red rocks and a splash", "Waves around the rocks", "Waves on Horseshoe Harbor Beach", "The road through fall trees", "Blue hour reflection", "Stars over a lone tree", "The High Sierra in black and white", "The High Sierra in color", "Layered ridges of the High Sierra", "Ridges and domes of the High Sierra", "A squirrel blending into the rock", "Yosemite Valley walls", "The road under the cliffs", "A giant sequoia", "A ground squirrel on a boulder", "A deer in the forest", "A deer grazing", "Fall color across the lake", "A lake through the branches", "A maple over the lake", "Golden forest", "Backlit green forest", "A mossy log", "Golden treetops", "Sandhill cranes at dusk", "Emergency lights at night", "A chickadee in warm light", "A chickadee silhouette", "A sandhill crane", "A chipmunk on a branch", "A small bird on a railing"];
+  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), cur = 0, opener = null;
+  function show(i) { cur = (i + srcs.length) % srcs.length; img.src = srcs[cur]; img.alt = alts[cur]; }
+  function open(i, btn) { opener = btn; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus(); }
+  document.querySelectorAll(".card button").forEach(function (b) {
+    b.addEventListener("click", function () { open(+b.dataset.i, b); });
+  });
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(cur - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(cur + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>
+</body>
+</html>
