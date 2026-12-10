@@ -10,9 +10,16 @@
 <meta property="og:title" content="Jamie Li | Economics, risk and fraud analytics">
 <meta property="og:description" content="Economics senior at the University of Michigan. Former Financial Risk & Fraud intern at Tencent. Looking for full-time analyst roles starting in 2027.">
 <meta property="og:url" content="https://jamieli1201.github.io/">
+<meta property="og:image" content="https://jamieli1201.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jamie Li, economics, risk and fraud analytics">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta name="google-site-verification" content="RV7K8LGI9V2WpwhDVYkM0YOiB_CUw6L2rPK7NyUgmHU" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5D8A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23FFFFFF'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,187 +44,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --bg-soft: #F6F8FA;
-    --ink: #1A2330;
-    --ink-2: #4A5868;
-    --muted: #7B8794;
-    --rule: #E8ECF0;
-    --accent: #2F5D8A;
-    --accent-soft: #EDF3F9;
-    --risk: #C2453A;
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-size: 17px; line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
-
-  /* Header */
-  .site-head .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; }
-  .brand { font: 500 19px/1 var(--serif); color: var(--ink); }
-  .brand:hover { text-decoration: none; }
-  .site-nav { display: flex; gap: 28px; font-size: 15px; }
-  .site-nav a { color: var(--ink-2); }
-  .site-nav a:hover { color: var(--accent); text-decoration: none; }
-
-  /* Hero */
-  .hero { padding: 56px 0 96px; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-  .hero h1 {
-    font: 500 clamp(48px, 6vw, 72px)/1.02 var(--serif);
-    letter-spacing: -0.02em; margin: 0 0 24px;
-  }
-  .lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); margin: 0 0 16px; max-width: 30em; }
-  .status { font-size: 15px; color: var(--muted); margin: 0 0 32px; }
-  .status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3BA776; margin-right: 8px; vertical-align: 1px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-block; padding: 11px 20px; border-radius: 8px;
-    font-size: 15px; font-weight: 500; border: 1px solid var(--rule);
-    transition: background-color .15s ease, border-color .15s ease;
-  }
-  .btn:hover { text-decoration: none; }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #274F76; border-color: #274F76; }
-  .btn-secondary { background: var(--bg); color: var(--ink); }
-  .btn-secondary:hover { border-color: #C9D2DC; background: var(--bg-soft); }
-
-  /* Demo card */
-  .demo { margin: 0; background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; box-shadow: 0 1px 2px rgba(26, 35, 48, .04), 0 12px 32px -18px rgba(26, 35, 48, .16); }
-  .demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .demo h2 { font: 500 18px/1.3 var(--serif); margin: 0; }
-  .demo .src { font-size: 13px; color: var(--muted); }
-  .demo svg.plot { display: block; width: 100%; height: auto; margin: 8px 0 4px; overflow: visible; }
-  .axis { stroke: #D5DCE3; stroke-width: 1; }
-  .grid { stroke: #F0F3F6; stroke-width: 1; }
-  .tick { fill: var(--muted); font: 11.5px var(--sans); }
-  .axis-title { fill: var(--muted); font: 12px var(--sans); }
-  .line {
-    fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.4, 0, .2, 1) .15s forwards;
-  }
-  .pt { fill: var(--bg); stroke: var(--accent); stroke-width: 1.75; opacity: 0; animation: appear .3s ease 1.4s forwards; }
-  .sel-ring { fill: var(--risk); opacity: .14; }
-  .sel { fill: var(--risk); }
-  .sel-group { opacity: 0; animation: appear .3s ease 1.55s forwards; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes appear { to { opacity: 1; } }
-
-  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 16px; }
-  .readout div { background: var(--bg-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
-  .readout dt { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-bottom: 4px; }
-  .readout dd { margin: 0; font: 500 23px/1.15 var(--serif); font-variant-numeric: tabular-nums; }
-  .readout .caught dd { color: var(--accent); }
-  .readout .flagged dd { color: var(--risk); }
-
-  .slider-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
-  .slider-row label { font-size: 14px; color: var(--ink-2); }
-  .slider-row output { font-size: 14px; font-weight: 600; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
-  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; cursor: pointer; }
-  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #DCE3EA; }
-  input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #DCE3EA; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 1px 3px rgba(26, 35, 48, .2); }
-  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 1px 3px rgba(26, 35, 48, .2); }
-  .demo-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .line { animation: none; stroke-dashoffset: 0; }
-    .pt, .sel-group { animation: none; opacity: 1; }
-    .sel-group, .btn, .shot { transition: none; }
-  }
-
-  /* Sections */
-  .section { padding: 88px 0; border-top: 1px solid var(--rule); }
-  .section.soft { background: var(--bg-soft); border-top: 0; }
-  .section h2 { font: 500 34px/1.15 var(--serif); letter-spacing: -0.015em; margin: 0 0 44px; }
-
-  /* Experience */
-  .jobs { list-style: none; margin: 0; padding: 0; }
-  .jobs > li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; padding: 0 0 40px; }
-  .jobs > li:last-child { padding-bottom: 0; }
-  .when { font-size: 15px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
-  .role { font-size: 18px; font-weight: 600; margin: 0; }
-  .org { color: var(--accent); margin: 2px 0 8px; }
-  .what { margin: 0; color: var(--ink-2); max-width: 42em; }
-
-  /* Projects */
-  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 44px; }
-  .project { display: flex; flex-direction: column; }
-  .shot { display: block; aspect-ratio: 16 / 10; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-bottom: 20px; transition: border-color .15s ease; }
-  .shot:hover { border-color: #C9D2DC; }
-  .shot img { width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; }
-  .project h3 { font: 500 22px/1.3 var(--serif); margin: 0 0 8px; }
-  .project h3 a { color: var(--ink); }
-  .project h3 a:hover { color: var(--accent); text-decoration: none; }
-  .finding { margin: 0 0 12px; color: var(--ink-2); }
-  .meta { margin-top: auto; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
-  .meta a { font-weight: 500; white-space: nowrap; }
-
-  /* Education */
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-  .facts h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
-  .facts p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-
-  /* Contact */
-  .contact .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-  .contact h2 { margin-bottom: 10px; }
-  .contact p { margin: 0; color: var(--ink-2); max-width: 32em; }
-  .site-foot .wrap { padding-top: 28px; padding-bottom: 36px; font-size: 14px; color: var(--muted); }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
-    .hero { padding: 32px 0 72px; }
-    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .contact .wrap { flex-direction: column; align-items: flex-start; }
-  }
-  @media (max-width: 680px) {
-    .projects { grid-template-columns: 1fr; }
-    .section { padding: 64px 0; }
-    .section h2 { font-size: 30px; margin-bottom: 32px; }
-    .jobs > li { grid-template-columns: 1fr; gap: 2px; padding-bottom: 32px; }
-  }
-  @media (max-width: 520px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 20px; }
-    .site-nav { gap: 18px; font-size: 14px; }
-    .site-nav .nav-optional { display: none; }
-    .lede { font-size: 18px; }
-    .demo { padding: 18px 16px 16px; }
-    .demo-head { display: block; }
-    .readout { gap: 6px; }
-    .readout dd { font-size: 20px; }
-    .facts { grid-template-columns: 1fr; gap: 24px; }
-  }
-</style>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
+<header class="site-head" id="top">
   <div class="wrap">
-    <a class="brand" href="/">Jamie Li</a>
+    <a class="brand" href="./">Jamie Li</a>
     <nav class="site-nav" aria-label="Main">
       <a class="nav-optional" href="#experience">Experience</a>
       <a class="nav-optional" href="#projects">Projects</a>
-      <a href="photos.html">Photos</a>
+      <a href="photos.html">Photography</a>
       <a href="https://www.linkedin.com/in/jamieli1201">LinkedIn</a>
       <a href="https://github.com/jamieli1201">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <div class="wrap">
       <div>
@@ -227,7 +72,6 @@
         <div class="actions">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201">Connect on LinkedIn</a>
           <a class="btn btn-secondary" href="https://github.com/jamieli1201">View GitHub</a>
-          <a class="btn btn-secondary" href="photos.html">Photos</a>
         </div>
       </div>
 
@@ -372,7 +216,27 @@
     </div>
   </section>
 
-  <section class="section soft contact" id="contact" aria-labelledby="contact-h">
+  <section class="section soft" id="photography" aria-labelledby="photo-h">
+    <div class="wrap teaser">
+      <div>
+        <h2 id="photo-h">Photography</h2>
+        <p class="what">Outside work, I photograph landscapes and wildlife, mostly on road trips.</p>
+        <ul class="trip-list">
+          <li><a href="photos.html#upper-peninsula">Sleeping Bear Dunes to Copper Harbor<span>Oct 2025</span></a></li>
+          <li><a href="photos.html#yosemite">Yosemite and Sequoia<span>Aug 2026</span></a></li>
+          <li><a href="photos.html#michigan">Michigan in the fall<span>Oct – Nov 2026</span></a></li>
+        </ul>
+        <a class="more" href="photos.html">See all 46 photos</a>
+      </div>
+      <div class="mosaic">
+        <a href="photos.html#R6_00192" style="--ar: 2"><img src="photos/thumb/20260818_R6_00192.jpg" alt="The High Sierra from Sentinel Dome, in black and white" width="1280" height="640" loading="lazy" decoding="async"></a>
+        <a href="photos.html#DSC01947" style="--ar: 1.7778"><img src="photos/thumb/20251013_DSC01947.jpg" alt="Waves on Horseshoe Harbor Beach" width="1138" height="640" loading="lazy" decoding="async"></a>
+        <a href="photos.html#DSC00005" style="--ar: .8"><img src="photos/thumb/20261108_DSC00005.jpg" alt="A chickadee in warm light" width="512" height="640" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div>
         <h2 id="contact-h">Let's talk</h2>
@@ -386,7 +250,7 @@
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">© 2026 Jamie Li</div>
+  <div class="wrap"><span>© 2026 Jamie Li</span><a href="#top">Back to top</a></div>
 </footer>
 
 <script>
