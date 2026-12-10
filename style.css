@@ -44,6 +44,8 @@ p { text-wrap: pretty; }
 /* Hero */
 .hero { padding: 56px 0 96px; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+/* small portrait above the name: enough to show who you'll be talking to */
+.avatar { display: block; width: 84px; height: 84px; margin: 0 0 26px; border-radius: 50%; object-fit: cover; background: var(--photo-bg); box-shadow: 0 0 0 1px rgba(26, 35, 48, .08), 0 10px 24px -14px rgba(26, 35, 48, .45); }
 .hero h1 {
   font: 500 clamp(48px, 6vw, 72px)/1.02 var(--serif);
   letter-spacing: -0.02em; margin: 0 0 24px;
@@ -261,6 +263,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   .site-nav { gap: 18px; font-size: 14px; }
   .site-nav .nav-optional { display: none; }
   .lede { font-size: 18px; }
+  .avatar { width: 68px; height: 68px; margin-bottom: 20px; }
   .demo { padding: 18px 16px 16px; }
   .demo-head { display: block; }
   .readout { gap: 6px; }
