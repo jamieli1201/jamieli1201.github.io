@@ -139,8 +139,8 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* Photography on the home page */
 .teaser { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 72px; align-items: center; }
-.teaser h2 { margin-bottom: 16px; }
-.trip-list { list-style: none; margin: 28px 0 24px; padding: 0; border-top: 1px solid var(--rule); }
+.teaser h2 { margin-bottom: 24px; }
+.trip-list { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
 .trip-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
 .trip-list a:hover { color: var(--accent); text-decoration: none; }
 .trip-list span { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -163,13 +163,15 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* Photography page */
 .page-head { padding: 48px 0 72px; }
-.page-head h1 { font: 500 clamp(44px, 5.4vw, 64px)/1.04 var(--serif); letter-spacing: -0.02em; margin: 0 0 22px; }
+.page-head h1 { font: 500 clamp(44px, 5.4vw, 64px)/1.04 var(--serif); letter-spacing: -0.02em; margin: 0 0 14px; }
 .page-head .lede { max-width: 33em; }
 .page-head .status { margin: 0; }
 .trip { padding: 64px 0 80px; border-top: 1px solid var(--rule); }
-.trip-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; margin-bottom: 36px; }
-.trip-head h2 { font: 500 28px/1.2 var(--serif); letter-spacing: -0.01em; margin: 0 0 8px; }
-.trip-head .when { margin: 0; }
+.trip-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; align-items: baseline; margin-bottom: 32px; }
+.trip-head h2 { font: 500 30px/1.2 var(--serif); letter-spacing: -0.01em; margin: 0; }
+.trip-head .places { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.trip-head .when { margin: 0; color: var(--ink-2); }
+.when small { color: var(--muted); }
 .when small { display: block; font-size: inherit; }
 
 .gallery { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -237,7 +239,8 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   .jobs > li { padding-bottom: 32px; }
   .trip { padding: 48px 0 56px; }
   .trip-head { margin-bottom: 24px; }
-  .trip-head h2 { font-size: 25px; }
+  .trip-head h2 { font-size: 26px; }
+  .trip-head .places { font-size: 14px; }
   .when small { display: inline; }
   .when small::before { content: " \00B7  "; }
   .gallery { gap: 6px; }
