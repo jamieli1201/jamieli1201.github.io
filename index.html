@@ -23,22 +23,76 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jamie Li",
-  "alternateName": "Qingzhi Li",
-  "url": "https://jamieli1201.github.io/",
-  "image": "https://jamieli1201.github.io/me.jpg",
-  "jobTitle": "Economics student",
-  "alumniOf": [
-    {"@type": "CollegeOrUniversity", "name": "University of Michigan"},
-    {"@type": "CollegeOrUniversity", "name": "University of Pittsburgh"}
-  ],
-  "address": {"@type": "PostalAddress", "addressLocality": "Ann Arbor", "addressRegion": "MI", "addressCountry": "US"},
-  "knowsAbout": ["Fraud analytics", "Credit risk", "Econometrics", "R", "Data analysis"],
-  "knowsLanguage": ["English", "Mandarin Chinese"],
-  "sameAs": [
-    "https://www.linkedin.com/in/jamieli1201",
-    "https://github.com/jamieli1201"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jamieli1201.github.io/#person",
+      "name": "Jamie Li",
+      "givenName": "Jamie",
+      "familyName": "Li",
+      "alternateName": "Qingzhi Li",
+      "url": "https://jamieli1201.github.io/",
+      "image": "https://jamieli1201.github.io/me.jpg",
+      "description": "Economics senior at the University of Michigan working on credit and fraud risk analytics; former Financial Risk & Fraud intern at Tencent.",
+      "jobTitle": "Economics student",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Michigan"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Michigan"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Pittsburgh"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ann Arbor",
+        "addressRegion": "MI",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "Fraud analytics",
+        "Credit risk",
+        "Econometrics",
+        "R",
+        "Data analysis"
+      ],
+      "knowsLanguage": [
+        "English",
+        "Mandarin Chinese"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/jamieli1201",
+        "https://github.com/jamieli1201"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jamieli1201.github.io/#website",
+      "name": "Jamie Li",
+      "alternateName": "jamieli1201",
+      "url": "https://jamieli1201.github.io/",
+      "publisher": {
+        "@id": "https://jamieli1201.github.io/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://jamieli1201.github.io/#profile",
+      "url": "https://jamieli1201.github.io/",
+      "name": "Jamie Li | Economics, risk and fraud analytics",
+      "isPartOf": {
+        "@id": "https://jamieli1201.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://jamieli1201.github.io/#person"
+      }
+    }
   ]
 }
 </script>
@@ -58,8 +112,8 @@
       <a class="nav-optional" href="#experience">Experience</a>
       <a class="nav-optional" href="#projects">Projects</a>
       <a href="photos.html">Photography</a>
-      <a href="https://www.linkedin.com/in/jamieli1201">LinkedIn</a>
-      <a href="https://github.com/jamieli1201">GitHub</a>
+      <a href="https://www.linkedin.com/in/jamieli1201" rel="me">LinkedIn</a>
+      <a href="https://github.com/jamieli1201" rel="me">GitHub</a>
     </nav>
   </div>
 </header>
@@ -72,8 +126,8 @@
         <p class="lede">I'm an economics senior at the University of Michigan. I work on credit and fraud risk: finding where losses concentrate, and testing rules that stop fraud without turning away good customers.</p>
         <p class="status"><span class="dot" aria-hidden="true"></span>Ann Arbor, MI. Open to full-time analyst roles starting in 2027.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201">Connect on LinkedIn</a>
-          <a class="btn btn-secondary" href="https://github.com/jamieli1201">View GitHub</a>
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201" rel="me">Connect on LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/jamieli1201" rel="me">View GitHub</a>
         </div>
       </div>
 
@@ -248,7 +302,7 @@
         <p>I'm looking for full-time analyst roles in risk, finance, and consulting starting in 2027. If you work in these areas, I'd be happy to connect.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201">Message me on LinkedIn</a>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/jamieli1201" rel="me">Message me on LinkedIn</a>
       </div>
     </div>
   </section>
