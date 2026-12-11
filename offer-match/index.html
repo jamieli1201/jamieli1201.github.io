@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://jamieli1201.github.io/offer-match/">
+  <meta name="description" content="Compare monthly cash left from two job offers and find the salary or rent that makes them equal.">
+  <title>Offer break-even calculator · Jamie Li</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5D8A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23FFFFFF'%3EJL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← Back to jamieli1201.github.io</a>
+    <header>
+      <h1>Offer break-even calculator</h1>
+      <button type="button" id="reset">Reset example</button>
+    </header>
+    <noscript>Enable JavaScript to compare offers. All calculations run in your browser.</noscript>
+
+    <div class="workspace">
+      <section class="inputs" aria-label="Offer details">
+        <div class="paired names">
+          <span class="muted">USD</span>
+          <h2 class="offer a">Offer A</h2>
+          <h2 class="offer b">Offer B</h2>
+        </div>
+        <div id="core"></div>
+        <div id="costs" class="section"></div>
+        <details id="extras" class="section">
+          <summary>Bonus &amp; equity</summary>
+          <p>Enter your annual bonus and the value of shares vesting this year. Both are optional.</p>
+          <div id="variable"></div>
+          <label class="check"><input type="checkbox" id="include">Include both as annual wages in the comparison</label>
+        </details>
+        <div class="section">
+          <label class="check"><input type="checkbox" id="remember">Remember offers on this device</label>
+          <p id="storage-note" role="status" hidden></p>
+        </div>
+      </section>
+
+      <aside aria-label="Comparison results">
+        <div id="invalid" role="alert" hidden></div>
+        <div id="results">
+          <section class="summary">
+            <h2>Monthly difference</h2>
+            <div role="status" aria-atomic="true">
+              <strong id="gap"></strong>
+              <p id="winner"></p>
+            </div>
+            <div id="bars" role="group" aria-label="Cash left each month"></div>
+            <p id="basis"></p>
+          </section>
+          <section class="solver" aria-label="Break-even thresholds">
+            <div class="solver-head">
+              <h2>Break even</h2>
+              <div class="switch">
+                <button type="button" data-target="0" aria-pressed="false">Offer A</button>
+                <button type="button" data-target="1" aria-pressed="true">Offer B</button>
+              </div>
+            </div>
+            <p id="match"></p>
+            <dl>
+              <div><dt>Minimum annual base</dt><dd id="salary-result"></dd></div>
+              <div><dt>Maximum monthly rent</dt><dd id="rent-result"></dd></div>
+            </dl>
+            <p id="solver-note"></p>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <section id="breakdown">
+      <h2>Monthly breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Income &amp; costs</th>
+            <th scope="col"><span class="offer a">Offer A</span></th>
+            <th scope="col"><span class="offer b">Offer B</span></th>
+          </tr>
+        </thead>
+        <tbody id="ledger"></tbody>
+      </table>
+      <p id="rounding">Rows round independently. Costs appear as positive amounts. A dash means the deduction is inapplicable or already included in your net pay.</p>
+    </section>
+
+    <details class="method">
+      <summary>How the estimates work</summary>
+      <p>Cash left equals take-home pay less rent, commuting and other monthly costs. Include any expenses you want to compare. Exclude deductions already in your paycheck.</p>
+      <p><b>2026 estimates.</b> One full-year job, single filer under 65, no dependents, standard deductions and wages only. The model includes federal income tax, Social Security, Medicare, state income taxes and applicable city tax. It uses continuous marginal rates and selected credits. It omits itemizing, pretax benefits, tax refunds and most credits.</p>
+      <p><b>Locations.</b> San Francisco assumes California wages and disability insurance. New York City and Jersey City assume all work in NYC, with New York income tax and paid family leave. NYC residents also pay city income tax. Jersey City residents get a modeled credit for NY tax up to the NJ liability on the same wages.</p>
+      <p><b>Monthly net.</b> Enter average monthly take-home from base salary alone. For biweekly pay, multiply a check by 26 and divide by 12. Salary changes and optional pay use the same net-to-gross ratio. Use this mode for other locations.</p>
+      <p><b>Break-even.</b> Each threshold matches the other offer’s cash left, even when negative. The salary calculation holds rent fixed. The rent calculation holds pay fixed. Included bonus and equity are spread over 12 months at their entered values. Shares count as if sold at vesting.</p>
+      <p>Planning estimates in US dollars. The example rents and expenses are editable assumptions. Total included pay is limited to $500,000 per offer.</p>
+    </details>
+  </main>
+</body>
+</html>
