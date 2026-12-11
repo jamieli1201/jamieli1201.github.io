@@ -146,7 +146,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <noscript><style>.demo.is-waiting .line, .demo.is-waiting .pt, .demo.is-waiting .sel-group { animation-play-state: running; }</style></noscript>
 </head>
 <body>
@@ -278,6 +278,18 @@
       </article>
       <div class="projects three">
         <article class="project">
+          <a class="shot" href="https://github.com/jamieli1201/credit-scorecard" tabindex="-1" aria-hidden="true"><img src="proj-scorecard.png" alt="" loading="lazy" width="1050" height="630"></a>
+          <h3><a href="https://github.com/jamieli1201/credit-scorecard">A credit scorecard from scratch</a></h3>
+          <p class="finding">Weight-of-evidence bins, a logistic regression, and a points table on 1,000 real loans. Ten characteristics reach a held-out AUC of 0.79, matching gradient boosting, and the riskiest tenth of applicants went bad 73% of the time versus 3% for the safest.</p>
+          <div class="meta"><span>Python and SQL (DuckDB), German Credit data</span><a href="https://github.com/jamieli1201/credit-scorecard">View code</a></div>
+        </article>
+        <article class="project">
+          <a class="shot" href="https://jamieli1201.github.io/loan-cutoff-simulator/" tabindex="-1" aria-hidden="true"><img src="proj-cutoff.png" alt="" loading="lazy" width="1100" height="624"></a>
+          <h3><a href="https://jamieli1201.github.io/loan-cutoff-simulator/">Where should a lender set the cutoff?</a></h3>
+          <p class="finding">An interactive page that turns credit scores into profit. For a 12-month loan, profit peaks when about half of applicants are approved; a pay-in-4 loan that earns only the merchant fee needs a tighter cutoff.</p>
+          <div class="meta"><span>JavaScript, built on the scorecard</span><span class="links"><a href="https://jamieli1201.github.io/loan-cutoff-simulator/">Try it</a><a href="https://github.com/jamieli1201/loan-cutoff-simulator">View code</a></span></div>
+        </article>
+        <article class="project">
           <a class="shot" href="https://github.com/jamieli1201/credit-card-application-risk" tabindex="-1" aria-hidden="true"><img src="proj-credit.png" alt="" loading="lazy" width="1050" height="630"></a>
           <h3><a href="https://github.com/jamieli1201/credit-card-application-risk">What drives credit card approval?</a></h3>
           <p class="finding">Logistic regression on 1,319 real applications. One more derogatory report cuts the odds of approval by about 79%. Held-out AUC of 0.84, with two leaking variables removed.</p>
@@ -294,6 +306,12 @@
           <h3><a href="https://github.com/jamieli1201/growth-convergence">Do poorer countries grow faster?</a></h3>
           <p class="finding">Growth regressions for 111 countries, 1970–2014. No catch-up on its own, but after controlling for investment, population growth, and schooling, poorer countries converge at about 1.4% a year.</p>
           <div class="meta"><span>R, Penn World Table 9.1</span><a href="https://github.com/jamieli1201/growth-convergence">View code</a></div>
+        </article>
+        <article class="project">
+          <a class="shot" href="https://github.com/jamieli1201/photo-exif-stats" tabindex="-1" aria-hidden="true"><img src="proj-exif.png" alt="" loading="lazy" width="1050" height="630"></a>
+          <h3><a href="https://github.com/jamieli1201/photo-exif-stats">What my camera settings say about how I shoot</a></h3>
+          <p class="finding">A Python tool that reads EXIF from a folder of photos and never touches GPS. On the 45 photos on this site, half sit at one end of the zoom, and 9 of the 10 shots at 70mm are animals, so my next lens should reach farther.</p>
+          <div class="meta"><span>Python, EXIF from my own photos</span><a href="https://github.com/jamieli1201/photo-exif-stats">View code</a></div>
         </article>
       </div>
     </div>
