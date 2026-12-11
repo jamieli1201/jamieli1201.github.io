@@ -149,6 +149,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .featured .finding { margin-bottom: 22px; }
 .featured .meta { margin-top: 0; }
 .projects.pair { margin-bottom: 64px; }
+.also { margin: 48px 0 0; font-size: 15px; color: var(--ink-2); }
 .projects.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
 .projects.three .project h3 { font-size: 20px; }
 .projects.three .finding { font-size: 16px; }
