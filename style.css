@@ -139,6 +139,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .finding { margin: 0 0 12px; color: var(--ink-2); }
 .meta { margin-top: auto; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
 .meta a { font-weight: 500; white-space: nowrap; }
+.meta .links { display: flex; gap: 16px; }
 
 /* Featured project with the live demo, then the other projects three across */
 .featured { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; margin-bottom: 80px; }
