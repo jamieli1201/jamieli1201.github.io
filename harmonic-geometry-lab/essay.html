@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essay — Cantus &amp; Lattice</title>
+  <meta name="description" content="Long-form empirical paper examining five centuries of harmonic syntax, entropy, and voice-leading physics across 3,239 works.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Long-Form Empirical Essay</p>
+        <h1>Five Centuries of Harmonic Geometry: Did Western Music Become Freer, or Simply Trade Rules?</h1>
+        <p class="lead">
+          Testing standard music-theory narratives against <span data-result="headline.total_chord_events" data-format="int">—</span> expert Roman-numeral chord annotations and <span data-result="headline.total_vl_transitions" data-format="int">—</span> note-level voice-pair transitions.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="essay-layout">
+        <aside class="toc-box" aria-label="Essay sections">
+          <div class="eyebrow">Contents</div>
+          <ul>
+            <li><a href="#question">1. The Research Question</a></li>
+            <li><a href="#data">2. Two Complementary Corpora</a></li>
+            <li><a href="#method">3. Measurement &amp; Normalization</a></li>
+            <li><a href="#findings-harmony">4. Harmony: Color vs. Entropy</a></li>
+            <li><a href="#findings-syntax">5. Teleological Syntax &amp; Networks</a></li>
+            <li><a href="#findings-voice">6. Counterpoint Physics Across Eras</a></li>
+            <li><a href="#explorer">7. Interactive Corpus Explorer</a></li>
+            <li><a href="#limitations">8. Limitations &amp; Caveats</a></li>
+          </ul>
+        </aside>
+
+        <article class="prose">
+          <section id="question">
+            <h2>1. The Research Question</h2>
+            <p>
+              Anyone taking an introductory music theory course learns a tidy historical arc: Renaissance polyphony obeys strict consonance and avoids parallel fifths; Baroque composers codify harmonic counterpoint; Classical masters build balanced phrases around tonic–predominant–dominant–tonic cadences; and nineteenth-century Romantics progressively shatter those constraints with chromaticism, remote modulations, and unresolved dissonances.
+            </p>
+            <p>
+              But how much of that story is textbook folklore, and how much survives rigorous quantitative measurement across entire repertoires? Specifically, this study asks three testable questions:
+            </p>
+            <ol>
+              <li><strong>Vocabulary vs. Predictability:</strong> As chromatic chords and seventh sonorities multiplied from 1550 to 1920, did local chord-to-chord unpredictability (<em>conditional entropy</em>) rise in lockstep—or did Classical and Romantic composers enforce different kinds of structural predictability?</li>
+              <li><strong>Directional Syntax:</strong> How sharply did functional tonal music suppress backward harmonic progressions (such as Dominant moving back to Predominant), and when did that asymmetry peak?</li>
+              <li><strong>Counterpoint Physics:</strong> How consistently did composers across eras obey voice-leading rules—maximizing contrary motion and avoiding parallel fifths and octaves—when measured directly from note-level voices rather than textbook examples?</li>
+            </ol>
+          </section>
+
+          <section id="data">
+            <h2>2. Two Complementary Corpora</h2>
+            <p>
+              Automated chord-labeling heuristics frequently stumble on ornamental passing tones, suspensions, and Alberti-bass figuration. Conversely, Roman-numeral annotations alone strip away which individual voice sang which pitch—hiding parallel fifths and contrary motion. To avoid both blind spots, this lab pairs two distinct, openly licensed public corpora totaling <strong data-result="headline.combined_analyzed_works" data-format="int">—</strong> works:
+            </p>
+            <ul>
+              <li>
+                <strong>Stream A — Functional Harmony (<em>When in Rome</em> Meta-Corpus):</strong>
+                <span data-result="headline.total_harmony_works" data-format="int">—</span> complete movement analyses spanning <span data-result="headline.total_harmony_composers" data-format="int">—</span> composers and <span data-result="headline.total_chord_events" data-format="int">—</span> human-expert Roman-numeral chord labels (CC BY-SA 4.0 / source corpora; excluding textbook excerpts).
+              </li>
+              <li>
+                <strong>Stream B — Polyphonic Voice-Leading (<em>music21</em> &amp; OpenScore PD Scores):</strong>
+                <span data-result="headline.total_vl_scores" data-format="int">—</span> multi-part scores spanning <span data-result="headline.total_vl_composers" data-format="int">—</span> public-domain composers, yielding <span data-result="headline.total_vl_slices" data-format="int">—</span> simultaneous onset slices and <span data-result="headline.total_vl_transitions" data-format="int">—</span> pairwise voice transitions.
+              </li>
+            </ul>
+            <div class="callout">
+              <strong>Why keep the two streams clearly labeled?</strong> Stream A is rich in Classical/Romantic piano sonatas, string quartets, and 19th-century Lieder alongside Bach chorales; Stream B is overwhelmingly 4–6 voice vocal polyphony in the Renaissance (<span data-result="highlights.palestrina_n" data-format="int">—</span> Palestrina movements) and Baroque (<span data-result="highlights.bach_vl_n" data-format="int">—</span> Bach works), plus Classical quartets and Romantic Lieder. Comparing them side-by-side—and running a dedicated 4+ voice robustness check—separates compositional era shifts from instrumentation shifts.
+            </div>
+          </section>
+
+          <section id="method">
+            <h2>3. Measurement &amp; Key Normalization</h2>
+            <p>
+              Raw Roman-numeral strings mix inversion symbols with chord qualities (<code>V6/5</code>, <code>V4/3</code>, <code>V7</code>). In Stream A, we retain inversion and seventh flags as explicit structural variables while canonicalizing harmonic labels into root-quality tokens (separately preserving <code>Cad64</code>, applied dominants like <code>V/V</code>, Neapolitans, and augmented sixths). We compute piece-level unigram chord entropy \(H(C)\), empirical bigram entropy rate \(H(C_t \mid C_{t-1})\), modulation rate per 100 chords, and <strong>key-normalized pitch-class histograms</strong> shifted relative to the local tonic so that key-signature preferences (e.g., D major vs. E-flat major) cannot confound stylistic comparisons.
+            </p>
+            <p>
+              In Stream B, rather than collapsing parts with automated chordification—which destroys voice identity—we sweep chronologically across individual part streams, ordering voices by median register. Between every consecutive onset slice where pitches change, we classify every moving voice pair as <em>contrary</em>, <em>oblique</em>, <em>similar</em>, or <em>parallel</em>, flag strict parallel fifths and octaves, and compute voice-leading \(L_1\) semitone displacement following Dmitri Tymoczko's geometric framework. Exact formulas appear in the <a href="appendix.html">Appendix</a>.
+            </p>
+          </section>
+
+          <section id="findings-harmony">
+            <h2>4. Harmony: Color Multiplied, Yet Classical Transition Entropy Peaked</h2>
+            <p>
+              The non-parametric Kruskal-Wallis test confirms massive, highly significant distributional shifts across historical eras in harmonic entropy (\(H = \) <span data-result="theory.tests.kruskal_wir.0.H" data-format="dec1">—</span>, \(p \) <span data-result="theory.tests.kruskal_wir.0.p_value" data-format="pval">—</span>), chromaticism (\(H = \) <span data-result="theory.tests.kruskal_wir.2.H" data-format="dec1">—</span>, \(p \) <span data-result="theory.tests.kruskal_wir.2.p_value" data-format="pval">—</span>), and modulation rate (\(H = \) <span data-result="theory.tests.kruskal_wir.4.H" data-format="dec1">—</span>, \(p \) <span data-result="theory.tests.kruskal_wir.4.p_value" data-format="pval">—</span>).
+            </p>
+            <p>
+              Yet the direction of those shifts holds an immediate surprise for textbook intuition. Yes, <strong>seventh-chord prevalence climbs monotonically</strong> across every single period: from <strong data-result="highlights.ren_seventh_pct" data-format="dec1">—</strong>% in Renaissance Goudimel psalms to <strong data-result="highlights.baroque_seventh_pct" data-format="dec1">—</strong>% in Baroque, <strong data-result="highlights.classical_seventh_pct" data-format="dec1">—</strong>% in Classical, <strong data-result="highlights.romantic_seventh_pct" data-format="dec1">—</strong>% in Romantic, and <strong data-result="highlights.early_mod_seventh_pct" data-format="dec1">—</strong>% in Early Modern works. Chromatic and applied-chord usage climbs similarly from <span data-result="highlights.baroque_chrom_pct" data-format="dec1">—</span>% (Baroque) to <span data-result="highlights.romantic_chrom_pct" data-format="dec1">—</span>% (Romantic) and <span data-result="highlights.early_mod_chrom_pct" data-format="dec1">—</span>% (Early Modern).
+            </p>
+            <p>
+              <strong>The twist is conditional chord predictability.</strong> Romantic works actually exhibit a <em>lower</em> chord-to-chord bigram entropy rate (<strong data-result="highlights.romantic_h2" data-format="dec2">—</strong> bits/transition) than Classical works (<strong data-result="highlights.classical_h2" data-format="dec2">—</strong> bits/transition) and even Baroque works (<strong data-result="highlights.baroque_h2" data-format="dec2">—</strong> bits/transition). Why? Classical sonatas and string quartets cycle continuously through distinct seventh-chord inversions, cadential 6/4 formulas, and applied dominants, whereas many Romantic lyric pieces and Lieder sustain prolonged harmonic pedals and repeating accompaniment chords before dramatic chromatic shifts. Meanwhile, Baroque chorales lead all eras in <strong>key modulation velocity</strong> (<strong data-result="highlights.baroque_mod100" data-format="dec2">—</strong> local key changes per 100 chords versus <span data-result="highlights.classical_mod100" data-format="dec2">—</span> in Classical movements), constantly briefly tonicizing neighboring keys.
+            </p>
+
+            <figure class="figure-box">
+              <img src="data/figures/fig1_harmonic_evolution.svg" alt="Four-panel bar chart with 95% bootstrap error bars showing chromatic rate, seventh-chord prevalence, conditional chord entropy, and retrogression rate across five eras.">
+              <figcaption>
+                <strong>Figure 1.</strong> Era means and 1,000-resample 95% bootstrap confidence intervals across <span data-result="headline.total_harmony_works" data-format="int">—</span> works in Stream A. <a href="data/figures/fig1_harmonic_evolution.png" download>Download high-res PNG</a> · <a href="data/figures/fig1_harmonic_evolution.svg" download>Download SVG</a>
+              </figcaption>
+            </figure>
+
+            <div class="table-scroll" style="margin:1.5rem 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Era (Stream A)</th>
+                    <th class="num">Works</th>
+                    <th class="num">H(C) bits</th>
+                    <th class="num">H(Ct|Ct-1)</th>
+                    <th class="num">Chromatic</th>
+                    <th class="num">7th Chords</th>
+                    <th class="num">Mod / 100</th>
+                    <th class="num">D→P Retro / 100</th>
+                  </tr>
+                </thead>
+                <tbody id="essay-wir-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="findings-syntax">
+            <h2>5. Teleological Syntax &amp; Chord Network Asymmetry</h2>
+            <p>
+              In tonal theory, functional harmony is famous for its <em>one-way arrow</em>: Tonic flows to Predominant or Dominant, Predominant drives toward Dominant, and Dominant resolves back to Tonic—while Dominant moving directly backward to Predominant (a retrogression such as <code>V → IV</code> or <code>V → ii</code>) is treated as rare.
+            </p>
+            <p>
+              We test this across every era both by counting <code>Dominant → Predominant</code> transitions and by measuring the <strong>weighted directed reciprocity</strong> of the chord transition graph in <code>networkx</code> (where 1.0 means completely symmetric forward/backward flow, and lower values mean stronger directional hierarchy). Classical harmony emerges as the tightest syntactic funnel: retrogressions drop to just <strong data-result="highlights.classical_retro" data-format="dec2">—</strong> per 100 transitions (versus <strong data-result="highlights.baroque_retro" data-format="dec2">—</strong> in Baroque and <strong data-result="highlights.romantic_retro" data-format="dec2">—</strong> in Romantic), and directed weighted reciprocity falls from <strong data-result="highlights.ren_recip" data-format="dec3">—</strong> in Renaissance modal writing to <strong data-result="highlights.baroque_recip" data-format="dec3">—</strong> in Baroque and <strong data-result="highlights.classical_recip" data-format="dec3">—</strong> in Classical.
+            </p>
+
+            <figure class="figure-box">
+              <img src="data/figures/fig3_tonal_function_flows.svg" alt="Three side-by-side 5x5 transition probability heatmaps for Baroque, Classical, and Romantic tonal functions.">
+              <figcaption>
+                <strong>Figure 3.</strong> Transition probabilities \(P(\text{Next Function} \mid \text{Current Function})\) across Tonic (T), Predominant (P), Dominant (D), Applied (App), and Chromatic (Chr). Notice how Predominant→Dominant climbs cleanly while Dominant→Predominant stays near zero in Classical repertoire.
+              </figcaption>
+            </figure>
+
+            <h3>Zipf Rank-Frequency of Chord Vocabularies</h3>
+            <p>
+              Does expanding vocabulary flatten the heavy dominance of <code>I</code> and <code>V</code>? Plotting chord frequency against rank on log-log axes shows that across all tonal eras, the top three chords (tonic, dominant, and subdominant/supertonic) form a strikingly stable Zipf spine—while Romantic and Early Modern works lift the long tail past rank 10 with applied sevenths and modal mixture.
+            </p>
+            <div class="figure-box">
+              <div id="essay-zipf-viz" style="min-height:280px;"></div>
+              <figcaption>Interactive D3 Zipf rank-frequency curve across eras (top 35 canonical chord types per era).</figcaption>
+            </div>
+          </section>
+
+          <section id="findings-voice">
+            <h2>6. Counterpoint Physics: Palestrina's Discipline vs. Classical Doublings</h2>
+            <p>
+              Turning to Stream B (<span data-result="headline.total_vl_scores" data-format="int">—</span> note-level polyphonic scores), the data separate genuine voice-leading law from instrumental orchestration in dramatic relief:
+            </p>
+            <ul>
+              <li><strong>Medieval Trecento vs. Palestrina:</strong> In 14th-century Trecento repertoire (<span data-result="highlights.trecento_n" data-format="int">—</span> scores), parallel fifths occur at <strong data-result="highlights.trecento_p5" data-format="dec1">—</strong> per 100 simultaneously moving voice pairs. By Giovanni Pierluigi da Palestrina's High Renaissance masses (<span data-result="highlights.palestrina_n" data-format="int">—</span> movements), parallel fifths plunge by over 99% to <strong data-result="highlights.palestrina_p5" data-format="dec2">—</strong> per 100 and parallel octaves to <strong data-result="highlights.palestrina_p8" data-format="dec2">—</strong> per 100.</li>
+              <li><strong>Bach's Contrapuntal Dissonance Engine:</strong> Across <span data-result="highlights.bach_vl_n" data-format="int">—</span> Bach works, parallel fifths remain minuscule (<strong data-result="highlights.bach_p5" data-format="dec2">—</strong> per 100), while <strong>contrary motion reaches <span data-result="highlights.bach_contrary_pct" data-format="dec1">—</span>%</strong> and vertical slices containing seconds, sevenths, or tritones jump to <strong data-result="highlights.bach_diss_pct" data-format="dec1">—</strong>%—far above Palestrina's triadic restraint. Bach did not abandon counterpoint rules; he packed dissonant passing tones and dominant sevenths inside strict voice-leading rails.</li>
+              <li><strong>Why Parallel Octaves Jump in Haydn, Mozart &amp; Beethoven:</strong> In Classical string quartets, parallel fifths stay rare (&lt; 0.8 per 100), yet parallel octaves jump to <strong data-result="highlights.classical_p8" data-format="dec1">—</strong> per 100 (<strong data-result="highlights.beethoven_p8" data-format="dec1">—</strong> in Beethoven). That is not carelessness—it reflects orchestral octave doubling between cello and viola or paired violins for sonority weight.</li>
+            </ul>
+
+            <figure class="figure-box">
+              <img src="data/figures/fig2_counterpoint_physics.svg" alt="Two-panel horizontal bar chart comparing parallel 5ths, parallel octaves, contrary motion, and vertical dissonance across composers from Trecento to Schumann.">
+              <figcaption>
+                <strong>Figure 2.</strong> Counterpoint mechanics computed directly from individual note-onset voice streams across <span data-result="headline.total_vl_scores" data-format="int">—</span> scores.
+              </figcaption>
+            </figure>
+
+            <div class="table-scroll" style="margin:1.25rem 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Era (All Polyphonic Scores)</th>
+                    <th class="num">Scores</th>
+                    <th class="num">Mean Voices</th>
+                    <th class="num">Contrary</th>
+                    <th class="num">∥5ths / 100</th>
+                    <th class="num">∥8ves / 100</th>
+                    <th class="num">L1 (semi.)</th>
+                    <th class="num">Dissonant Slices</th>
+                  </tr>
+                </thead>
+                <tbody id="essay-vl-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3>Robustness Check: Restricting Strictly to &ge; 4-Voice Textures</h3>
+            <p>
+              Could Classical or Romantic voice-leading differences merely reflect 2-staff keyboard textures mixing with 5-voice vocal polyphony? Restricting Stream B strictly to works with four or more independent part streams confirms that every core contrast holds: Renaissance 4+ voice works maintain <span data-result="theory.vl_4plus_summary.0.parallel_fifths_per_100.mean" data-format="dec2">—</span> parallel fifths and <span data-result="theory.vl_4plus_summary.0.parallel_octaves_per_100.mean" data-format="dec2">—</span> octaves per 100, Baroque 4+ voice works keep parallel fifths at <span data-result="theory.vl_4plus_summary.1.parallel_fifths_per_100.mean" data-format="dec2">—</span> while elevating dissonant slices to <span data-result="theory.vl_4plus_summary.1.dissonance_slice_rate.mean" data-format="pct1">—</span>, and Classical string quartets still show the exact octave-doubling leap (<span data-result="theory.vl_4plus_summary.2.parallel_octaves_per_100.mean" data-format="dec1">—</span> per 100) while preserving low parallel fifths (<span data-result="theory.vl_4plus_summary.2.parallel_fifths_per_100.mean" data-format="dec2">—</span>).
+            </p>
+            <div class="table-scroll" style="margin:1rem 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Era (&ge; 4 Voices Only)</th>
+                    <th class="num">Scores</th>
+                    <th class="num">Contrary</th>
+                    <th class="num">∥5ths / 100</th>
+                    <th class="num">∥8ves / 100</th>
+                    <th class="num">L1 (semi.)</th>
+                    <th class="num">Dissonant Slices</th>
+                  </tr>
+                </thead>
+                <tbody id="essay-vl4-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="explorer">
+            <h2>7. Interactive Work-Level Corpus Explorer</h2>
+            <p>
+              Every dot below is a complete movement from Stream A (<span data-result="headline.total_harmony_works" data-format="int">—</span> works) or Stream B (<span data-result="headline.total_vl_scores" data-format="int">—</span> scores). Switch axes and filter by era to inspect outliers and verify era separation yourself.
+            </p>
+            <div class="card">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
+                <div class="field">
+                  <label for="scatter-dataset">Corpus Stream</label>
+                  <select id="scatter-dataset">
+                    <option value="harmony">Stream A: Functional Harmony (1,283)</option>
+                    <option value="vl">Stream B: Voice-Leading Scores (1,956)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="scatter-x">X Axis</label>
+                  <select id="scatter-x"></select>
+                </div>
+                <div class="field">
+                  <label for="scatter-y">Y Axis</label>
+                  <select id="scatter-y"></select>
+                </div>
+                <div class="field">
+                  <label for="scatter-era">Era Filter</label>
+                  <select id="scatter-era">
+                    <option value="ALL">All Eras</option>
+                    <option value="Medieval/Renaissance">Medieval/Renaissance</option>
+                    <option value="Baroque">Baroque</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Romantic">Romantic</option>
+                    <option value="Early Modern">Early Modern</option>
+                  </select>
+                </div>
+              </div>
+              <div id="essay-scatter-viz"></div>
+              <p id="scatter-tooltip" class="small mono muted" style="margin:0.5rem 0 0; min-height:1.4em;">Hover any work point to inspect composer, piece, and exact coordinates.</p>
+            </div>
+          </section>
+
+          <section id="limitations">
+            <h2>8. Limitations &amp; Methodological Caveats</h2>
+            <ul>
+              <li><strong>Corpus Selection &amp; Instrumentation Imbalance:</strong> Neither <em>When in Rome</em> nor <em>music21</em> is a random uniform sample of all music ever written. Baroque harmony is heavily weighted toward Bach chorales and Corelli trio sonatas; Renaissance voice-leading is dominated by Palestrina masses; Romantic harmony consists largely of Lieder and character piano pieces. Genre effects (choral SATB vs. piano accompaniment) co-evolve with historical era.</li>
+              <li><strong>Analytical Subjectivity:</strong> Harmonic analysis is an interpretive act. Two trained musicologists may label a passing 6/4 chord as either an independent harmony or a contrapuntal embellishment, directly altering raw chord counts and entropy rates.</li>
+              <li><strong>Part-Stream Assumptions:</strong> On multi-staff keyboard or divisi scores, taking the highest pitch within an internal chord inside a single staff simplifies polyphonic splitting and slightly undercounts inner keyboard voices compared with vocal or quartet scores where every part has its own staff.</li>
+              <li><strong>Non-Causal Historical Inference:</strong> Observed differences across eras reflect descriptive cultural evolution and genre composition rather than causal isolation of single rules.</li>
+            </ul>
+            <p style="margin-top:1.5rem;">
+              Continue to the <a href="models.html">Modeling Lab</a> for out-of-sample predictive benchmarks, or launch the <a href="tonnetz.html">Tonnetz Explorer</a> and <a href="analyzer.html">MusicXML/MIDI Analyzer</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/essay.js"></script>
+</body>
+</html>
