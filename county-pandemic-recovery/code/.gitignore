@@ -1,0 +1,20 @@
+# Python artifacts and virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Cached raw downloads and intermediate processed data (rebuilt by run_all.py)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
