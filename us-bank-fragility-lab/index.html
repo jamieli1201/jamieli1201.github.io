@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>US Bank Fragility, Rate-Shock &amp; Deposit-Flight Lab (1994–2026)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Independent Empirical Banking &amp; Risk Lab • 1994–2026</span>
+        <h1>Two Crises, Two Mechanisms: Interest-Rate Shocks, Deposit Pass-Through &amp; Bank Fragility</h1>
+        <p class="lead">
+          An empirical study and live balance-sheet monitor covering every U.S. FDIC-insured commercial bank and savings institution from
+          <span data-result="meta.start_quarter">{{RESULT: start quarter}}</span> through
+          <span data-result="meta.latest_quarter">{{RESULT: latest quarter}}</span>—linking quarterly Call Reports, FDIC failure ledgers,
+          U.S. Treasury yield curves, and NY Fed policy rates to compare the 2008–2012 credit wave against the 2022–2026 duration and uninsured deposit-flight regime.
+        </p>
+
+        <div class="disclosure-banner">
+          <strong>Project note:</strong> This is a personal project, separate from my research assistant and internship work.
+          Built independently with AI assistance using public regulatory and macroeconomic datasets (FDIC BankFind Suite API, U.S. Treasury, NY Fed, and St. Louis Fed FRED-MD). Bank-level scores are statistical screening outputs, not assessments of any bank's condition and not predictions of failure.
+        </div>
+
+        <div class="btn-group" style="margin-top: var(--space-5);">
+          <a class="btn btn-primary" href="explorer.html">Explore Active &amp; Failed Banks</a>
+          <a class="btn btn-outline" href="model.html">Run Counterfactual Stress Simulator</a>
+          <a class="btn btn-outline" href="paper.html">Read the Full Paper</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-4" aria-label="Headline system indicators">
+          <div class="kpi-card">
+            <div class="kpi-label">Bank-Quarter Panel</div>
+            <div class="kpi-value tabular" data-result="meta.n_bank_quarters" data-format="int">{{RESULT: bank-quarter observations}}</div>
+            <div class="kpi-sub">
+              <span data-result="meta.n_unique_banks" data-format="int">{{RESULT: unique banks}}</span> unique institutions across
+              <span data-result="meta.n_quarters" data-format="int">{{RESULT: total quarters}}</span> quarters
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Latest Unrealized Securities (<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>)</div>
+            <div class="kpi-value tabular" data-result="latest.agg_total_unreal_b" data-format="usd_b">{{RESULT: aggregate unrealized securities}}</div>
+            <div class="kpi-sub">
+              Peak trough <span data-result="peaks.peak_unreal_loss_b" data-format="usd_b">{{RESULT: peak unrealized loss}}</span> in
+              <span data-result="peaks.peak_unreal_loss_q">{{RESULT: peak loss quarter}}</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Uninsured Domestic Deposits (<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>)</div>
+            <div class="kpi-value tabular" data-result="latest.agg_uninsured_t" data-format="usd_t">{{RESULT: total uninsured deposits}}</div>
+            <div class="kpi-sub">
+              <span data-result="latest.w_unins_share_dom" data-format="pct1">{{RESULT: asset-weighted uninsured share}}</span> of domestic deposits
+              (<span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active banks)
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Walk-Forward Failure AUROC</div>
+            <div class="kpi-value tabular" data-result="ml.walk_forward.HistGradientBoosting.auroc" data-format="dec3">{{RESULT: walk-forward HGBM AUROC}}</div>
+            <div class="kpi-sub">
+              Out-of-sample (2004–2026) vs. CAMELS baseline
+              <span data-result="ml.walk_forward.CAMELS Logit (Baseline).auroc" data-format="dec3">{{RESULT: CAMELS AUROC}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-3); margin-bottom:var(--space-4);">
+            <div>
+              <h2 style="margin:0;">System-Wide Macro &amp; Banking Pulse (1994–2026)</h2>
+              <p class="small muted" style="margin:4px 0 0;">Interactive quarterly aggregates across all FDIC-insured U.S. institutions.</p>
+            </div>
+            <div class="btn-group" role="tablist" aria-label="Pulse chart view">
+              <button class="btn btn-sm btn-primary pulse-tab" type="button" data-mode="failures">Failures &amp; Fed Funds</button>
+              <button class="btn btn-sm btn-outline pulse-tab" type="button" data-mode="unrealized">HTM vs. AFS Unrealized ($B)</button>
+              <button class="btn btn-sm btn-outline pulse-tab" type="button" data-mode="deposits">Uninsured Share &amp; Deposit Cost</button>
+            </div>
+          </div>
+          <div id="hub-pulse-chart" class="chart-box" aria-label="Interactive US banking system time series chart"></div>
+          <p id="hub-pulse-caption" class="figure-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Regime Comparison at a Glance</h2>
+        <p class="small muted">Side-by-side empirical summary comparing the Great Financial Crisis wave and the 2022–2026 tightening cycle.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Empirical Dimension</th>
+                <th class="num">GFC Credit Wave (2007–2012)</th>
+                <th class="num">Tightening &amp; Duration Wave (2022–2026)</th>
+                <th>Key Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FDIC Bank Failures (Count / Assets)</td>
+                <td class="num tabular">
+                  <span data-result="meta.n_failures_gfc_2008_2012" data-format="int">{{RESULT: GFC failures}}</span> banks
+                  (<span data-result="meta.failed_assets_gfc_b" data-format="usd_b">{{RESULT: GFC failed assets}}</span>)
+                </td>
+                <td class="num tabular">
+                  <span data-result="meta.n_failures_2022_present" data-format="int">{{RESULT: tightening failures}}</span> banks
+                  (<span data-result="meta.failed_assets_2022_plus_b" data-format="usd_b">{{RESULT: tightening failed assets}}</span>)
+                </td>
+                <td>Concentrated small-bank failures vs. mega-regional deposit runs</td>
+              </tr>
+              <tr>
+                <td>Cycle Deposit Cost Pass-Through Beta</td>
+                <td class="num tabular">
+                  2004–06 cycle: <span data-result="econometrics.cycles.2004-2006 Cycle.agg_weighted_beta" data-format="dec3">{{RESULT: 2004-06 beta}}</span>
+                </td>
+                <td class="num tabular">
+                  2022–24 cycle: <span data-result="econometrics.cycles.2022-2024 Cycle.agg_weighted_beta" data-format="dec3">{{RESULT: 2022-24 beta}}</span>
+                </td>
+                <td>Asset-weighted Δ deposit rate / Δ EFFR across tightening cycle</td>
+              </tr>
+              <tr>
+                <td>Noncurrent Loans Hazard Log-Odds (Stress, +1 SD)</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_gfc.coefficients.NCLNLSR.beta" data-format="signed_dec2">{{RESULT: GFC NCL beta}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_tight.coefficients.NCLNLSR.beta" data-format="signed_dec2">{{RESULT: Tightening NCL beta}}</td>
+                <td>Credit quality dominates GFC; shift p = <span data-result="econometrics.hazards.shift_tests.NCLNLSR.diff_p" data-format="dec3">{{RESULT: NCL shift p}}</span></td>
+              </tr>
+              <tr>
+                <td>Uninsured Deposit Share Hazard Log-Odds (Stress, +1 SD)</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_gfc.coefficients.unins_share_dom.beta" data-format="signed_dec2">{{RESULT: GFC uninsured beta}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_tight.coefficients.unins_share_dom.beta" data-format="signed_dec2">{{RESULT: Tightening uninsured beta}}</td>
+                <td>Run exposure intensifies; shift p = <span data-result="econometrics.hazards.shift_tests.unins_share_dom.diff_p" data-format="dec3">{{RESULT: uninsured shift p}}</span></td>
+              </tr>
+              <tr>
+                <td>Unrealized Sec. Loss / Equity Hazard Log-Odds (+1 SD)</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_gfc.coefficients.unreal_loss_eq_pos.beta" data-format="signed_dec2">{{RESULT: GFC unreal beta}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.stress_tight.coefficients.unreal_loss_eq_pos.beta" data-format="signed_dec2">{{RESULT: Tightening unreal beta}}</td>
+                <td>Mark-to-market duration overhang; shift p = <span data-result="econometrics.hazards.shift_tests.unreal_loss_eq_pos.diff_p" data-format="dec3">{{RESULT: unreal shift p}}</span></td>
+              </tr>
+              <tr>
+                <td>Out-of-Sample Structural ML AUROC (Held-Out Era)</td>
+                <td class="num tabular" data-result="ml.gfc_oos.HistGradientBoosting.auroc" data-format="dec3">{{RESULT: GFC OOS HGBM AUROC}}</td>
+                <td class="num tabular" data-result="ml.tight_fail_oos.HistGradientBoosting.auroc" data-format="dec3">{{RESULT: Tightening OOS HGBM AUROC}}</td>
+                <td>Trained strictly prior to crisis window with 4-quarter embargo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Lab Sections</h2>
+        <div class="grid-3">
+          <a class="card card-interactive" href="paper.html" style="color:inherit; text-decoration:none;">
+            <span class="badge badge-info">01 • Research Paper</span>
+            <h3>Two-Regime Bank Fragility Study</h3>
+            <p class="small muted">Full paper covering question, 1994–2026 FDIC + Treasury + NY Fed data, PanelOLS &amp; Jordà local projections, survival hazards, robustness, and limitations.</p>
+          </a>
+
+          <a class="card card-interactive" href="explorer.html" style="color:inherit; text-decoration:none;">
+            <span class="badge badge-info">02 • Interactive Explorer</span>
+            <h3>State Map &amp; Bank Watchlist</h3>
+            <p class="small muted">Search and filter all <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active U.S. banks, inspect state-level fragility on an interactive map, and examine historical failures.</p>
+          </a>
+
+          <a class="card card-interactive" href="model.html" style="color:inherit; text-decoration:none;">
+            <span class="badge badge-warning">03 • Models &amp; Simulator</span>
+            <h3>Early-Warning ML &amp; Stress Test</h3>
+            <p class="small muted">Compare walk-forward ML models against CAMELS baselines and run custom parallel rate-shock and uninsured depositor-run counterfactuals live.</p>
+          </a>
+
+          <a class="card card-interactive" href="downloads.html" style="color:inherit; text-decoration:none;">
+            <span class="badge badge-success">04 • Data &amp; Codebook</span>
+            <h3>Clean Downloads &amp; Dictionary</h3>
+            <p class="small muted">Download cleaned CSV and JSON datasets (active watchlist, failed banks, macro time series, state summaries) with exact variable definitions.</p>
+          </a>
+
+          <a class="card card-interactive" href="methods.html" style="color:inherit; text-decoration:none;">
+            <span class="badge badge-neutral">05 • Technical Appendix</span>
+            <h3>Econometric &amp; Pipeline Spec</h3>
+            <p class="small muted">Exact econometric equations, FAS 115 HTM vs. AFS accounting details, duration calibration, sample filters, and denominator sensitivity tests.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public FDIC, Treasury &amp; Federal Reserve data.
+      </div>
+      <div>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const data = await fetch("data/macro_quarterly.json").then(r => r.json()).catch(() => []);
+      if (!data.length || !window.d3) return;
+      const box = document.getElementById("hub-pulse-chart");
+      const cap = document.getElementById("hub-pulse-caption");
+      const tip = window.UBFL.createTooltip();
+      let activeMode = "failures";
+
+      const parseQ = (q) => {
+        const [yr, qq] = q.split("Q");
+        return new Date(Number(yr), Number(qq) * 3 - 1, 1);
+      };
+      data.forEach(d => { d.dt = parseQ(d.quarter_str); });
+
+      function render() {
+        box.innerHTML = "";
+        const w = Math.max(320, box.clientWidth || 760);
+        const h = 340;
+        const m = { top: 20, right: 56, bottom: 34, left: 56 };
+        const svg = d3.select(box).append("svg")
+          .attr("viewBox", `0 0 ${w} ${h}`)
+          .attr("role", "img")
+          .attr("aria-label", "Quarterly US banking system pulse chart");
+
+        const cGrid = window.UBFL.getCssVar("--chart-grid");
+        const cAxis = window.UBFL.getCssVar("--chart-axis");
+        const cBlue = window.UBFL.getCssVar("--chart-blue");
+        const cRed = window.UBFL.getCssVar("--chart-red");
+        const cAmber = window.UBFL.getCssVar("--chart-amber");
+        const cTeal = window.UBFL.getCssVar("--chart-teal");
+
+        const x = d3.scaleTime().domain(d3.extent(data, d => d.dt)).range([m.left, w - m.right]);
+        svg.append("g").attr("transform", `translate(0,${h - m.bottom})`)
+          .call(d3.axisBottom(x).ticks(8)).attr("color", cAxis);
+
+        if (activeMode === "failures") {
+          const y1 = d3.scaleLinear().domain([0, d3.max(data, d => d.n_failures) * 1.12]).nice().range([h - m.bottom, m.top]);
+          const y2 = d3.scaleLinear().domain([0, d3.max(data, d => d.effr || 0) * 1.15]).nice().range([h - m.bottom, m.top]);
+          svg.append("g").attr("transform", `translate(${m.left},0)`).call(d3.axisLeft(y1).ticks(5))
+            .call(g => g.selectAll(".tick line").clone().attr("x2", w - m.left - m.right).attr("stroke", cGrid).attr("stroke-dasharray", "3,3"))
+            .attr("color", cAxis);
+          svg.append("g").attr("transform", `translate(${w - m.right},0)`).call(d3.axisRight(y2).ticks(5).tickFormat(d => d + "%")).attr("color", cBlue);
+
+          const bw = Math.max(2, (w - m.left - m.right) / data.length * 0.72);
+          svg.selectAll("rect.fbar").data(data).join("rect")
+            .attr("class", "fbar")
+            .attr("x", d => x(d.dt) - bw / 2)
+            .attr("y", d => y1(d.n_failures))
+            .attr("width", bw)
+            .attr("height", d => (h - m.bottom) - y1(d.n_failures))
+            .attr("fill", cRed).attr("opacity", 0.72)
+            .on("mousemove", (ev, d) => tip.show(`<strong>${d.quarter_str}</strong><br>Failures: ${d.n_failures}<br>Failed Assets: $${(d.failed_assets_b||0).toFixed(1)}B<br>Fed Funds: ${(d.effr??0).toFixed(2)}%`, ev))
+            .on("mouseleave", tip.hide);
+
+          const line = d3.line().defined(d => d.effr != null).x(d => x(d.dt)).y(d => y2(d.effr));
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cBlue).attr("stroke-width", 2.2).attr("d", line);
+          cap.textContent = "Bars (left axis): quarterly FDIC bank failures. Line (right axis): Effective Federal Funds Rate (%).";
+        } else if (activeMode === "unrealized") {
+          const vals = data.flatMap(d => [d.agg_total_unreal_b || 0, d.agg_afs_unreal_b || 0, d.agg_htm_unreal_b || 0, 0]);
+          const y = d3.scaleLinear().domain([d3.min(vals) * 1.1, d3.max(vals) * 1.15]).nice().range([h - m.bottom, m.top]);
+          svg.append("g").attr("transform", `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(d => "$" + d + "B"))
+            .call(g => g.selectAll(".tick line").clone().attr("x2", w - m.left - m.right).attr("stroke", cGrid).attr("stroke-dasharray", "3,3"))
+            .attr("color", cAxis);
+          svg.append("line").attr("x1", m.left).attr("x2", w - m.right).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", cAxis);
+
+          const lTot = d3.line().defined(d => d.agg_total_unreal_b != null).x(d => x(d.dt)).y(d => y(d.agg_total_unreal_b));
+          const lAfs = d3.line().defined(d => d.agg_afs_unreal_b != null).x(d => x(d.dt)).y(d => y(d.agg_afs_unreal_b));
+          const lHtm = d3.line().defined(d => d.agg_htm_unreal_b != null).x(d => x(d.dt)).y(d => y(d.agg_htm_unreal_b));
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cRed).attr("stroke-width", 2.4).attr("d", lTot);
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cAmber).attr("stroke-width", 1.8).attr("stroke-dasharray", "4,3").attr("d", lAfs);
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cBlue).attr("stroke-width", 1.8).attr("d", lHtm);
+
+          const overlay = svg.selectAll("rect.hov").data(data).join("rect")
+            .attr("x", d => x(d.dt) - 4).attr("y", m.top).attr("width", 8).attr("height", h - m.top - m.bottom)
+            .attr("fill", "transparent")
+            .on("mousemove", (ev, d) => tip.show(`<strong>${d.quarter_str}</strong><br>Total Unrealized: $${(d.agg_total_unreal_b||0).toFixed(1)}B<br>AFS: $${(d.agg_afs_unreal_b||0).toFixed(1)}B<br>HTM: $${(d.agg_htm_unreal_b||0).toFixed(1)}B`, ev))
+            .on("mouseleave", tip.hide);
+          cap.textContent = "Red solid: Total AFS+HTM unrealized securities gain/loss ($B). Amber dashed: AFS. Blue: unrecognized HTM.";
+        } else {
+          const y1 = d3.scaleLinear().domain([20, d3.max(data, d => d.w_unins_share_dom || 55) * 1.08]).nice().range([h - m.bottom, m.top]);
+          const y2 = d3.scaleLinear().domain([0, d3.max(data, d => d.w_dep_cost_ann || 5) * 1.15]).nice().range([h - m.bottom, m.top]);
+          svg.append("g").attr("transform", `translate(${m.left},0)`).call(d3.axisLeft(y1).ticks(5).tickFormat(d => d + "%"))
+            .call(g => g.selectAll(".tick line").clone().attr("x2", w - m.left - m.right).attr("stroke", cGrid).attr("stroke-dasharray", "3,3"))
+            .attr("color", cTeal);
+          svg.append("g").attr("transform", `translate(${w - m.right},0)`).call(d3.axisRight(y2).ticks(5).tickFormat(d => d + "%")).attr("color", cAmber);
+
+          const l1 = d3.line().defined(d => d.w_unins_share_dom != null).x(d => x(d.dt)).y(d => y1(d.w_unins_share_dom));
+          const l2 = d3.line().defined(d => d.w_dep_cost_ann != null).x(d => x(d.dt)).y(d => y2(d.w_dep_cost_ann));
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cTeal).attr("stroke-width", 2.3).attr("d", l1);
+          svg.append("path").datum(data).attr("fill", "none").attr("stroke", cAmber).attr("stroke-width", 2.1).attr("d", l2);
+          svg.selectAll("rect.hov").data(data).join("rect")
+            .attr("x", d => x(d.dt) - 4).attr("y", m.top).attr("width", 8).attr("height", h - m.top - m.bottom)
+            .attr("fill", "transparent")
+            .on("mousemove", (ev, d) => tip.show(`<strong>${d.quarter_str}</strong><br>Weighted Uninsured Share: ${(d.w_unins_share_dom||0).toFixed(1)}%<br>Weighted Deposit Cost: ${(d.w_dep_cost_ann||0).toFixed(2)}%`, ev))
+            .on("mouseleave", tip.hide);
+          cap.textContent = "Teal (left axis): asset-weighted uninsured share of domestic deposits. Amber (right axis): annualized deposit interest cost.";
+        }
+      }
+
+      document.querySelectorAll(".pulse-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMode = btn.getAttribute("data-mode");
+          document.querySelectorAll(".pulse-tab").forEach(b => {
+            b.classList.toggle("btn-primary", b === btn);
+            b.classList.toggle("btn-outline", b !== btn);
+          });
+          render();
+        });
+      });
+      window.addEventListener("ubfl:themechange", render);
+      window.addEventListener("resize", render);
+      render();
+    });
+  </script>
+</body>
+</html>
