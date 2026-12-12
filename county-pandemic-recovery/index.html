@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persistent Scarring or Wage-Led Reallocation? U.S. County Labor Recovery After COVID-19</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand-label">Independent Empirical Economics Research</span>
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="#motivation">Motivation</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#map-explorer">County Map</a>
+        <a href="#results">Main Results</a>
+        <a href="#heterogeneity">Heterogeneity</a>
+        <a href="#robustness">Robustness</a>
+        <a href="#limitations">Limitations</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <section class="paper-hero">
+      <p class="eyebrow">Working Research Paper &bull; Applied Labor &amp; Spatial Economics</p>
+      <h1>Persistent Scarring or Wage-Led Reallocation? Pre-Pandemic High-Contact Exposure and U.S. County Labor Market Recovery</h1>
+      <div class="paper-meta">
+        <span>Independent Undergraduate Research Project</span>
+        <span>&bull;</span>
+        <span>Coverage: <span class="result-slot is-pending" data-result="sample_start_yq" data-format="str">{{RESULT: sample start quarter}}</span> &ndash; <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span></span>
+        <span>&bull;</span>
+        <span>Sample: <span class="result-slot is-pending" data-result="n_counties_balanced" data-format="int">{{RESULT: balanced county count}}</span> U.S. Counties</span>
+      </div>
+
+      <article class="summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <p>
+          Using quarterly Bureau of Labor Statistics QCEW records for
+          <span class="result-slot is-pending" data-result="n_counties_balanced" data-format="int">{{RESULT: balanced county count}}</span>
+          U.S. counties from
+          <span class="result-slot is-pending" data-result="sample_start_yq" data-format="str">{{RESULT: sample start quarter}}</span>
+          through
+          <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span>,
+          this independent study estimates how pre-pandemic specialization in high-contact service industries shaped local labor market recovery.
+          A dynamic difference-in-differences event study absorbing county-season and state-quarter fixed effects shows that each 10 percentage-point increase in 2019 high-contact employment share was associated with
+          <span class="result-slot is-pending" data-result="did_emp_acute_coef" data-format="coef">{{RESULT: acute employment coefficient}}</span>
+          log points in employment during 2020&ndash;2021 and
+          <span class="result-slot is-pending" data-result="did_emp_late_coef" data-format="coef">{{RESULT: late employment coefficient}}</span>
+          log points in 2023&ndash;present, accompanied by divergent real wage and establishment dynamics across metropolitan and rural labor markets.
+        </p>
+      </article>
+    </section>
+
+    <section class="kpi-grid" aria-label="Headline empirical metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Balanced County Panel</div>
+        <div class="kpi-value"><span class="result-slot is-pending" data-result="n_counties_balanced" data-format="int">{{RESULT: county count}}</span></div>
+        <div class="kpi-sub"><span class="result-slot is-pending" data-result="n_panel_obs" data-format="int">{{RESULT: total panel obs}}</span> county-quarter obs across <span class="result-slot is-pending" data-result="n_states" data-format="int">{{RESULT: state count}}</span> states+DC</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Acute Shock (2020 Q2&ndash;2021 Q1)</div>
+        <div class="kpi-value"><span class="result-slot is-pending" data-result="did_emp_acute_coef" data-format="coef">{{RESULT: acute emp coef}}</span></div>
+        <div class="kpi-sub">Log pts emp per +10pp exposure (SE <span class="result-slot is-pending" data-result="did_emp_acute_se" data-format="se">{{RESULT: acute SE}}</span>)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Late Recovery (2023 Q1&ndash;Latest)</div>
+        <div class="kpi-value"><span class="result-slot is-pending" data-result="did_emp_late_coef" data-format="coef">{{RESULT: late emp coef}}</span></div>
+        <div class="kpi-sub">Log pts emp per +10pp exposure (SE <span class="result-slot is-pending" data-result="did_emp_late_se" data-format="se">{{RESULT: late SE}}</span>)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Late Real Wage Effect</div>
+        <div class="kpi-value"><span class="result-slot is-pending" data-result="did_wage_late_coef" data-format="coef">{{RESULT: late wage coef}}</span></div>
+        <div class="kpi-sub">Log pts real weekly wage (SE <span class="result-slot is-pending" data-result="did_wage_late_se" data-format="se">{{RESULT: late wage SE}}</span>)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Counties &ge; 2019 Employment</div>
+        <div class="kpi-value"><span class="result-slot is-pending" data-result="county_share_recovered_pct" data-format="pct">{{RESULT: share recovered %}}</span></div>
+        <div class="kpi-sub">In <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span> (median <span class="result-slot is-pending" data-result="county_q4_emp_recovery_p50_pct" data-format="signed_pct">{{RESULT: median county recovery %}}</span>)</div>
+      </div>
+    </section>
+
+    <section id="motivation" class="section-block prose">
+      <h2>1. Motivation</h2>
+      <p>
+        The COVID-19 recession hit U.S. local labor markets unevenly. Unlike prior downturns concentrated in manufacturing or construction, pandemic containment measures and voluntary social distancing fell sharply on jobs requiring face-to-face customer contact (Dingel &amp; Neiman, 2020; Chetty et al., 2024). While national headline payroll figures returned to pre-pandemic levels within roughly two and a half years, national aggregates can mask durable geographic divergence: if workers or spending relocated permanently away from dense service hubs, counties heavily dependent on hospitality, recreation, and retail before 2020 could face lingering employment gaps long after lockdowns ended.
+      </p>
+      <p>
+        At the same time, post-pandemic labor markets saw rapid low-wage compression (Autor, Dube, &amp; McGrew, 2023/2025). Distinguishing whether high-exposure counties adjusted via persistent job losses (scarring), rapid reallocation into other industries, or rising real wages to attract scarce service workers requires tracking county-level employment, wages, and business establishments continuously from pre-pandemic quarters through the latest administrative data.
+      </p>
+    </section>
+
+    <section id="question" class="section-block">
+      <div class="prose">
+        <h2>2. Research Question &amp; Testable Hypotheses</h2>
+        <p>
+          <strong>Central Question:</strong> Within the same state and calendar quarter, how did counties with higher pre-pandemic employment shares in high-contact service sectors evolve in employment, real weekly wages, and establishment counts from 2020 through <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span>, and did recovery paths differ between metropolitan and non-metropolitan labor markets?
+        </p>
+      </div>
+
+      <div class="hypothesis-grid">
+        <article class="hypothesis-card">
+          <span class="hypothesis-tag">Hypothesis H1 &bull; Employment Path</span>
+          <p>
+            Counties with a higher 2019 high-contact service share experienced steeper employment contractions during 2020&ndash;2021. Under frictionless reallocation, this differential converges to zero by 2023+; persistent negative coefficients indicate localized hysteresis.
+          </p>
+        </article>
+        <article class="hypothesis-card">
+          <span class="hypothesis-tag">Hypothesis H2 &bull; Wage Mechanism</span>
+          <p>
+            Aggregate average weekly wages spike artificially in 2020 Q2 as low-wage service jobs disappear (composition bias), whereas sustained real wage gains inside high-contact sectors during 2021&ndash;2025+ reflect genuine labor-market tightness.
+          </p>
+        </article>
+        <article class="hypothesis-card">
+          <span class="hypothesis-tag">Hypothesis H3 &bull; Urban Divergence</span>
+          <p>
+            High-contact exposure had a more persistent drag in metropolitan and high remote-work counties, where commuter outflows and hybrid work permanently shifted daytime spending away from urban service districts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="data" class="section-block">
+      <div class="prose">
+        <h2>3. Data &amp; Descriptive Evidence</h2>
+        <p>
+          The primary dataset comes from the U.S. Bureau of Labor Statistics (BLS) Quarterly Census of Employment and Wages (QCEW), covering near-universal administrative payroll records for unemployment-insurance-covered employment from <span class="result-slot is-pending" data-result="sample_start_yq" data-format="str">{{RESULT: sample start quarter}}</span> through <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span> (<span class="result-slot is-pending" data-result="n_quarters" data-format="int">{{RESULT: quarter count}}</span> quarters). Nominal weekly wages are deflated using quarterly averages of FRED <code>CPIAUCSL</code> (<span class="result-slot is-pending" data-result="cpi_deflated" data-format="str">{{RESULT: CPI deflation status}}</span>) and linked to 2023 USDA Economic Research Service Rural-Urban Continuum Codes (<span class="result-slot is-pending" data-result="rucc_matched_counties" data-format="int">{{RESULT: RUCC matched count}}</span> counties matched).
+        </p>
+        <p>
+          Starting from <span class="result-slot is-pending" data-result="n_counties_raw" data-format="int">{{RESULT: raw county count}}</span> 50-state+DC counties observed in QCEW Total Covered employment, I exclude <span class="result-slot is-pending" data-result="n_counties_dropped_ct" data-format="int">{{RESULT: CT dropped count}}</span> Connecticut counties because Connecticut replaced its legacy counties with nine Planning Regions in 2024 Q1, and drop <span class="result-slot is-pending" data-result="n_counties_dropped_incomplete" data-format="int">{{RESULT: incomplete dropped count}}</span> counties with boundary changes, missing quarters, or disclosure suppression. The resulting balanced panel spans <span class="result-slot is-pending" data-result="n_counties_balanced" data-format="int">{{RESULT: balanced county count}}</span> counties representing <span class="result-slot is-pending" data-result="total_base_emp_2019_millions" data-format="float">{{RESULT: 2019 employment millions}}</span> million 2019 jobs. Pre-pandemic high-contact service exposure (2019 private share in NAICS 72, 71, and 44&ndash;45) averages <span class="result-slot is-pending" data-result="hc_share_mean_pct" data-format="pct">{{RESULT: mean HC share %}}</span> (SD <span class="result-slot is-pending" data-result="hc_share_sd_pct" data-format="pct">{{RESULT: SD HC share %}}</span>; 10th&ndash;90th percentiles: <span class="result-slot is-pending" data-result="hc_share_p10_pct" data-format="pct">{{RESULT: p10 HC share %}}</span> to <span class="result-slot is-pending" data-result="hc_share_p90_pct" data-format="pct">{{RESULT: p90 HC share %}}</span>), with an average 2019 weekly wage of <span class="result-slot is-pending" data-result="base_wage_2019_mean" data-format="usd">{{RESULT: mean 2019 weekly wage}}</span>.
+        </p>
+      </div>
+
+      <div class="panel-card" aria-labelledby="sector-explorer-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="sector-explorer-heading" class="panel-title">Interactive Sectoral Trajectory Explorer</h3>
+            <p class="panel-subtitle">
+              National U.S. Total Covered employment fell <span class="result-slot is-pending" data-result="us_emp_trough_pct" data-format="signed_pct">{{RESULT: US trough %}}</span> in 2020 Q2 and stood at <span class="result-slot is-pending" data-result="us_emp_latest_pct" data-format="signed_pct">{{RESULT: US latest emp %}}</span> in <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span>, led by NAICS 54 (<span class="result-slot is-pending" data-result="us_54_latest_pct" data-format="signed_pct">{{RESULT: NAICS 54 latest %}}</span>) versus Hospitality NAICS 72 (<span class="result-slot is-pending" data-result="us_72_latest_pct" data-format="signed_pct">{{RESULT: NAICS 72 latest %}}</span>).
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="sector-scope">Geography</label>
+            <select id="sector-scope">
+              <option value="US">United States (National)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sector-metric">Outcome (% vs. same quarter 2019)</label>
+            <select id="sector-metric">
+              <option value="emp_pct">Employment (% change)</option>
+              <option value="wage_pct">Real Weekly Wage (% change)</option>
+              <option value="estabs_pct">Establishments (% change, US only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sector-pills" class="sector-pills" role="group" aria-label="Toggle industry sectors"></div>
+        <div id="sector-chart" class="chart-container" role="img" aria-label="Quarterly industry recovery chart"></div>
+      </div>
+
+      <div id="map-explorer" class="panel-card" aria-labelledby="map-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="map-heading" class="panel-title">Interactive U.S. County Recovery Map &amp; Inspector</h3>
+            <p class="panel-subtitle">
+              Across states, latest employment recovery spans from <span class="result-slot is-pending" data-result="top_state_emp_name" data-format="str">{{RESULT: top state name}}</span> (<span class="result-slot is-pending" data-result="top_state_emp_pct" data-format="signed_pct">{{RESULT: top state %}}</span>) to <span class="result-slot is-pending" data-result="bottom_state_emp_name" data-format="str">{{RESULT: bottom state name}}</span> (<span class="result-slot is-pending" data-result="bottom_state_emp_pct" data-format="signed_pct">{{RESULT: bottom state %}}</span>). Scrub quarters or click any county.
+            </p>
+          </div>
+          <button type="button" id="map-reset-zoom" class="btn">Reset National View</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="map-metric">Mapped Variable</label>
+            <select id="map-metric">
+              <option value="emp">Employment (% vs. 2019 Q)</option>
+              <option value="wage">Real Weekly Wage (% vs. 2019 Q)</option>
+              <option value="est">Establishments (% vs. 2019 Q)</option>
+              <option value="hc">2019 High-Contact Share (%)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="map-state-filter">Filter / Zoom to State</label>
+            <select id="map-state-filter">
+              <option value="ALL">All U.S. States</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="county-search">Jump to County</label>
+            <input id="county-search" type="search" list="county-datalist" placeholder="Type county, ST..." autocomplete="off" />
+            <datalist id="county-datalist"></datalist>
+          </div>
+          <div class="control-group control-group--wide">
+            <label for="map-quarter-slider">Quarter: <strong id="map-quarter-label">&mdash;</strong></label>
+            <div class="slider-row">
+              <input id="map-quarter-slider" type="range" min="0" max="0" value="0" />
+              <button type="button" id="map-play-btn" class="btn">Play</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div>
+            <div id="map-stage" class="map-stage" role="region" aria-label="Interactive U.S. county choropleth map"></div>
+            <div class="map-legend">
+              <span id="legend-min">-15%</span>
+              <div id="legend-gradient" class="legend-gradient" aria-hidden="true"></div>
+              <span id="legend-max">+15%</span>
+            </div>
+          </div>
+
+          <aside class="inspector-box" aria-live="polite">
+            <h4 id="inspector-title">Select a County</h4>
+            <p id="inspector-subtitle" class="panel-subtitle">Click any county on the map or use search to view its baseline exposure and recovery path.</p>
+            <div class="inspector-stats">
+              <div class="inspector-stat">
+                <span>Classification</span>
+                <strong id="insp-metro">&mdash;</strong>
+              </div>
+              <div class="inspector-stat">
+                <span>2019 Employment</span>
+                <strong id="insp-emp19">&mdash;</strong>
+              </div>
+              <div class="inspector-stat">
+                <span>High-Contact Share</span>
+                <strong id="insp-hc">&mdash;</strong>
+              </div>
+              <div class="inspector-stat">
+                <span>Selected Qtr Emp</span>
+                <strong id="insp-curr">&mdash;</strong>
+              </div>
+            </div>
+            <div id="inspector-sparkline" class="chart-container" role="img" aria-label="Selected county vs. U.S. recovery trajectory"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section-block prose">
+      <h2>4. Empirical Strategy &amp; Identification</h2>
+      <p>
+        I estimate a continuous-treatment dynamic difference-in-differences event study across balanced county-by-quarter observations (2018 Q1 through <span class="result-slot is-pending" data-result="sample_latest_yq" data-format="str">{{RESULT: latest quarter}}</span>). Treatment intensity <em>HC<sub>c,2019</sub></em> equals county <em>c</em>'s 2019 annual average private employment share in high-contact sectors (NAICS 72, 71, and 44&ndash;45), scaled in units of 10 percentage points:
+      </p>
+
+      <div class="math-block" aria-label="Primary event study equation">
+        <div>
+          ln(<var>Y</var><sub>c,t</sub>) =
+          <var>&alpha;</var><sub>c,q(t)</sub> +
+          <var>&gamma;</var><sub>s(c),t</sub> +
+          &Sigma;<sub>&tau; &ne; 2019Q4</sub> <var>&beta;</var><sub>&tau;</sub> &middot; (<var>HC</var><sub>c,2019</sub> &times; <strong>1</strong>[t = &tau;]) +
+          <var>&varepsilon;</var><sub>c,t</sub>
+        </div>
+        <p class="math-note">
+          Outcomes <var>Y</var><sub>c,t</sub> are quarterly employment, real average weekly wages, and establishment counts. Absorbed fixed effects <var>&alpha;</var><sub>c,q(t)</sub> control for permanent county characteristics and county-specific seasonal calendars, while <var>&gamma;</var><sub>s(c),t</sub> absorb all state-level policies and macro shocks. Standard errors are clustered by county to address serial correlation (Bertrand, Duflo, &amp; Mullainathan, 2004), with state-level clustering checked in robustness.
+        </p>
+      </div>
+
+      <p>
+        <strong>What identifies &beta;<sub>&tau;</sub> and what could break it:</strong> Identification comes strictly from <em>within-state, cross-county</em> differences in pre-pandemic high-contact specialization, net of each county's own seasonal pattern. The key identifying assumption is parallel trends: absent COVID-19, high- and low-exposure counties within the same state would have followed parallel seasonal trajectories after 2019 Q4. Pre-pandemic event-study coefficients (2018 Q1&ndash;2019 Q3) provide a direct falsification test. Threats include pre-existing structural booms/busts correlated with tourism or retail shares, simultaneous shifts in remote work (NAICS 54) or manufacturing (NAICS 31&ndash;33), and 2020 wage composition bias—all tested explicitly below.
+      </p>
+      <p>
+        To distinguish aggregate county composition changes from within-sector wage pressures, I also estimate a county &times; sector &times; quarter specification absorbing county-by-quarter (<var>&mu;</var><sub>c,t</sub>) and county-by-sector-by-calendar-quarter (<var>&psi;</var><sub>c,k,q(t)</sub>) fixed effects, comparing high-contact sectors directly against non-contact sectors inside the same county and quarter.
+      </p>
+    </section>
+
+    <section id="results" class="section-block">
+      <div class="prose">
+        <h2>5. Main Results</h2>
+        <p>
+          Pre-pandemic parallel-trends tests yield joint Wald p-values of <span class="result-slot is-pending" data-result="es_emp_pretrend_p" data-format="pval">{{RESULT: emp pretrend p}}</span> for employment, <span class="result-slot is-pending" data-result="es_wage_pretrend_p" data-format="pval">{{RESULT: wage pretrend p}}</span> for real weekly wages, and <span class="result-slot is-pending" data-result="es_estab_pretrend_p" data-format="pval">{{RESULT: estab pretrend p}}</span> for establishments.
+          <span class="result-slot is-pending">{{RESULT: main interpretation of pre-trends, acute shock trough, late recovery convergence vs. hysteresis, and wage composition dynamics}}</span>
+        </p>
+      </div>
+
+      <div class="panel-card" aria-labelledby="es-explorer-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="es-explorer-heading" class="panel-title">Interactive Event-Study Explorer</h3>
+            <p class="panel-subtitle">Dynamic coefficients per +10pp 2019 high-contact share (Ref = 2019 Q4, shaded 95% CIs).</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="es-outcome">Outcome Variable</label>
+            <select id="es-outcome">
+              <option value="log_emp">Log Employment</option>
+              <option value="log_real_wage">Log Real Weekly Wage</option>
+              <option value="log_estabs">Log Establishments</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="es-spec">Specification (for Log Employment)</label>
+            <select id="es-spec">
+              <option value="baseline">Baseline (County&times;Qtr &amp; State&times;Time FE)</option>
+              <option value="state_cluster">State-Clustered SEs</option>
+              <option value="weighted">2019 Employment-Weighted WLS</option>
+              <option value="controls">+ Pre-Trend &amp; Sector Controls &times; Post</option>
+              <option value="naics72">Hospitality Only (NAICS 72)</option>
+              <option value="trimmed">Trimmed 1st&ndash;99th Pctile Exposure</option>
+              <option value="metro_compare">Overlay: Metro vs. Non-Metro</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="es-chart" class="chart-container" role="img" aria-label="Dynamic event study chart"></div>
+        <div id="es-meta" class="chart-meta-strip"></div>
+      </div>
+
+      <h3>Pooled Phase Difference-in-Differences Summary</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Regime (vs. 2018 Q1&ndash;2019 Q4)</th>
+              <th class="num">Log Employment</th>
+              <th class="num">Log Real Weekly Wage</th>
+              <th class="num">Log Establishments</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Acute Shock (2020 Q2&ndash;2021 Q1) &times; HC<sub>10pp</sub></td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_acute_coef" data-format="coef">{{RESULT: emp acute}}</span> (<span class="result-slot is-pending" data-result="did_emp_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_wage_acute_coef" data-format="coef">{{RESULT: wage acute}}</span> (<span class="result-slot is-pending" data-result="did_wage_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_estab_acute_coef" data-format="coef">{{RESULT: estab acute}}</span> (<span class="result-slot is-pending" data-result="did_estab_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>Reopening (2021 Q2&ndash;2022 Q4) &times; HC<sub>10pp</sub></td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_reopen_coef" data-format="coef">{{RESULT: emp reopen}}</span> (<span class="result-slot is-pending" data-result="did_emp_reopen_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_wage_reopen_coef" data-format="coef">{{RESULT: wage reopen}}</span> (<span class="result-slot is-pending" data-result="did_wage_reopen_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_estab_reopen_coef" data-format="coef">{{RESULT: estab reopen}}</span> (<span class="result-slot is-pending" data-result="did_estab_reopen_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>Late Recovery (2023 Q1&ndash;Latest) &times; HC<sub>10pp</sub></td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_late_coef" data-format="coef">{{RESULT: emp late}}</span> (<span class="result-slot is-pending" data-result="did_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_wage_late_coef" data-format="coef">{{RESULT: wage late}}</span> (<span class="result-slot is-pending" data-result="did_wage_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_estab_late_coef" data-format="coef">{{RESULT: estab late}}</span> (<span class="result-slot is-pending" data-result="did_estab_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>Within-FE R<sup>2</sup> (Absorbed)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_r2_within" data-format="coef">{{RESULT: emp R2}}</span></td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_wage_r2_within" data-format="coef">{{RESULT: wage R2}}</span></td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_estab_r2_within" data-format="coef">{{RESULT: estab R2}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose">
+        <strong>Within-County Sectoral Reallocation:</strong> Across <span class="result-slot is-pending" data-result="td_n_obs" data-format="int">{{RESULT: triple diff obs}}</span> county-sector-quarter observations in <span class="result-slot is-pending" data-result="td_n_counties" data-format="int">{{RESULT: triple diff counties}}</span> counties (absorbing county &times; quarter and county &times; sector &times; season fixed effects), high-contact sectors lagged non-contact sectors inside the same county by <span class="result-slot is-pending" data-result="td_hc_sector_acute_coef" data-format="coef">{{RESULT: sector acute emp}}</span> (SE <span class="result-slot is-pending" data-result="td_hc_sector_acute_se" data-format="se">{{RESULT: se}}</span>) during 2020&ndash;2021 and <span class="result-slot is-pending" data-result="td_hc_sector_late_coef" data-format="coef">{{RESULT: sector late emp}}</span> (SE <span class="result-slot is-pending" data-result="td_hc_sector_late_se" data-format="se">{{RESULT: se}}</span>) in 2023+, while within-sector real wages in high-contact industries shifted by <span class="result-slot is-pending" data-result="td_hc_sector_wage_late_coef" data-format="coef">{{RESULT: sector late wage}}</span> (SE <span class="result-slot is-pending" data-result="td_hc_sector_wage_late_se" data-format="se">{{RESULT: se}}</span>).
+      </p>
+    </section>
+
+    <section id="heterogeneity" class="section-block">
+      <div class="prose">
+        <h2>6. Heterogeneity Across Local Labor Markets</h2>
+        <p>
+          Splitting the balanced panel into Metropolitan (<span class="result-slot is-pending" data-result="het_metro_n_counties" data-format="int">{{RESULT: metro counties}}</span> counties) and Non-Metropolitan (<span class="result-slot is-pending" data-result="het_nonmetro_n_counties" data-format="int">{{RESULT: nonmetro counties}}</span> counties) labor markets, above- versus below-median 2019 remote-work share (NAICS 54), and baseline wage levels tests Hypothesis H3.
+          <span class="result-slot is-pending">{{RESULT: heterogeneity interpretation comparing Metro vs. Non-Metro and remote-capable subgroups}}</span>
+        </p>
+      </div>
+
+      <div class="panel-card" aria-labelledby="het-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="het-heading" class="panel-title">Subgroup &amp; Robustness Forest Explorer</h3>
+            <p class="panel-subtitle">Compare point estimates and 95% confidence intervals across subsamples and alternative specifications.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Horizon toggle">
+            <button type="button" class="btn is-active" data-horizon="acute">Acute (2020 Q2&ndash;2021 Q1)</button>
+            <button type="button" class="btn" data-horizon="reopen">Reopening (2021 Q2&ndash;2022 Q4)</button>
+            <button type="button" class="btn" data-horizon="late">Late (2023 Q1&ndash;Latest)</button>
+          </div>
+        </div>
+        <div id="forest-chart" class="chart-container" role="img" aria-label="Heterogeneity and robustness forest plot"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subgroup</th>
+              <th class="num">Acute Emp Coef (SE)</th>
+              <th class="num">Late Emp Coef (SE)</th>
+              <th class="num">Late Real Wage Coef (SE)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Metropolitan Counties (RUCC 1&ndash;3)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_metro_emp_acute_coef" data-format="coef">{{RESULT: metro acute}}</span> (<span class="result-slot is-pending" data-result="het_metro_emp_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_metro_emp_late_coef" data-format="coef">{{RESULT: metro late}}</span> (<span class="result-slot is-pending" data-result="het_metro_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_metro_wage_late_coef" data-format="coef">{{RESULT: metro wage late}}</span> (<span class="result-slot is-pending" data-result="het_metro_wage_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>Non-Metropolitan Counties (RUCC 4&ndash;9)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_nonmetro_emp_acute_coef" data-format="coef">{{RESULT: nonmetro acute}}</span> (<span class="result-slot is-pending" data-result="het_nonmetro_emp_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_nonmetro_emp_late_coef" data-format="coef">{{RESULT: nonmetro late}}</span> (<span class="result-slot is-pending" data-result="het_nonmetro_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_nonmetro_wage_late_coef" data-format="coef">{{RESULT: nonmetro wage late}}</span> (<span class="result-slot is-pending" data-result="het_nonmetro_wage_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>High Remote-Capable Share (NAICS 54 &ge; med.)</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_high_remote_emp_late_coef" data-format="coef">{{RESULT: high remote late}}</span> (<span class="result-slot is-pending" data-result="het_high_remote_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>Low Remote-Capable Share (NAICS 54 &lt; med.)</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_low_remote_emp_late_coef" data-format="coef">{{RESULT: low remote late}}</span> (<span class="result-slot is-pending" data-result="het_low_remote_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>High Baseline Weekly Wage (&ge; med.)</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_high_wage_emp_late_coef" data-format="coef">{{RESULT: high wage late}}</span> (<span class="result-slot is-pending" data-result="het_high_wage_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>Low Baseline Weekly Wage (&lt; med.)</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><span class="result-slot is-pending" data-result="het_low_wage_emp_late_coef" data-format="coef">{{RESULT: low wage late}}</span> (<span class="result-slot is-pending" data-result="het_low_wage_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num">&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="robustness" class="section-block">
+      <div class="prose">
+        <h2>7. Robustness &amp; Sensitivity Checks</h2>
+        <p>
+          Following best practices for shift-share exposure designs (Goldsmith-Pinkham, Sorkin, &amp; Swift, 2020; Borusyak, Hull, &amp; Jaravel, 2022), I test sensitivity across alternative clustering, weighting, trend controls, leave-one-sector-out exposure definitions, extreme-county trimming, and a leave-county-out Bartik benchmark (late-period correlation <em>r</em> = <span class="result-slot is-pending" data-result="rob_bartik_corr" data-format="coef">{{RESULT: Bartik corr}}</span>; FE slope <span class="result-slot is-pending" data-result="rob_bartik_iv_slope" data-format="coef">{{RESULT: Bartik slope}}</span>, SE <span class="result-slot is-pending" data-result="rob_bartik_iv_se" data-format="se">{{RESULT: Bartik SE}}</span>).
+          <span class="result-slot is-pending">{{RESULT: robustness takeaway narrative}}</span>
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th class="num">Acute (2020 Q2&ndash;2021 Q1)</th>
+              <th class="num">Late (2023 Q1&ndash;Latest)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Baseline (County-Clustered SEs, Unweighted)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_acute_coef" data-format="coef">{{RESULT: base acute}}</span> (<span class="result-slot is-pending" data-result="did_emp_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="did_emp_late_coef" data-format="coef">{{RESULT: base late}}</span> (<span class="result-slot is-pending" data-result="did_emp_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>2. State-Clustered Standard Errors</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_state_cluster_acute_coef" data-format="coef">{{RESULT: state SE acute}}</span> (<span class="result-slot is-pending" data-result="rob_state_cluster_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_state_cluster_late_coef" data-format="coef">{{RESULT: state SE late}}</span> (<span class="result-slot is-pending" data-result="rob_state_cluster_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>3. 2019 Employment-Weighted WLS</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_weighted_acute_coef" data-format="coef">{{RESULT: WLS acute}}</span> (<span class="result-slot is-pending" data-result="rob_weighted_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_weighted_late_coef" data-format="coef">{{RESULT: WLS late}}</span> (<span class="result-slot is-pending" data-result="rob_weighted_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>4. + Pre-Trend (2018&ndash;19) &amp; NAICS 54 / 31&ndash;33 &times; Post</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_controls_acute_coef" data-format="coef">{{RESULT: controls acute}}</span> (<span class="result-slot is-pending" data-result="rob_controls_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_controls_late_coef" data-format="coef">{{RESULT: controls late}}</span> (<span class="result-slot is-pending" data-result="rob_controls_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>5a. Hospitality Only (NAICS 72 Exposure)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_naics72_acute_coef" data-format="coef">{{RESULT: NAICS72 acute}}</span> (<span class="result-slot is-pending" data-result="rob_naics72_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_naics72_late_coef" data-format="coef">{{RESULT: NAICS72 late}}</span> (<span class="result-slot is-pending" data-result="rob_naics72_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>5b. Leave-Out Hospitality (Retail + Arts/Rec Only)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_ex72_acute_coef" data-format="coef">{{RESULT: ex72 acute}}</span> (<span class="result-slot is-pending" data-result="rob_ex72_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_ex72_late_coef" data-format="coef">{{RESULT: ex72 late}}</span> (<span class="result-slot is-pending" data-result="rob_ex72_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+            <tr>
+              <td>6. Trimmed Sample (Drop Top/Bottom 1% Exposure)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_trimmed_acute_coef" data-format="coef">{{RESULT: trimmed acute}}</span> (<span class="result-slot is-pending" data-result="rob_trimmed_acute_se" data-format="se">{{RESULT: se}}</span>)</td>
+              <td class="num"><span class="result-slot is-pending" data-result="rob_trimmed_late_coef" data-format="coef">{{RESULT: trimmed late}}</span> (<span class="result-slot is-pending" data-result="rob_trimmed_late_se" data-format="se">{{RESULT: se}}</span>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary class="details-summary">State-Level Latest Recovery Table (All 50 States + DC)</summary>
+        <div class="table-wrap">
+          <table id="state-summary-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th class="num">Balanced Counties</th>
+                <th class="num">2019 High-Contact Mean</th>
+                <th class="num">Employment vs. 2019 Q</th>
+                <th class="num">Real Wage vs. 2019 Q</th>
+                <th class="num">Establishments vs. 2019 Q</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="limitations" class="section-block prose">
+      <h2>8. Limitations</h2>
+      <ul>
+        <li><strong>UI Coverage Excludes Informal &amp; Gig Work:</strong> QCEW covers unemployment-insurance payroll jobs, omitting self-employed proprietors, independent contractors, and gig workers who expanded during remote and delivery shifts.</li>
+        <li><strong>Confidentiality Suppression in Small Counties:</strong> To protect employer anonymity, BLS suppresses small cells (<code>disclosure_code = "N"</code>). Requiring a strictly balanced panel and treating suppressed 2-digit sectors as zero when summing baseline shares understates rare sector counts in tiny rural counties.</li>
+        <li><strong>Connecticut Geographic Break:</strong> Connecticut replaced its eight historical counties with nine Planning Regions starting in 2024 Q1; Connecticut is excluded from balanced county regressions (though retained in state-level aggregates).</li>
+        <li><strong>2020 Average Weekly Wage Composition Bias:</strong> QCEW reports aggregate payroll divided by employment rather than fixed-worker hourly wage rates, so disproportionate layoffs of lower-paid service workers mechanically raise county average wages in 2020. The within-county sectoral specification mitigates this bias but does not observe worker tenure or hours worked.</li>
+        <li><strong>Within-State Exposure Identification:</strong> State-by-quarter fixed effects absorb state lockdowns and fiscal transfers, but unobservable county-level shocks correlated with tourism or urban amenities (such as differential remote-worker in-migration) could still confound long-run estimates.</li>
+      </ul>
+    </section>
+
+    <section id="methodology-note" class="section-block prose">
+      <h2>9. How This Was Made</h2>
+      <p>
+        This is an independent personal research project built by me with AI coding assistance using strictly public U.S. government datasets. Data ingestion, econometric estimation (<code>linearmodels</code>), static figures, and exported JSON files are fully reproducible via <code>python run_all.py</code>. Source code is hosted on GitHub at
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/county-pandemic-recovery/code" target="_blank" rel="noopener noreferrer">github.com/jamieli1201/jamieli1201.github.io/…/county-pandemic-recovery/code</a>.
+      </p>
+    </section>
+
+    <section id="references" class="section-block">
+      <h2>10. References</h2>
+      <ol class="ref-list">
+        <li>Autor, D., Dube, A., &amp; McGrew, A. (2023; updated 2024/2025). <em>The Unexpected Compression: Competition at Work in the Low Wage Labor Market</em>. NBER Working Paper No. 31010.</li>
+        <li>Bertrand, M., Duflo, E., &amp; Mullainathan, S. (2004). How Much Should We Trust Differences-in-Differences Estimates? <em>The Quarterly Journal of Economics</em>, 119(1), 249&ndash;275.</li>
+        <li>Borusyak, K., Hull, P., &amp; Jaravel, X. (2022). Quasi-Experimental Shift-Share Research Designs. <em>The Review of Economic Studies</em>, 89(1), 181&ndash;213.</li>
+        <li>Chetty, R., Friedman, J. N., Hendren, N., Stepner, M., &amp; the Opportunity Insights Team (2024). The Economic Impacts of COVID-19: Evidence from a New Public Database Built Using Private Sector Data. <em>The Quarterly Journal of Economics</em>, 139(2), 829&ndash;889.</li>
+        <li>Dingel, J. I., &amp; Neiman, B. (2020). How Many Jobs Can Be Done at Home? <em>Journal of Public Economics</em>, 189, 104235.</li>
+        <li>Goldsmith-Pinkham, P., Sorkin, I., &amp; Swift, H. (2020). Bartik Instruments: What, When, Why, and How. <em>American Economic Review</em>, 110(8), 2586&ndash;2624.</li>
+      </ol>
+    </section>
+
+    <section id="data-sources" class="section-block">
+      <h2>11. Data Sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Source / Endpoint</th>
+              <th>Frequency</th>
+              <th>Coverage</th>
+              <th>Geography</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BLS QCEW Industry CSV Slices</td>
+              <td><code>https://data.bls.gov/cew/data/api/{year}/{qtr}/industry/{code}.csv</code> (codes: <code>10</code>, <code>72</code>, <code>71</code>, <code>44_45</code>, <code>54</code>, <code>62</code>, <code>31_33</code>, <code>23</code>)</td>
+              <td>Quarterly</td>
+              <td>2018 Q1 &ndash; Latest</td>
+              <td>U.S., States, Counties</td>
+            </tr>
+            <tr>
+              <td>FRED CPI for All Urban Consumers</td>
+              <td><code>https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL</code></td>
+              <td>Monthly (averaged quarterly)</td>
+              <td>1947 &ndash; Latest</td>
+              <td>U.S. City Average</td>
+            </tr>
+            <tr>
+              <td>USDA ERS Rural-Urban Continuum Codes (2023) <span class="badge-verify">VERIFY</span></td>
+              <td><code>https://www.ers.usda.gov/webdocs/DataFiles/53225/Ruralurbancontinuumcodes2023.csv</code></td>
+              <td>Cross-sectional (2023)</td>
+              <td>2020 Census vintage</td>
+              <td>U.S. Counties</td>
+            </tr>
+            <tr>
+              <td>BLS QCEW Area Titles <span class="badge-verify">VERIFY</span></td>
+              <td><code>https://data.bls.gov/cew/doc/titles/area/area_titles.csv</code> / <code>bls.gov/cew/classifications/areas/area-titles-csv.csv</code></td>
+              <td>Reference table</td>
+              <td>Current classification</td>
+              <td>U.S., States, Counties</td>
+            </tr>
+            <tr>
+              <td>U.S. Atlas County TopoJSON (1:10m Albers USA)</td>
+              <td><code>https://cdn.jsdelivr.net/npm/us-atlas@3/counties-albers-10m.json</code></td>
+              <td>Static geometry</td>
+              <td>2020 Census counties</td>
+              <td>U.S. States &amp; Counties</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Independent Empirical Economics Project &bull; Built with Python, <code>linearmodels</code>, and D3.js &bull; All empirical quantities populated automatically from <code>data/results.json</code>.
+    </footer>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+</body>
+</html>
