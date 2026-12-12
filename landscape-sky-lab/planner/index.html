@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Field Planner | Landscape &amp; Night-Sky Lab</title>
+  <meta name="description" content="Offline-ready astronomy, 4000-5000m altitude refraction, terrain horizon mask, and explainable light/weather planner for landscape and Milky Way photography.">
+  <meta name="theme-color" content="#1A2330">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="../styles/theme.css">
+  <style>
+    .planner-wrap { padding-bottom: 84px; }
+    .hero-bar { padding: var(--space-4) 0 var(--space-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); align-items: center; }
+    .controls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+    .field label { display: block; font-size: var(--text-xs); color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+    .field input, .field select {
+      width: 100%; min-height: var(--touch-min); padding: 8px 10px;
+      border-radius: var(--radius-md); border: 1px solid var(--rule);
+      background: var(--bg); color: var(--ink); font: 500 0.95rem/1.2 var(--sans);
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+    .kpi { background: var(--bg-soft); border: 1px solid var(--rule); border-radius: var(--radius-md); padding: var(--space-3); }
+    .kpi-lbl { font-size: var(--text-xs); color: var(--muted); }
+    .kpi-val { font-size: 1.05rem; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-val small { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--ink-2); margin-top: 3px; }
+    .status-banner { padding: 10px 14px; border-radius: var(--radius-md); font-size: var(--text-sm); margin-bottom: var(--space-3); border: 1px solid var(--rule); }
+    .status-banner.ok { background: var(--good-soft); color: var(--ink); }
+    .status-banner.warn { background: var(--warn-soft); color: var(--ink); }
+    .canvas-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--text-xs); color: var(--ink-2); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--bg); border-top: 1px solid var(--rule);
+      display: flex; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .tab-btn {
+      flex: 1; min-height: var(--touch-min); border: 0; background: transparent; color: var(--ink-2);
+      font: 600 var(--text-xs)/1.1 var(--sans); border-radius: var(--radius-md); cursor: pointer; padding: 6px 4px;
+    }
+    .tab-btn[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+    .w-hour { border: 1px solid var(--rule); border-radius: var(--radius-md); padding: var(--space-3); margin-bottom: var(--space-2); background: var(--bg); }
+    .w-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .w-factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: var(--text-xs); color: var(--ink-2); }
+    .w-factor { display: flex; justify-content: space-between; gap: 8px; }
+    .w-alert { margin-top: 6px; font-size: var(--text-xs); color: var(--warn); font-weight: 500; }
+    .w-slider { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-xs); margin-bottom: 8px; }
+    .trip-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: var(--radius-md); margin-bottom: 8px; background: var(--bg); }
+    .trip-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .meta-line { font-size: var(--text-xs); color: var(--ink-2); }
+    .trip-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: var(--text-xs); }
+    details.formula { margin-top: var(--space-3); padding: 10px 14px; border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--bg-soft); font-size: var(--text-sm); }
+    details.formula summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+    @media (max-width: 820px) {
+      .controls-grid, .kpi-grid, .w-factors { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="./index.html" aria-current="page">Field Planner</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://jamieli1201.github.io/video-field-kit/" rel="noopener">Video Field Kit ↗</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap planner-wrap">
+    <section class="hero-bar">
+      <div>
+        <h1 style="font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:4px">High-Altitude Field Planner</h1>
+        <p style="margin:0;color:var(--ink-2);font-size:var(--text-sm)">Plain-JS astronomy, 4000–5000 m refraction &amp; horizon dip, 360° DEM terrain mask, and offline weather scoring.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span id="offline-badge" class="chip">Checking cache...</span>
+        <span id="pill-pressure" class="chip">– hPa</span>
+        <span id="pill-polar" class="chip">–</span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:var(--space-4)">
+      <div class="controls-grid">
+        <div class="field" style="grid-column: span 2">
+          <label for="spot-select">Saved Location / Preset</label>
+          <select id="spot-select"></select>
+        </div>
+        <div class="field">
+          <label for="inp-date">Local Date</label>
+          <input type="date" id="inp-date">
+        </div>
+        <div class="field">
+          <label for="inp-time">Local Clock Time</label>
+          <input type="time" id="inp-time">
+        </div>
+        <div class="field"><label for="inp-name">Location Name</label><input type="text" id="inp-name"></div>
+        <div class="field"><label for="inp-lat">Latitude (°N)</label><input type="number" step="0.0001" id="inp-lat"></div>
+        <div class="field"><label for="inp-lon">Longitude (°E)</label><input type="number" step="0.0001" id="inp-lon"></div>
+        <div class="field"><label for="inp-tz">UTC Offset (hours)</label><input type="number" step="0.5" id="inp-tz"></div>
+        <div class="field"><label for="inp-elev">Observer Altitude (m ASL)</label><input type="number" step="10" id="inp-elev"></div>
+        <div class="field"><label for="inp-rel-elev">Height Above Horizon Valley (m)</label><input type="number" step="10" id="inp-rel-elev"></div>
+        <div class="field"><label for="inp-temp">Air Temp (°C, refraction)</label><input type="number" step="1" value="-2" id="inp-temp"></div>
+        <div class="field" style="display:flex;align-items:flex-end;gap:8px">
+          <button type="button" class="btn" id="btn-gps" style="flex:1">Use GPS</button>
+          <button type="button" class="btn btn-primary" id="btn-save-spot" style="flex:1">Save Spot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SKY & EPHEMERIS -->
+    <section class="tab-panel" id="panel-sky">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Sun, Twilights &amp; Night Window</h2>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-lbl">Effective Sunrise</div><div class="kpi-val" id="out-sunrise">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Effective Sunset</div><div class="kpi-val" id="out-sunset">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Golden Hour (-4° to +6°)</div><div class="kpi-val" id="out-golden">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Twilights (Civil / Astro)</div><div class="kpi-val" id="out-twilight">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Moon Phase &amp; Position</div><div class="kpi-val" id="out-moon">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Milky Way Core Window</div><div class="kpi-val" id="out-mw">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Celestial Pole / Polaris</div><div class="kpi-val" id="out-polaris">–</div></div>
+            <div class="kpi"><div class="kpi-lbl">Star-Trail Shutter Rules</div><div class="kpi-val" id="out-exposure">–</div></div>
+          </div>
+          <div class="grid-2" style="margin-top:var(--space-3)">
+            <div class="field"><label for="inp-focal">Focal Length (mm)</label><input type="number" id="inp-focal" value="24" min="8" max="600"></div>
+            <div class="field"><label for="inp-pitch">Sensor Pixel Pitch (um, editable)</label><input type="number" id="inp-pitch" value="3.76" step="0.01" min="1" max="15"></div>
+          </div>
+          <details class="formula">
+            <summary>Formulas &amp; Sources for Every Number</summary>
+            <ul>
+              <li><strong>Solar &amp; Lunar Ephemeris:</strong> Jean Meeus <em>Astronomical Algorithms</em> (2nd ed., Ch. 25 Sun, Ch. 47 60-term ELP2000-82 Moon, Ch. 40 WGS84 oblate topocentric parallax, Espenak ΔT). Validated against <code>astropy 8.0.3</code>.</li>
+              <li><strong>High-Altitude Refraction:</strong> Barometric pressure <code>P(h) = 1013.25 × (1 − 2.25577e-5·h)^5.25588</code> hPa; Bennett (1982) refraction scaled by <code>(P/1010)·(283.15/(273.15+T))</code>. At 4700 m (~565 hPa), horizon refraction drops ~44% vs sea level.</li>
+              <li><strong>Geometric Horizon Dip:</strong> <code>θ_dip = arccos(R_earth / (R_earth + h_rel))</code> using height above valley/horizon floor.</li>
+              <li><strong>Galactic Core &amp; Polaris:</strong> Sgr A* J2000 (17h45m40.04s, -29°00′28.1″) and Polaris J2000 + proper motion, precessed rigorously with IAU 1976/Meeus Ch. 21 + nutation.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2>24h Altitude Curve &amp; Polar Sky Dome</h2>
+          <div class="canvas-box">
+            <canvas id="cv-curve" aria-label="24-hour altitude curve for Sun, Moon, and Milky Way Core"></canvas>
+            <canvas id="cv-polar" aria-label="360 degree polar sky and terrain horizon projection"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--gold)"></i>Sun</span>
+              <span><i class="dot" style="background:var(--accent)"></i>Moon</span>
+              <span><i class="dot" style="background:var(--astro)"></i>Milky Way Core</span>
+              <span><i class="dot" style="background:var(--warn)"></i>Terrain Mask</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TERRAIN HORIZON -->
+    <section class="tab-panel" id="panel-horizon" hidden>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">360° Terrain Horizon Mask</h2>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--ink-2)">Samples 360 terrain elevations (72 azimuths × 5 radii from 1.2 km to 42 km) via Copernicus GLO-90 DEM and caches offline.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-fetch-horizon">Fetch 360° Terrain Horizon</button>
+        </div>
+        <div id="horizon-status" class="status-banner warn">Checking cache...</div>
+        <details class="formula">
+          <summary>Terrain Mask Geometry &amp; API Limits</summary>
+          <p>Endpoint: key-free <code>api.open-meteo.com/v1/elevation</code> (CORS <code>*</code>, batched 95 coords/call, 4 calls per viewpoint vs 600/min limit). Mask angle accounts for terrestrial curvature and high-altitude refraction: <code>α(az) = max_d atan2(E(d,az) − E_obs − d²/(2·R_eff), d)</code> where <code>R_eff = R_earth / (1 − 0.13·P/1013.25)</code>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIGHT & WEATHER SCORE -->
+    <section class="tab-panel" id="panel-weather" hidden>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">Explainable Light &amp; Night-Sky Score</h2>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--ink-2)">Hourly cloud layers (low/mid/high), visibility, wind stability, precip, temp, and CAMS aerosol optical depth (AOD) / dust.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="weather-mode" style="min-height:var(--touch-min);padding:8px 12px;border-radius:var(--radius-md);border:1px solid var(--rule);background:var(--bg);color:var(--ink)">
+              <option value="landscape">Landscape Golden/Blue Hour</option>
+              <option value="astro">Astro / Milky Way Night</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="btn-fetch-weather">Fetch / Cache 3-Day Forecast</button>
+          </div>
+        </div>
+        <div id="weather-status" class="status-banner warn">Checking forecast cache...</div>
+        <details class="formula" style="margin-bottom:14px">
+          <summary>Edit Scoring Weights</summary>
+          <div id="weights-editor" class="grid-3" style="margin-top:10px"></div>
+        </details>
+        <div id="weather-hours"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRIP BOARD & EXPORTS -->
+    <section class="tab-panel" id="panel-trip" hidden>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+          <div>
+            <h2 style="margin:0">Trip Board &amp; Field Exports</h2>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--ink-2)">Preloaded Tibet presets are labeled <em>Example</em>. Add/edit spots, import/export GPX, export ICS calendar windows, or print.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px" class="no-print">
+            <label class="btn" style="cursor:pointer">Import GPX <input type="file" id="inp-gpx-file" accept=".gpx,application/gpx+xml" hidden></label>
+            <button type="button" class="btn" id="btn-export-gpx">Export GPX</button>
+            <button type="button" class="btn" id="btn-export-ics">Export ICS</button>
+            <button type="button" class="btn btn-primary" id="btn-print">Print Sheet</button>
+          </div>
+        </div>
+        <div id="trip-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav no-print" aria-label="Planner sections">
+    <button type="button" class="tab-btn" data-tab="sky" aria-selected="true">Sky &amp; Astro</button>
+    <button type="button" class="tab-btn" data-tab="horizon" aria-selected="false">Terrain 360°</button>
+    <button type="button" class="tab-btn" data-tab="weather" aria-selected="false">Light Score</button>
+    <button type="button" class="tab-btn" data-tab="trip" aria-selected="false">Trip Board</button>
+  </nav>
+
+  <script src="./astronomy.js"></script>
+  <script src="./horizon.js"></script>
+  <script src="./weather.js"></script>
+  <script src="./trip.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field &amp; Editing Workflows | Landscape &amp; Night-Sky Lab</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="../planner/index.html">Field Planner</a>
+        <a href="./index.html" aria-current="page">Docs</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:var(--space-6)">
+    <p><a href="./index.html">← Back to Docs</a></p>
+    <h1>Workflows: Card-to-Timeline &amp; High-Altitude Night Sky</h1>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2>Workflow A — Card to DaVinci Resolve Timeline (Travel Documentary)</h2>
+      <p style="color:var(--ink-2)">Designed to pair directly with <a href="https://jamieli1201.github.io/video-field-kit/" rel="noopener">Video Field Kit</a> (field capture/ND/card checks) and <a href="https://github.com/jamieli1201/photo-exif-stats" rel="noopener">EXIF Lens-Usage Stats</a>.</p>
+      <ol>
+        <li><strong>Dual-Destination Offload (Module 1):</strong> Copy card <code>DCIM/</code> + <code>M4ROOT/</code> to SSD A and SSD B with streaming SHA-256 verification and resumable manifest:<br>
+          <code>lsl offload /Volumes/CARD /Volumes/SSD_A/Tibet /Volumes/SSD_B/Tibet</code><br>
+          Re-verify drive integrity months later with <code>lsl verify /Volumes/SSD_A/Tibet/lsl_offload_manifest.json</code>.</li>
+        <li><strong>Catalog, Sensor-Dust Audit &amp; Sequence Grouping:</strong><br>
+          <code>lsl ingest /Volumes/SSD_A/Tibet --db tibet.sqlite --csv report.csv</code><br>
+          Inspect sequences, 100% zoom, and reason codes in <code>lsl serve --db tibet.sqlite</code>. Merge ratings back to Lightroom/Bridge XMP safely with dry-run + backup first (<code>--xmp-dry-run</code> then <code>--xmp-apply</code>).</li>
+        <li><strong>Compute High-Res Merges in Linear Scene-Referred Data (Module 2):</strong> Run focus stacks, exposure brackets, panos, or time-lapses from DNG/TIFF into 16-bit ProPhoto/AdobeRGB TIFF or 32-bit float EXR with <code>.provenance.json</code>.</li>
+        <li><strong>Footage Scan, Transcription &amp; Resolve Selects (Module 3):</strong><br>
+          <code>lsl footage scan /Volumes/SSD_A/Tibet/Clip --out-dir ./cache --selects-fcpxml selects.fcpxml --duration 120</code><br>
+          In DaVinci Resolve Studio: <em>File → Import → Timeline → selects.fcpxml</em>. Clips stay in place on your SSD (zero duplication), frame boundaries align cleanly to <code>1001/24000s</code> or <code>1001/30000s</code>, and markers carry transcript &amp; QA reason codes.</li>
+      </ol>
+    </section>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2>Workflow B — Tibet 4500–5200 m Night-Sky &amp; Milky Way Stack</h2>
+      <ol>
+        <li><strong>Before Leaving Signal (Module 4):</strong> In the <a href="../planner/index.html">Field Planner</a>, load each camp/pass, click <em>Fetch 360° Terrain Horizon</em> and <em>Fetch / Cache 3-Day Forecast</em>. Verify the <code>Offline ready</code> badge and switch to <strong>Red Night</strong> mode in the field.</li>
+        <li><strong>Capture:</strong> Shoot 10–20 light frames plus optional dark frames at identical shutter/ISO/temperature. Check NPF shutter limit at your lens focal length &amp; sensor pixel pitch.</li>
+        <li><strong>Stack &amp; Separate Foreground (Module 2):</strong><br>
+          <code>lsl merge astro namtso_mw.tif light_*.dng --darks dark_*.dng --color-space ProPhotoRGB --save-float-tiff</code><br>
+          The engine removes hot pixels &amp; master dark, matches star triangles, fits 2nd-order polynomial distortion alignment across rotating star fields, masks satellite streaks, separates stationary mountain foreground via temporal+spatial consensus, and fits a robust 2D skyglow gradient surface.</li>
+        <li><strong>Optional Star Trails:</strong> Run <code>lsl merge trails namtso_trails.tif light_*.dng --mode comet</code> to bridge shutter-interval gaps and render smooth comet tails.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/landscape-sky-lab/code">Code on GitHub</a></div></footer>
+  <script>
+    (function(){
+      const KEY = "lsl_theme";
+      function apply(t){
+        document.documentElement.setAttribute("data-theme", t);
+        try{ localStorage.setItem(KEY, t); }catch(e){}
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+      }
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.onclick = () => apply(b.dataset.themeBtn));
+      try{ const s = localStorage.getItem(KEY); if(s) apply(s); }catch(e){}
+    })();
+  </script>
+</body>
+</html>
