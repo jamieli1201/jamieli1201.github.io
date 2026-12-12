@@ -186,8 +186,9 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 /* Footer */
 .site-foot { border-top: 1px solid var(--rule); }
 .site-foot .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 36px; font-size: 14px; color: var(--muted); }
-.site-foot a { color: var(--muted); }
+.site-foot a { color: var(--muted); white-space: nowrap; }
 .site-foot a:hover { color: var(--accent); }
+.site-foot .aka { display: block; margin-top: 6px; font-size: 13px; }
 
 /* Photography page */
 .page-head { padding: 48px 0 72px; }
