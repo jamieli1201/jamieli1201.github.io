@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modeling Lab — Cantus &amp; Lattice</title>
+  <meta name="description" content="Statistical sequence models, neural networks, and opus-grouped composer/era classifiers evaluated honestly against baselines.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Predictive Modeling &amp; Network Analysis</p>
+        <h1>Sequence Models, Style Attribution &amp; Honest Baselines</h1>
+        <p class="lead">
+          Two independent modeling paradigms evaluated strictly with opus/work-grouped splits so movements from the same sonata, quartet, or cycle never leak between training and test sets.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <figure class="figure-box">
+        <img src="data/figures/fig4_model_benchmarks.svg" alt="Two-panel benchmark chart comparing next-chord cross-entropy and work-grouped style attribution accuracy across baselines and ML models.">
+        <figcaption>
+          <strong>Figure 4.</strong> Left: Held-out cross-entropy (bits/chord, lower is better) over <span data-result="models.sequence_modeling.test_transitions" data-format="int">—</span> test transitions across 48 canonical chord classes. Right: 5-fold work-grouped balanced accuracy for Era &amp; 7-Composer attribution.
+        </figcaption>
+      </figure>
+
+      <section class="section-tight">
+        <p class="eyebrow">Modeling Family 01</p>
+        <h2>Next-Chord Harmonic Sequence Prediction</h2>
+        <p class="muted">
+          Trained on <span data-result="models.sequence_modeling.train_transitions" data-format="int">—</span> chord transitions (<span data-result="models.sequence_modeling.train_works" data-format="int">—</span> work groups) and evaluated on <span data-result="models.sequence_modeling.test_transitions" data-format="int">—</span> held-out transitions (<span data-result="models.sequence_modeling.test_works" data-format="int">—</span> work groups) across the top 47 canonical chord classes plus <code>&lt;OTHER&gt;</code> (covering <span data-result="models.sequence_modeling.top_vocab_coverage" data-format="pct1">—</span> of training events).
+        </p>
+
+        <div class="table-scroll" style="margin:1rem 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Family</th>
+                <th class="num">Cross-Entropy (bits)</th>
+                <th class="num">Perplexity</th>
+                <th class="num">Top-1 Acc</th>
+                <th class="num">Top-3 Acc</th>
+              </tr>
+            </thead>
+            <tbody id="seq-models-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>What the sequence gap teaches:</strong> Knowing only chord frequency (Unigram) drops uncertainty from <span data-result="headline.uniform_ce_bits" data-format="dec2">—</span> bits to <span data-result="headline.unigram_ce_bits" data-format="dec2">—</span> bits. Adding two preceding chords plus era, metrical beat strength, and applied-chord flags via the Context MLP reaches <strong data-result="headline.best_seq_ce_bits" data-format="dec2">—</strong> bits (<strong>perplexity <span data-result="headline.best_seq_perplexity" data-format="dec2">—</span></strong>, <strong><span data-result="headline.best_seq_top3_pct" data-format="dec1">—</span>% top-3 accuracy</strong>). Yet perplexity does not collapse to 1: harmonic grammar constrains the plausible corridor of 8–9 chords while preserving genuine creative surprise.
+        </div>
+
+        <h3>Cross-Era Harmonic Grammar Transfer (Bits / Chord)</h3>
+        <p class="small muted">Each cell trains a smoothed Bigram Markov model on one era and evaluates cross-entropy on another era's held-out test works (diagonal highlighted).</p>
+        <div class="table-scroll" id="cross-era-matrix" style="margin-bottom:1.5rem;"></div>
+      </section>
+
+      <section class="section-tight" style="border-top:1px solid var(--color-border);">
+        <p class="eyebrow">Modeling Family 02</p>
+        <h2>Work-Grouped Era &amp; Composer Style Attribution</h2>
+        <p class="muted">
+          Can a model identify historical era or composer purely from key-normalized harmonic &amp; scale-degree structure (with zero piece-length variables)? Compare against both Majority and Piece-Length Baselines below.
+        </p>
+
+        <div class="card" style="margin:1.25rem 0;">
+          <div class="grid-2" style="margin-bottom:1rem;">
+            <div class="field">
+              <label for="attr-task-sel">Classification Task (5-Fold StratifiedGroupKFold)</label>
+              <select id="attr-task-sel">
+                <option value="era_harmonic">Task 2A: 4-Era Harmonic Attribution (1,255 works)</option>
+                <option value="composer_harmonic">Task 2B: 7-Composer Attribution (924 works)</option>
+                <option value="era_vl">Task 2C: 4-Era Counterpoint Attribution (1,955 scores)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="attr-model-sel">Inspect Confusion Matrix for Model</label>
+              <select id="attr-model-sel"></select>
+            </div>
+          </div>
+
+          <div class="table-scroll" style="margin-bottom:1.25rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Family</th>
+                  <th class="num">Accuracy</th>
+                  <th class="num">Balanced Acc</th>
+                  <th class="num">Macro F1</th>
+                  <th class="num">Top-2 Acc</th>
+                </tr>
+              </thead>
+              <tbody id="attr-models-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h4>Out-of-Fold Confusion Matrix</h4>
+              <div class="table-scroll" id="attr-cm-wrap"></div>
+            </div>
+            <div>
+              <h4>Top Permutation Feature Importances</h4>
+              <div id="attr-fi-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Honest Modeling Note — Where Simpler Linear Models Win:</strong> Notice that on both 4-Era (<span data-result="headline.best_era_bacc_pct" data-format="dec1">—</span>% balanced accuracy) and 7-Composer attribution (<span data-result="headline.best_comp_bacc_pct" data-format="dec1">—</span>% balanced accuracy, <span data-result="headline.best_comp_top2_pct" data-format="dec1">—</span>% top-2), <strong>Standardized L2 Logistic Regression outperforms the Neural Network MLP</strong> (<span data-result="models.composer_harmonic_attribution.models.5.balanced_accuracy" data-format="pct1">—</span>% on 7 composers) and matches or beats gradient boosting! Why? Because 30 engineered music-theory features (seventh-chord density, modulation velocity, tonic-normalized pitch classes) form clean linear style axes, while deeper MLPs overfit when individual composers span 26–65 opus groups. Accordingly, our browser <a href="analyzer.html">Style Analyzer</a> deploys the L2 Logistic Regression weights directly.
+        </div>
+      </section>
+
+      <section class="section-tight" style="border-top:1px solid var(--color-border);">
+        <p class="eyebrow">Modeling Family 03</p>
+        <h2>Directed Harmonic Transition Network Topology</h2>
+        <p class="muted">
+          Graph statistics computed with <code>networkx</code> over canonical chords appearing &ge; 5 times per era. Weighted reciprocity measures forward/backward symmetry: lower reciprocity signals stricter one-way tonal arrow flow.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Era</th>
+                <th class="num">Chord Nodes</th>
+                <th class="num">Directed Edges</th>
+                <th class="num">Density</th>
+                <th class="num">Weighted Reciprocity</th>
+                <th class="num">Clustering</th>
+                <th>Top PageRank Chords</th>
+              </tr>
+            </thead>
+            <tbody id="net-summary-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/models.js"></script>
+</body>
+</html>

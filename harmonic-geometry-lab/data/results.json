@@ -1,0 +1,6347 @@
+{
+  "meta": {
+    "project_name": "Cantus & Lattice",
+    "subtitle": "Harmonic Geometry, Voice-Leading Physics, and Statistical Grammar Across Five Centuries",
+    "generated_at_utc": "2026-12-12T14:46:56.271461+00:00",
+    "when_in_rome_sha256_short": "7a3488222a57",
+    "music21_version": "10.5.2",
+    "music21_core_files": 3194
+  },
+  "headline": {
+    "total_harmony_works": 1283,
+    "total_harmony_work_groups": 727,
+    "total_chord_events": 195089,
+    "total_harmony_composers": 39,
+    "total_vl_scores": 1956,
+    "total_vl_transitions": 1701664,
+    "total_vl_slices": 482949,
+    "total_vl_composers": 19,
+    "combined_analyzed_works": 3239,
+    "playable_excerpts": 24,
+    "best_seq_model_name": "Context MLP (scikit-learn MLP (CPU))",
+    "best_seq_ce_bits": 3.1102,
+    "best_seq_perplexity": 8.635,
+    "best_seq_top1_pct": 38.0,
+    "best_seq_top3_pct": 65.5,
+    "uniform_ce_bits": 5.585,
+    "unigram_ce_bits": 4.1997,
+    "trigram_ce_bits": 3.4057,
+    "best_era_model_name": "Standardized L2 Logistic Regression",
+    "best_era_bacc_pct": 90.5,
+    "best_era_acc_pct": 88.8,
+    "best_comp_model_name": "Standardized L2 Logistic Regression",
+    "best_comp_bacc_pct": 86.3,
+    "best_comp_top2_pct": 96.4,
+    "n_comp_classes": 7,
+    "best_vl_era_model_name": "Random Forest (300 trees)",
+    "best_vl_era_bacc_pct": 83.1,
+    "best_vl_era_acc_pct": 96.3
+  },
+  "highlights": {
+    "palestrina_n": 1318,
+    "palestrina_p5": 0.0367,
+    "palestrina_p8": 0.0808,
+    "trecento_n": 103,
+    "trecento_p5": 12.8095,
+    "bach_vl_n": 413,
+    "bach_p5": 0.143,
+    "bach_diss_pct": 43.5,
+    "bach_contrary_pct": 23.3,
+    "beethoven_p8": 24.4383,
+    "classical_p8": 20.8146,
+    "ren_seventh_pct": 0.0,
+    "baroque_seventh_pct": 15.1,
+    "classical_seventh_pct": 28.8,
+    "romantic_seventh_pct": 35.6,
+    "early_mod_seventh_pct": 43.4,
+    "baroque_chrom_pct": 11.6,
+    "classical_chrom_pct": 15.8,
+    "romantic_chrom_pct": 17.4,
+    "early_mod_chrom_pct": 26.2,
+    "baroque_mod100": 7.7471,
+    "classical_mod100": 2.8721,
+    "romantic_mod100": 4.4075,
+    "classical_retro": 1.1299,
+    "baroque_retro": 2.002,
+    "romantic_retro": 1.8509,
+    "baroque_h2": 1.6236,
+    "classical_h2": 1.9933,
+    "romantic_h2": 1.4263,
+    "baroque_recip": 0.5004,
+    "ren_recip": 0.8049,
+    "classical_recip": 0.5696,
+    "romantic_recip": 0.5976
+  },
+  "theory": {
+    "wir_era_summary": [
+      {
+        "era": "Medieval/Renaissance",
+        "n_works": 41,
+        "n_groups": 41,
+        "total_events": 2508,
+        "chord_entropy_bits": {
+          "mean": 2.4735,
+          "median": 2.5038,
+          "ci_low": 2.4002,
+          "ci_high": 2.5384
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.6585,
+          "median": 1.7016,
+          "ci_low": 1.6141,
+          "ci_high": 1.7011
+        },
+        "pc_entropy_bits": {
+          "mean": 2.6705,
+          "median": 2.6846,
+          "ci_low": 2.6449,
+          "ci_high": 2.6985
+        },
+        "ks_key_clarity": {
+          "mean": 0.9024,
+          "median": 0.9052,
+          "ci_low": 0.8968,
+          "ci_high": 0.9079
+        },
+        "modulation_per_100": {
+          "mean": 2.8813,
+          "median": 2.985,
+          "ci_low": 2.1208,
+          "ci_high": 3.6417
+        },
+        "applied_rate": {
+          "mean": 0.0335,
+          "median": 0.0286,
+          "ci_low": 0.0252,
+          "ci_high": 0.0427
+        },
+        "chromatic_rate": {
+          "mean": 0.0409,
+          "median": 0.0366,
+          "ci_low": 0.032,
+          "ci_high": 0.0508
+        },
+        "seventh_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "inversion_rate": {
+          "mean": 0.0352,
+          "median": 0.0278,
+          "ci_low": 0.0278,
+          "ci_high": 0.0434
+        },
+        "aug6_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "tonic_share": {
+          "mean": 0.5059,
+          "median": 0.5,
+          "ci_low": 0.4932,
+          "ci_high": 0.5208
+        },
+        "predom_share": {
+          "mean": 0.2067,
+          "median": 0.2,
+          "ci_low": 0.1964,
+          "ci_high": 0.2182
+        },
+        "dom_share": {
+          "mean": 0.2465,
+          "median": 0.2344,
+          "ci_low": 0.2327,
+          "ci_high": 0.2616
+        },
+        "fifths_motion_rate": {
+          "mean": 0.5139,
+          "median": 0.5077,
+          "ci_low": 0.4922,
+          "ci_high": 0.5361
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1035,
+          "median": 0.1017,
+          "ci_low": 0.0872,
+          "ci_high": 0.1197
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.6297,
+          "median": 14.286,
+          "ci_low": 13.6457,
+          "ci_high": 15.5779
+        },
+        "retrogression_per_100": {
+          "mean": 2.5534,
+          "median": 2.632,
+          "ci_low": 1.9864,
+          "ci_high": 3.1642
+        },
+        "rel_pc_profile": [
+          0.21255,
+          0.00382,
+          0.10725,
+          0.00625,
+          0.18754,
+          0.05472,
+          0.00693,
+          0.24128,
+          0.00231,
+          0.08704,
+          0.00389,
+          0.08641
+        ]
+      },
+      {
+        "era": "Baroque",
+        "n_works": 602,
+        "n_groups": 486,
+        "total_events": 47485,
+        "chord_entropy_bits": {
+          "mean": 3.3501,
+          "median": 3.3503,
+          "ci_low": 3.319,
+          "ci_high": 3.3824
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.6236,
+          "median": 1.5997,
+          "ci_low": 1.6,
+          "ci_high": 1.6478
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8838,
+          "median": 2.8899,
+          "ci_low": 2.8718,
+          "ci_high": 2.8952
+        },
+        "ks_key_clarity": {
+          "mean": 0.8498,
+          "median": 0.8548,
+          "ci_low": 0.8456,
+          "ci_high": 0.8546
+        },
+        "modulation_per_100": {
+          "mean": 7.7471,
+          "median": 7.4225,
+          "ci_low": 7.4319,
+          "ci_high": 8.0559
+        },
+        "applied_rate": {
+          "mean": 0.111,
+          "median": 0.1045,
+          "ci_low": 0.1052,
+          "ci_high": 0.1166
+        },
+        "chromatic_rate": {
+          "mean": 0.1162,
+          "median": 0.1082,
+          "ci_low": 0.1106,
+          "ci_high": 0.122
+        },
+        "seventh_rate": {
+          "mean": 0.1514,
+          "median": 0.1459,
+          "ci_low": 0.1445,
+          "ci_high": 0.1582
+        },
+        "inversion_rate": {
+          "mean": 0.3613,
+          "median": 0.3649,
+          "ci_low": 0.3548,
+          "ci_high": 0.3677
+        },
+        "aug6_rate": {
+          "mean": 0.0002,
+          "median": 0.0,
+          "ci_low": 0.0001,
+          "ci_high": 0.0004
+        },
+        "tonic_share": {
+          "mean": 0.3839,
+          "median": 0.3889,
+          "ci_low": 0.3786,
+          "ci_high": 0.3894
+        },
+        "predom_share": {
+          "mean": 0.1623,
+          "median": 0.1551,
+          "ci_low": 0.1578,
+          "ci_high": 0.1673
+        },
+        "dom_share": {
+          "mean": 0.3317,
+          "median": 0.3333,
+          "ci_low": 0.327,
+          "ci_high": 0.3361
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4281,
+          "median": 0.4286,
+          "ci_low": 0.4217,
+          "ci_high": 0.4348
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1042,
+          "median": 0.0978,
+          "ci_low": 0.1001,
+          "ci_high": 0.1086
+        },
+        "auth_cadence_per_100": {
+          "mean": 15.1233,
+          "median": 14.815,
+          "ci_low": 14.7732,
+          "ci_high": 15.5014
+        },
+        "retrogression_per_100": {
+          "mean": 2.002,
+          "median": 1.754,
+          "ci_low": 1.8364,
+          "ci_high": 2.186
+        },
+        "rel_pc_profile": [
+          0.19192,
+          0.00155,
+          0.12923,
+          0.05855,
+          0.09889,
+          0.09258,
+          0.00614,
+          0.22436,
+          0.02916,
+          0.0547,
+          0.01509,
+          0.09783
+        ]
+      },
+      {
+        "era": "Classical",
+        "n_works": 263,
+        "n_groups": 103,
+        "total_events": 90921,
+        "chord_entropy_bits": {
+          "mean": 3.6075,
+          "median": 3.62,
+          "ci_low": 3.5506,
+          "ci_high": 3.6612
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.9933,
+          "median": 1.9758,
+          "ci_low": 1.9564,
+          "ci_high": 2.0271
+        },
+        "pc_entropy_bits": {
+          "mean": 2.976,
+          "median": 2.9747,
+          "ci_low": 2.9559,
+          "ci_high": 2.9956
+        },
+        "ks_key_clarity": {
+          "mean": 0.8617,
+          "median": 0.8753,
+          "ci_low": 0.8542,
+          "ci_high": 0.8688
+        },
+        "modulation_per_100": {
+          "mean": 2.8721,
+          "median": 2.335,
+          "ci_low": 2.6342,
+          "ci_high": 3.1555
+        },
+        "applied_rate": {
+          "mean": 0.1357,
+          "median": 0.1168,
+          "ci_low": 0.126,
+          "ci_high": 0.1463
+        },
+        "chromatic_rate": {
+          "mean": 0.1576,
+          "median": 0.1474,
+          "ci_low": 0.1481,
+          "ci_high": 0.1682
+        },
+        "seventh_rate": {
+          "mean": 0.2882,
+          "median": 0.2843,
+          "ci_low": 0.2786,
+          "ci_high": 0.297
+        },
+        "inversion_rate": {
+          "mean": 0.4106,
+          "median": 0.4206,
+          "ci_low": 0.3987,
+          "ci_high": 0.4215
+        },
+        "aug6_rate": {
+          "mean": 0.0078,
+          "median": 0.005,
+          "ci_low": 0.0066,
+          "ci_high": 0.0091
+        },
+        "tonic_share": {
+          "mean": 0.334,
+          "median": 0.3356,
+          "ci_low": 0.3268,
+          "ci_high": 0.3416
+        },
+        "predom_share": {
+          "mean": 0.1292,
+          "median": 0.1212,
+          "ci_low": 0.1236,
+          "ci_high": 0.1345
+        },
+        "dom_share": {
+          "mean": 0.3533,
+          "median": 0.3495,
+          "ci_low": 0.3455,
+          "ci_high": 0.3619
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4557,
+          "median": 0.4564,
+          "ci_low": 0.4446,
+          "ci_high": 0.4669
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0793,
+          "median": 0.076,
+          "ci_low": 0.0747,
+          "ci_high": 0.0836
+        },
+        "auth_cadence_per_100": {
+          "mean": 16.482,
+          "median": 16.319,
+          "ci_low": 15.8869,
+          "ci_high": 17.0996
+        },
+        "retrogression_per_100": {
+          "mean": 1.1299,
+          "median": 0.786,
+          "ci_low": 0.9934,
+          "ci_high": 1.2685
+        },
+        "rel_pc_profile": [
+          0.16356,
+          0.00907,
+          0.13267,
+          0.03918,
+          0.10804,
+          0.10917,
+          0.01747,
+          0.21759,
+          0.02693,
+          0.05428,
+          0.0141,
+          0.10793
+        ]
+      },
+      {
+        "era": "Romantic",
+        "n_works": 349,
+        "n_groups": 89,
+        "total_events": 46363,
+        "chord_entropy_bits": {
+          "mean": 3.2808,
+          "median": 3.3266,
+          "ci_low": 3.2091,
+          "ci_high": 3.3518
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.4263,
+          "median": 1.4053,
+          "ci_low": 1.3926,
+          "ci_high": 1.4617
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9775,
+          "median": 2.978,
+          "ci_low": 2.9541,
+          "ci_high": 3.0006
+        },
+        "ks_key_clarity": {
+          "mean": 0.8439,
+          "median": 0.859,
+          "ci_low": 0.8351,
+          "ci_high": 0.8515
+        },
+        "modulation_per_100": {
+          "mean": 4.4075,
+          "median": 3.636,
+          "ci_low": 3.9933,
+          "ci_high": 4.826
+        },
+        "applied_rate": {
+          "mean": 0.1443,
+          "median": 0.1163,
+          "ci_low": 0.133,
+          "ci_high": 0.1566
+        },
+        "chromatic_rate": {
+          "mean": 0.1737,
+          "median": 0.1475,
+          "ci_low": 0.1602,
+          "ci_high": 0.1881
+        },
+        "seventh_rate": {
+          "mean": 0.3558,
+          "median": 0.3529,
+          "ci_low": 0.3433,
+          "ci_high": 0.3697
+        },
+        "inversion_rate": {
+          "mean": 0.3368,
+          "median": 0.3377,
+          "ci_low": 0.3211,
+          "ci_high": 0.3524
+        },
+        "aug6_rate": {
+          "mean": 0.0119,
+          "median": 0.0,
+          "ci_low": 0.0099,
+          "ci_high": 0.0141
+        },
+        "tonic_share": {
+          "mean": 0.3394,
+          "median": 0.3409,
+          "ci_low": 0.328,
+          "ci_high": 0.3505
+        },
+        "predom_share": {
+          "mean": 0.1296,
+          "median": 0.1236,
+          "ci_low": 0.1216,
+          "ci_high": 0.1377
+        },
+        "dom_share": {
+          "mean": 0.3367,
+          "median": 0.3319,
+          "ci_low": 0.3262,
+          "ci_high": 0.3471
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4273,
+          "median": 0.4237,
+          "ci_low": 0.411,
+          "ci_high": 0.4435
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0958,
+          "median": 0.0893,
+          "ci_low": 0.0888,
+          "ci_high": 0.1027
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.9066,
+          "median": 13.725,
+          "ci_low": 14.0924,
+          "ci_high": 15.7263
+        },
+        "retrogression_per_100": {
+          "mean": 1.8509,
+          "median": 0.671,
+          "ci_low": 1.5609,
+          "ci_high": 2.1266
+        },
+        "rel_pc_profile": [
+          0.17424,
+          0.0101,
+          0.11921,
+          0.05807,
+          0.10029,
+          0.10182,
+          0.01948,
+          0.21119,
+          0.03914,
+          0.05216,
+          0.01791,
+          0.09638
+        ]
+      },
+      {
+        "era": "Early Modern",
+        "n_works": 28,
+        "n_groups": 8,
+        "total_events": 7812,
+        "chord_entropy_bits": {
+          "mean": 4.4351,
+          "median": 4.4448,
+          "ci_low": 4.19,
+          "ci_high": 4.6372
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.8432,
+          "median": 1.9011,
+          "ci_low": 1.6983,
+          "ci_high": 1.9795
+        },
+        "pc_entropy_bits": {
+          "mean": 3.2037,
+          "median": 3.24,
+          "ci_low": 3.148,
+          "ci_high": 3.2585
+        },
+        "ks_key_clarity": {
+          "mean": 0.8406,
+          "median": 0.849,
+          "ci_low": 0.8177,
+          "ci_high": 0.8646
+        },
+        "modulation_per_100": {
+          "mean": 2.8164,
+          "median": 1.921,
+          "ci_low": 1.8772,
+          "ci_high": 3.9955
+        },
+        "applied_rate": {
+          "mean": 0.2089,
+          "median": 0.2021,
+          "ci_low": 0.166,
+          "ci_high": 0.2549
+        },
+        "chromatic_rate": {
+          "mean": 0.2625,
+          "median": 0.2664,
+          "ci_low": 0.217,
+          "ci_high": 0.3122
+        },
+        "seventh_rate": {
+          "mean": 0.4336,
+          "median": 0.4242,
+          "ci_low": 0.4015,
+          "ci_high": 0.4634
+        },
+        "inversion_rate": {
+          "mean": 0.4105,
+          "median": 0.3921,
+          "ci_low": 0.3744,
+          "ci_high": 0.4495
+        },
+        "aug6_rate": {
+          "mean": 0.0208,
+          "median": 0.0144,
+          "ci_low": 0.0144,
+          "ci_high": 0.0287
+        },
+        "tonic_share": {
+          "mean": 0.2983,
+          "median": 0.2963,
+          "ci_low": 0.274,
+          "ci_high": 0.3268
+        },
+        "predom_share": {
+          "mean": 0.1592,
+          "median": 0.1506,
+          "ci_low": 0.1337,
+          "ci_high": 0.1853
+        },
+        "dom_share": {
+          "mean": 0.2549,
+          "median": 0.2487,
+          "ci_low": 0.2288,
+          "ci_high": 0.2812
+        },
+        "fifths_motion_rate": {
+          "mean": 0.3356,
+          "median": 0.3309,
+          "ci_low": 0.3051,
+          "ci_high": 0.3642
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1337,
+          "median": 0.13,
+          "ci_low": 0.1179,
+          "ci_high": 0.1508
+        },
+        "auth_cadence_per_100": {
+          "mean": 9.473,
+          "median": 8.814,
+          "ci_low": 7.7342,
+          "ci_high": 11.5001
+        },
+        "retrogression_per_100": {
+          "mean": 2.7515,
+          "median": 1.93,
+          "ci_low": 1.8454,
+          "ci_high": 3.9552
+        },
+        "rel_pc_profile": [
+          0.167,
+          0.02244,
+          0.10663,
+          0.08882,
+          0.06908,
+          0.11046,
+          0.02291,
+          0.1747,
+          0.05687,
+          0.06856,
+          0.04228,
+          0.07025
+        ]
+      }
+    ],
+    "vl_era_summary": [
+      {
+        "era": "Medieval/Renaissance",
+        "n_works": 1423,
+        "n_groups": 1422,
+        "total_events": 1204628,
+        "n_voices": {
+          "mean": 4.5678,
+          "median": 5.0,
+          "ci_low": 4.5172,
+          "ci_high": 4.617
+        },
+        "contrary_rate": {
+          "mean": 0.22,
+          "median": 0.2131,
+          "ci_low": 0.2174,
+          "ci_high": 0.2229
+        },
+        "oblique_rate": {
+          "mean": 0.6108,
+          "median": 0.6222,
+          "ci_low": 0.6064,
+          "ci_high": 0.6154
+        },
+        "similar_rate": {
+          "mean": 0.1233,
+          "median": 0.1186,
+          "ci_low": 0.1215,
+          "ci_high": 0.1253
+        },
+        "parallel_rate": {
+          "mean": 0.0459,
+          "median": 0.0428,
+          "ci_low": 0.0447,
+          "ci_high": 0.0471
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.9657,
+          "median": 0.0,
+          "ci_low": 0.7495,
+          "ci_high": 1.214
+        },
+        "parallel_octaves_per_100": {
+          "mean": 0.7063,
+          "median": 0.0,
+          "ci_low": 0.546,
+          "ci_high": 0.8734
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0642,
+          "median": 0.0605,
+          "ci_low": 0.0621,
+          "ci_high": 0.0665
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.2689,
+          "median": 1.2422,
+          "ci_low": 1.2598,
+          "ci_high": 1.2782
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0549,
+          "median": 0.0516,
+          "ci_low": 0.0535,
+          "ci_high": 0.0562
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.2739,
+          "median": 0.28,
+          "ci_low": 0.2703,
+          "ci_high": 0.2776
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8316,
+          "median": 2.8376,
+          "ci_low": 2.8266,
+          "ci_high": 2.8365
+        },
+        "ks_key_clarity": {
+          "mean": 0.8617,
+          "median": 0.868,
+          "ci_low": 0.8585,
+          "ci_high": 0.8649
+        }
+      },
+      {
+        "era": "Baroque",
+        "n_works": 464,
+        "n_groups": 461,
+        "total_events": 238001,
+        "n_voices": {
+          "mean": 4.2629,
+          "median": 4.0,
+          "ci_low": 4.2091,
+          "ci_high": 4.319
+        },
+        "contrary_rate": {
+          "mean": 0.2277,
+          "median": 0.2312,
+          "ci_low": 0.2236,
+          "ci_high": 0.2321
+        },
+        "oblique_rate": {
+          "mean": 0.5309,
+          "median": 0.528,
+          "ci_low": 0.5242,
+          "ci_high": 0.5378
+        },
+        "similar_rate": {
+          "mean": 0.1785,
+          "median": 0.1774,
+          "ci_low": 0.1752,
+          "ci_high": 0.182
+        },
+        "parallel_rate": {
+          "mean": 0.0629,
+          "median": 0.0605,
+          "ci_low": 0.0605,
+          "ci_high": 0.065
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.3123,
+          "median": 0.0,
+          "ci_low": 0.2197,
+          "ci_high": 0.4166
+        },
+        "parallel_octaves_per_100": {
+          "mean": 1.6985,
+          "median": 0.0,
+          "ci_low": 1.2182,
+          "ci_high": 2.2066
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0149,
+          "median": 0.004,
+          "ci_low": 0.0126,
+          "ci_high": 0.0175
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.5323,
+          "median": 1.5333,
+          "ci_low": 1.5113,
+          "ci_high": 1.5546
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0796,
+          "median": 0.0767,
+          "ci_low": 0.0771,
+          "ci_high": 0.0825
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4266,
+          "median": 0.4392,
+          "ci_low": 0.4175,
+          "ci_high": 0.4347
+        },
+        "pc_entropy_bits": {
+          "mean": 2.952,
+          "median": 2.9635,
+          "ci_low": 2.941,
+          "ci_high": 2.9619
+        },
+        "ks_key_clarity": {
+          "mean": 0.8607,
+          "median": 0.8683,
+          "ci_low": 0.8556,
+          "ci_high": 0.8658
+        }
+      },
+      {
+        "era": "Classical",
+        "n_works": 52,
+        "n_groups": 18,
+        "total_events": 233357,
+        "n_voices": {
+          "mean": 3.9231,
+          "median": 4.0,
+          "ci_low": 3.8077,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.1491,
+          "median": 0.1527,
+          "ci_low": 0.1364,
+          "ci_high": 0.1625
+        },
+        "oblique_rate": {
+          "mean": 0.6252,
+          "median": 0.6049,
+          "ci_low": 0.5976,
+          "ci_high": 0.6546
+        },
+        "similar_rate": {
+          "mean": 0.1337,
+          "median": 0.1356,
+          "ci_low": 0.1212,
+          "ci_high": 0.1463
+        },
+        "parallel_rate": {
+          "mean": 0.092,
+          "median": 0.0904,
+          "ci_low": 0.0779,
+          "ci_high": 0.1065
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.64,
+          "median": 0.3515,
+          "ci_low": 0.382,
+          "ci_high": 0.9677
+        },
+        "parallel_octaves_per_100": {
+          "mean": 20.8146,
+          "median": 20.5635,
+          "ci_low": 16.8443,
+          "ci_high": 25.1148
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0394,
+          "median": 0.0353,
+          "ci_low": 0.0328,
+          "ci_high": 0.0461
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.7098,
+          "median": 1.6255,
+          "ci_low": 1.5769,
+          "ci_high": 1.846
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1482,
+          "median": 0.1367,
+          "ci_low": 0.134,
+          "ci_high": 0.1629
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4212,
+          "median": 0.4181,
+          "ci_low": 0.3895,
+          "ci_high": 0.4509
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1732,
+          "median": 3.2328,
+          "ci_low": 3.1116,
+          "ci_high": 3.2235
+        },
+        "ks_key_clarity": {
+          "mean": 0.8789,
+          "median": 0.8823,
+          "ci_low": 0.8638,
+          "ci_high": 0.8913
+        }
+      },
+      {
+        "era": "Romantic",
+        "n_works": 16,
+        "n_groups": 12,
+        "total_events": 25211,
+        "n_voices": {
+          "mean": 3.0,
+          "median": 3.0,
+          "ci_low": 2.5625,
+          "ci_high": 3.4375
+        },
+        "contrary_rate": {
+          "mean": 0.1709,
+          "median": 0.1587,
+          "ci_low": 0.1328,
+          "ci_high": 0.2166
+        },
+        "oblique_rate": {
+          "mean": 0.6317,
+          "median": 0.631,
+          "ci_low": 0.5591,
+          "ci_high": 0.7081
+        },
+        "similar_rate": {
+          "mean": 0.1287,
+          "median": 0.1119,
+          "ci_low": 0.0921,
+          "ci_high": 0.1725
+        },
+        "parallel_rate": {
+          "mean": 0.0687,
+          "median": 0.0407,
+          "ci_low": 0.0423,
+          "ci_high": 0.0988
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.7007,
+          "median": 0.2075,
+          "ci_low": 0.2363,
+          "ci_high": 1.2993
+        },
+        "parallel_octaves_per_100": {
+          "mean": 19.3905,
+          "median": 6.621,
+          "ci_low": 9.4807,
+          "ci_high": 31.6535
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0423,
+          "median": 0.0384,
+          "ci_low": 0.0235,
+          "ci_high": 0.0652
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 2.5487,
+          "median": 2.4218,
+          "ci_low": 2.0933,
+          "ci_high": 3.058
+        },
+        "leap_gt5_rate": {
+          "mean": 0.2487,
+          "median": 0.2082,
+          "ci_low": 0.1898,
+          "ci_high": 0.3115
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.3079,
+          "median": 0.2781,
+          "ci_low": 0.2321,
+          "ci_high": 0.386
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1008,
+          "median": 3.1592,
+          "ci_low": 2.9663,
+          "ci_high": 3.2161
+        },
+        "ks_key_clarity": {
+          "mean": 0.8202,
+          "median": 0.8011,
+          "ci_low": 0.7851,
+          "ci_high": 0.8576
+        }
+      }
+    ],
+    "vl_4plus_summary": [
+      {
+        "era": "Medieval/Renaissance",
+        "n_works": 1260,
+        "n_groups": 1260,
+        "total_events": 1129869,
+        "n_voices": {
+          "mean": 4.7976,
+          "median": 5.0,
+          "ci_low": 4.7571,
+          "ci_high": 4.8429
+        },
+        "contrary_rate": {
+          "mean": 0.2148,
+          "median": 0.2122,
+          "ci_low": 0.2125,
+          "ci_high": 0.217
+        },
+        "oblique_rate": {
+          "mean": 0.6179,
+          "median": 0.6243,
+          "ci_low": 0.614,
+          "ci_high": 0.6217
+        },
+        "similar_rate": {
+          "mean": 0.1245,
+          "median": 0.1194,
+          "ci_low": 0.1226,
+          "ci_high": 0.1262
+        },
+        "parallel_rate": {
+          "mean": 0.0429,
+          "median": 0.0416,
+          "ci_low": 0.0419,
+          "ci_high": 0.0438
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.1841,
+          "median": 0.0,
+          "ci_low": 0.1168,
+          "ci_high": 0.2667
+        },
+        "parallel_octaves_per_100": {
+          "mean": 0.2641,
+          "median": 0.0,
+          "ci_low": 0.1715,
+          "ci_high": 0.3626
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0622,
+          "median": 0.0609,
+          "ci_low": 0.0605,
+          "ci_high": 0.0639
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.2487,
+          "median": 1.2287,
+          "ci_low": 1.2403,
+          "ci_high": 1.2575
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0566,
+          "median": 0.0532,
+          "ci_low": 0.0554,
+          "ci_high": 0.0581
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.2842,
+          "median": 0.288,
+          "ci_low": 0.2804,
+          "ci_high": 0.2876
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8262,
+          "median": 2.8331,
+          "ci_low": 2.8211,
+          "ci_high": 2.8308
+        },
+        "ks_key_clarity": {
+          "mean": 0.8686,
+          "median": 0.8722,
+          "ci_low": 0.8653,
+          "ci_high": 0.8718
+        }
+      },
+      {
+        "era": "Baroque",
+        "n_works": 460,
+        "n_groups": 457,
+        "total_events": 236523,
+        "n_voices": {
+          "mean": 4.2761,
+          "median": 4.0,
+          "ci_low": 4.2239,
+          "ci_high": 4.3305
+        },
+        "contrary_rate": {
+          "mean": 0.2283,
+          "median": 0.2314,
+          "ci_low": 0.2239,
+          "ci_high": 0.2329
+        },
+        "oblique_rate": {
+          "mean": 0.5296,
+          "median": 0.5279,
+          "ci_low": 0.5227,
+          "ci_high": 0.5364
+        },
+        "similar_rate": {
+          "mean": 0.1791,
+          "median": 0.1779,
+          "ci_low": 0.1758,
+          "ci_high": 0.1824
+        },
+        "parallel_rate": {
+          "mean": 0.063,
+          "median": 0.0606,
+          "ci_low": 0.0609,
+          "ci_high": 0.0651
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.3151,
+          "median": 0.0,
+          "ci_low": 0.2196,
+          "ci_high": 0.4231
+        },
+        "parallel_octaves_per_100": {
+          "mean": 1.6448,
+          "median": 0.0,
+          "ci_low": 1.1316,
+          "ci_high": 2.1819
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0147,
+          "median": 0.0039,
+          "ci_low": 0.0122,
+          "ci_high": 0.0173
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.5271,
+          "median": 1.5326,
+          "ci_low": 1.505,
+          "ci_high": 1.5469
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0785,
+          "median": 0.0764,
+          "ci_low": 0.0762,
+          "ci_high": 0.0806
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.428,
+          "median": 0.44,
+          "ci_low": 0.4196,
+          "ci_high": 0.4364
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9516,
+          "median": 2.9635,
+          "ci_low": 2.9408,
+          "ci_high": 2.9624
+        },
+        "ks_key_clarity": {
+          "mean": 0.8609,
+          "median": 0.8686,
+          "ci_low": 0.8552,
+          "ci_high": 0.8663
+        }
+      },
+      {
+        "era": "Classical",
+        "n_works": 50,
+        "n_groups": 16,
+        "total_events": 232794,
+        "n_voices": {
+          "mean": 4.0,
+          "median": 4.0,
+          "ci_low": 4.0,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.1499,
+          "median": 0.1535,
+          "ci_low": 0.1373,
+          "ci_high": 0.1629
+        },
+        "oblique_rate": {
+          "mean": 0.6206,
+          "median": 0.5995,
+          "ci_low": 0.593,
+          "ci_high": 0.6499
+        },
+        "similar_rate": {
+          "mean": 0.1342,
+          "median": 0.1356,
+          "ci_low": 0.1228,
+          "ci_high": 0.1463
+        },
+        "parallel_rate": {
+          "mean": 0.0954,
+          "median": 0.0926,
+          "ci_low": 0.0824,
+          "ci_high": 0.1105
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.6656,
+          "median": 0.36,
+          "ci_low": 0.4085,
+          "ci_high": 0.9803
+        },
+        "parallel_octaves_per_100": {
+          "mean": 21.536,
+          "median": 20.745,
+          "ci_low": 17.5754,
+          "ci_high": 25.3003
+        },
+        "voice_crossing_rate": {
+          "mean": 0.041,
+          "median": 0.0361,
+          "ci_low": 0.0348,
+          "ci_high": 0.0474
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.6727,
+          "median": 1.6199,
+          "ci_low": 1.5376,
+          "ci_high": 1.8048
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1443,
+          "median": 0.1341,
+          "ci_low": 0.1311,
+          "ci_high": 0.1599
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4301,
+          "median": 0.4208,
+          "ci_low": 0.4018,
+          "ci_high": 0.4576
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1785,
+          "median": 3.2328,
+          "ci_low": 3.1203,
+          "ci_high": 3.2295
+        },
+        "ks_key_clarity": {
+          "mean": 0.8805,
+          "median": 0.8864,
+          "ci_low": 0.8663,
+          "ci_high": 0.8944
+        }
+      },
+      {
+        "era": "Romantic",
+        "n_works": 6,
+        "n_groups": 2,
+        "total_events": 18990,
+        "n_voices": {
+          "mean": 4.0,
+          "median": 4.0,
+          "ci_low": 4.0,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.1358,
+          "median": 0.1383,
+          "ci_low": 0.0918,
+          "ci_high": 0.1721
+        },
+        "oblique_rate": {
+          "mean": 0.6231,
+          "median": 0.6401,
+          "ci_low": 0.4686,
+          "ci_high": 0.7779
+        },
+        "similar_rate": {
+          "mean": 0.1612,
+          "median": 0.1218,
+          "ci_low": 0.0791,
+          "ci_high": 0.2412
+        },
+        "parallel_rate": {
+          "mean": 0.0799,
+          "median": 0.0883,
+          "ci_low": 0.0407,
+          "ci_high": 0.1182
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.6668,
+          "median": 0.72,
+          "ci_low": 0.393,
+          "ci_high": 0.909
+        },
+        "parallel_octaves_per_100": {
+          "mean": 16.8228,
+          "median": 11.031,
+          "ci_low": 7.0277,
+          "ci_high": 28.2511
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0563,
+          "median": 0.0386,
+          "ci_low": 0.0174,
+          "ci_high": 0.1036
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.8098,
+          "median": 1.9285,
+          "ci_low": 1.3015,
+          "ci_high": 2.3264
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1663,
+          "median": 0.1256,
+          "ci_low": 0.1124,
+          "ci_high": 0.2459
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4375,
+          "median": 0.4123,
+          "ci_low": 0.3637,
+          "ci_high": 0.5277
+        },
+        "pc_entropy_bits": {
+          "mean": 3.2894,
+          "median": 3.286,
+          "ci_low": 3.1852,
+          "ci_high": 3.388
+        },
+        "ks_key_clarity": {
+          "mean": 0.8407,
+          "median": 0.8416,
+          "ci_low": 0.7791,
+          "ci_high": 0.9043
+        }
+      }
+    ],
+    "wir_composer_summary": [
+      {
+        "composer": "Claude Goudimel",
+        "n_works": 41,
+        "n_groups": 41,
+        "total_events": 2508,
+        "chord_entropy_bits": {
+          "mean": 2.4735,
+          "median": 2.5038,
+          "ci_low": 2.4063,
+          "ci_high": 2.5412
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.6585,
+          "median": 1.7016,
+          "ci_low": 1.6103,
+          "ci_high": 1.7031
+        },
+        "pc_entropy_bits": {
+          "mean": 2.6705,
+          "median": 2.6846,
+          "ci_low": 2.6425,
+          "ci_high": 2.698
+        },
+        "ks_key_clarity": {
+          "mean": 0.9024,
+          "median": 0.9052,
+          "ci_low": 0.897,
+          "ci_high": 0.9082
+        },
+        "modulation_per_100": {
+          "mean": 2.8813,
+          "median": 2.985,
+          "ci_low": 2.1122,
+          "ci_high": 3.6706
+        },
+        "applied_rate": {
+          "mean": 0.0335,
+          "median": 0.0286,
+          "ci_low": 0.0247,
+          "ci_high": 0.043
+        },
+        "chromatic_rate": {
+          "mean": 0.0409,
+          "median": 0.0366,
+          "ci_low": 0.0313,
+          "ci_high": 0.0511
+        },
+        "seventh_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "inversion_rate": {
+          "mean": 0.0352,
+          "median": 0.0278,
+          "ci_low": 0.0272,
+          "ci_high": 0.0429
+        },
+        "aug6_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "tonic_share": {
+          "mean": 0.5059,
+          "median": 0.5,
+          "ci_low": 0.4922,
+          "ci_high": 0.5197
+        },
+        "predom_share": {
+          "mean": 0.2067,
+          "median": 0.2,
+          "ci_low": 0.196,
+          "ci_high": 0.2177
+        },
+        "dom_share": {
+          "mean": 0.2465,
+          "median": 0.2344,
+          "ci_low": 0.2307,
+          "ci_high": 0.2623
+        },
+        "fifths_motion_rate": {
+          "mean": 0.5139,
+          "median": 0.5077,
+          "ci_low": 0.491,
+          "ci_high": 0.5364
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1035,
+          "median": 0.1017,
+          "ci_low": 0.0882,
+          "ci_high": 0.1222
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.6297,
+          "median": 14.286,
+          "ci_low": 13.6836,
+          "ci_high": 15.6083
+        },
+        "retrogression_per_100": {
+          "mean": 2.5534,
+          "median": 2.632,
+          "ci_low": 1.9709,
+          "ci_high": 3.2199
+        },
+        "rel_pc_profile": [
+          0.21255,
+          0.00382,
+          0.10725,
+          0.00625,
+          0.18754,
+          0.05472,
+          0.00693,
+          0.24128,
+          0.00231,
+          0.08704,
+          0.00389,
+          0.08641
+        ]
+      },
+      {
+        "composer": "Claudio Monteverdi",
+        "n_works": 48,
+        "n_groups": 48,
+        "total_events": 7145,
+        "chord_entropy_bits": {
+          "mean": 3.4715,
+          "median": 3.484,
+          "ci_low": 3.3889,
+          "ci_high": 3.5566
+        },
+        "bigram_entropy_rate": {
+          "mean": 2.0622,
+          "median": 2.0755,
+          "ci_low": 2.0062,
+          "ci_high": 2.1143
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9514,
+          "median": 2.9551,
+          "ci_low": 2.9146,
+          "ci_high": 2.9865
+        },
+        "ks_key_clarity": {
+          "mean": 0.8485,
+          "median": 0.8496,
+          "ci_low": 0.8322,
+          "ci_high": 0.8644
+        },
+        "modulation_per_100": {
+          "mean": 7.1944,
+          "median": 7.143,
+          "ci_low": 6.3185,
+          "ci_high": 8.1312
+        },
+        "applied_rate": {
+          "mean": 0.0453,
+          "median": 0.0358,
+          "ci_low": 0.0351,
+          "ci_high": 0.0555
+        },
+        "chromatic_rate": {
+          "mean": 0.0509,
+          "median": 0.0456,
+          "ci_low": 0.04,
+          "ci_high": 0.0619
+        },
+        "seventh_rate": {
+          "mean": 0.0322,
+          "median": 0.0335,
+          "ci_low": 0.026,
+          "ci_high": 0.0383
+        },
+        "inversion_rate": {
+          "mean": 0.2545,
+          "median": 0.2489,
+          "ci_low": 0.2369,
+          "ci_high": 0.2719
+        },
+        "aug6_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "tonic_share": {
+          "mean": 0.4364,
+          "median": 0.4418,
+          "ci_low": 0.4206,
+          "ci_high": 0.453
+        },
+        "predom_share": {
+          "mean": 0.1672,
+          "median": 0.1633,
+          "ci_low": 0.1536,
+          "ci_high": 0.1821
+        },
+        "dom_share": {
+          "mean": 0.3418,
+          "median": 0.3304,
+          "ci_low": 0.3223,
+          "ci_high": 0.361
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4221,
+          "median": 0.3959,
+          "ci_low": 0.4012,
+          "ci_high": 0.4432
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1389,
+          "median": 0.1287,
+          "ci_low": 0.1255,
+          "ci_high": 0.1536
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.6232,
+          "median": 13.9285,
+          "ci_low": 13.5408,
+          "ci_high": 15.7397
+        },
+        "retrogression_per_100": {
+          "mean": 2.8525,
+          "median": 2.2445,
+          "ci_low": 2.3431,
+          "ci_high": 3.5075
+        },
+        "rel_pc_profile": [
+          0.18652,
+          0.00252,
+          0.12397,
+          0.08231,
+          0.08889,
+          0.07248,
+          0.00543,
+          0.23664,
+          0.02556,
+          0.04995,
+          0.04382,
+          0.0819
+        ]
+      },
+      {
+        "composer": "Arcangelo Corelli",
+        "n_works": 148,
+        "n_groups": 36,
+        "total_events": 14324,
+        "chord_entropy_bits": {
+          "mean": 3.3339,
+          "median": 3.4002,
+          "ci_low": 3.259,
+          "ci_high": 3.4095
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.6088,
+          "median": 1.6676,
+          "ci_low": 1.5497,
+          "ci_high": 1.6595
+        },
+        "pc_entropy_bits": {
+          "mean": 2.883,
+          "median": 2.9087,
+          "ci_low": 2.854,
+          "ci_high": 2.9084
+        },
+        "ks_key_clarity": {
+          "mean": 0.8443,
+          "median": 0.8498,
+          "ci_low": 0.8359,
+          "ci_high": 0.8525
+        },
+        "modulation_per_100": {
+          "mean": 3.8574,
+          "median": 4.132,
+          "ci_low": 3.4665,
+          "ci_high": 4.204
+        },
+        "applied_rate": {
+          "mean": 0.0937,
+          "median": 0.0615,
+          "ci_low": 0.0788,
+          "ci_high": 0.1095
+        },
+        "chromatic_rate": {
+          "mean": 0.1083,
+          "median": 0.0803,
+          "ci_low": 0.092,
+          "ci_high": 0.1254
+        },
+        "seventh_rate": {
+          "mean": 0.1551,
+          "median": 0.1517,
+          "ci_low": 0.1432,
+          "ci_high": 0.1667
+        },
+        "inversion_rate": {
+          "mean": 0.3627,
+          "median": 0.3632,
+          "ci_low": 0.3465,
+          "ci_high": 0.3792
+        },
+        "aug6_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "tonic_share": {
+          "mean": 0.3588,
+          "median": 0.3673,
+          "ci_low": 0.3453,
+          "ci_high": 0.373
+        },
+        "predom_share": {
+          "mean": 0.2262,
+          "median": 0.2366,
+          "ci_low": 0.2164,
+          "ci_high": 0.2355
+        },
+        "dom_share": {
+          "mean": 0.2952,
+          "median": 0.2986,
+          "ci_low": 0.2864,
+          "ci_high": 0.3038
+        },
+        "fifths_motion_rate": {
+          "mean": 0.426,
+          "median": 0.4321,
+          "ci_low": 0.4071,
+          "ci_high": 0.4453
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0919,
+          "median": 0.0895,
+          "ci_low": 0.0841,
+          "ci_high": 0.1002
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.1882,
+          "median": 13.6195,
+          "ci_low": 13.3539,
+          "ci_high": 14.9666
+        },
+        "retrogression_per_100": {
+          "mean": 2.9444,
+          "median": 2.5,
+          "ci_low": 2.558,
+          "ci_high": 3.3761
+        },
+        "rel_pc_profile": [
+          0.18995,
+          0.0019,
+          0.1354,
+          0.06275,
+          0.0823,
+          0.09514,
+          0.00715,
+          0.21838,
+          0.04006,
+          0.05774,
+          0.01908,
+          0.09015
+        ]
+      },
+      {
+        "composer": "Johann Sebastian Bach",
+        "n_works": 404,
+        "n_groups": 400,
+        "total_events": 25376,
+        "chord_entropy_bits": {
+          "mean": 3.3385,
+          "median": 3.3262,
+          "ci_low": 3.2987,
+          "ci_high": 3.3788
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.5742,
+          "median": 1.5666,
+          "ci_low": 1.5506,
+          "ci_high": 1.5971
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8757,
+          "median": 2.8792,
+          "ci_low": 2.863,
+          "ci_high": 2.8893
+        },
+        "ks_key_clarity": {
+          "mean": 0.8522,
+          "median": 0.8603,
+          "ci_low": 0.8469,
+          "ci_high": 0.8573
+        },
+        "modulation_per_100": {
+          "mean": 9.2467,
+          "median": 9.091,
+          "ci_low": 8.9217,
+          "ci_high": 9.5648
+        },
+        "applied_rate": {
+          "mean": 0.1255,
+          "median": 0.1245,
+          "ci_low": 0.1205,
+          "ci_high": 0.1306
+        },
+        "chromatic_rate": {
+          "mean": 0.127,
+          "median": 0.125,
+          "ci_low": 0.1221,
+          "ci_high": 0.1325
+        },
+        "seventh_rate": {
+          "mean": 0.1638,
+          "median": 0.15,
+          "ci_low": 0.1559,
+          "ci_high": 0.1725
+        },
+        "inversion_rate": {
+          "mean": 0.3731,
+          "median": 0.375,
+          "ci_low": 0.3665,
+          "ci_high": 0.3803
+        },
+        "aug6_rate": {
+          "mean": 0.0003,
+          "median": 0.0,
+          "ci_low": 0.0001,
+          "ci_high": 0.0006
+        },
+        "tonic_share": {
+          "mean": 0.3872,
+          "median": 0.3889,
+          "ci_low": 0.3816,
+          "ci_high": 0.3925
+        },
+        "predom_share": {
+          "mean": 0.1381,
+          "median": 0.1373,
+          "ci_low": 0.1335,
+          "ci_high": 0.1426
+        },
+        "dom_share": {
+          "mean": 0.3436,
+          "median": 0.3448,
+          "ci_low": 0.3387,
+          "ci_high": 0.3484
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4294,
+          "median": 0.4286,
+          "ci_low": 0.4224,
+          "ci_high": 0.4361
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1044,
+          "median": 0.0957,
+          "ci_low": 0.0991,
+          "ci_high": 0.1096
+        },
+        "auth_cadence_per_100": {
+          "mean": 15.4986,
+          "median": 15.2245,
+          "ci_low": 15.0767,
+          "ci_high": 15.9039
+        },
+        "retrogression_per_100": {
+          "mean": 1.5496,
+          "median": 1.3075,
+          "ci_low": 1.3751,
+          "ci_high": 1.7371
+        },
+        "rel_pc_profile": [
+          0.19336,
+          0.00131,
+          0.12756,
+          0.05395,
+          0.10648,
+          0.09395,
+          0.00586,
+          0.22513,
+          0.02538,
+          0.05436,
+          0.01012,
+          0.10254
+        ]
+      },
+      {
+        "composer": "Franz Joseph Haydn",
+        "n_works": 33,
+        "n_groups": 9,
+        "total_events": 7894,
+        "chord_entropy_bits": {
+          "mean": 3.9228,
+          "median": 3.9356,
+          "ci_low": 3.768,
+          "ci_high": 4.0848
+        },
+        "bigram_entropy_rate": {
+          "mean": 2.0646,
+          "median": 2.0814,
+          "ci_low": 1.9833,
+          "ci_high": 2.1445
+        },
+        "pc_entropy_bits": {
+          "mean": 3.0828,
+          "median": 3.1156,
+          "ci_low": 3.0217,
+          "ci_high": 3.1402
+        },
+        "ks_key_clarity": {
+          "mean": 0.8446,
+          "median": 0.8599,
+          "ci_low": 0.8243,
+          "ci_high": 0.8632
+        },
+        "modulation_per_100": {
+          "mean": 2.7329,
+          "median": 2.347,
+          "ci_low": 2.0211,
+          "ci_high": 3.5306
+        },
+        "applied_rate": {
+          "mean": 0.1837,
+          "median": 0.1815,
+          "ci_low": 0.1615,
+          "ci_high": 0.2047
+        },
+        "chromatic_rate": {
+          "mean": 0.1931,
+          "median": 0.2035,
+          "ci_low": 0.171,
+          "ci_high": 0.2137
+        },
+        "seventh_rate": {
+          "mean": 0.261,
+          "median": 0.2665,
+          "ci_low": 0.2383,
+          "ci_high": 0.2858
+        },
+        "inversion_rate": {
+          "mean": 0.3517,
+          "median": 0.3782,
+          "ci_low": 0.3176,
+          "ci_high": 0.3837
+        },
+        "aug6_rate": {
+          "mean": 0.0113,
+          "median": 0.0087,
+          "ci_low": 0.0082,
+          "ci_high": 0.0148
+        },
+        "tonic_share": {
+          "mean": 0.3192,
+          "median": 0.3318,
+          "ci_low": 0.3057,
+          "ci_high": 0.3332
+        },
+        "predom_share": {
+          "mean": 0.1439,
+          "median": 0.1434,
+          "ci_low": 0.1312,
+          "ci_high": 0.1568
+        },
+        "dom_share": {
+          "mean": 0.337,
+          "median": 0.3446,
+          "ci_low": 0.3184,
+          "ci_high": 0.3561
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4653,
+          "median": 0.4514,
+          "ci_low": 0.4394,
+          "ci_high": 0.4947
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0868,
+          "median": 0.0743,
+          "ci_low": 0.0761,
+          "ci_high": 0.0978
+        },
+        "auth_cadence_per_100": {
+          "mean": 14.8349,
+          "median": 14.249,
+          "ci_low": 13.6162,
+          "ci_high": 16.1554
+        },
+        "retrogression_per_100": {
+          "mean": 1.3352,
+          "median": 0.781,
+          "ci_low": 0.8342,
+          "ci_high": 1.902
+        },
+        "rel_pc_profile": [
+          0.16384,
+          0.01086,
+          0.13034,
+          0.047,
+          0.09972,
+          0.10456,
+          0.02496,
+          0.19882,
+          0.03171,
+          0.06583,
+          0.02293,
+          0.09944
+        ]
+      },
+      {
+        "composer": "Wolfgang Amadeus Mozart",
+        "n_works": 63,
+        "n_groups": 28,
+        "total_events": 20080,
+        "chord_entropy_bits": {
+          "mean": 3.4439,
+          "median": 3.5063,
+          "ci_low": 3.3307,
+          "ci_high": 3.5441
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.9298,
+          "median": 1.9288,
+          "ci_low": 1.8761,
+          "ci_high": 1.977
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8995,
+          "median": 2.897,
+          "ci_low": 2.8625,
+          "ci_high": 2.9349
+        },
+        "ks_key_clarity": {
+          "mean": 0.8913,
+          "median": 0.898,
+          "ci_low": 0.8804,
+          "ci_high": 0.9009
+        },
+        "modulation_per_100": {
+          "mean": 1.8765,
+          "median": 1.55,
+          "ci_low": 1.5324,
+          "ci_high": 2.2477
+        },
+        "applied_rate": {
+          "mean": 0.0941,
+          "median": 0.0894,
+          "ci_low": 0.0824,
+          "ci_high": 0.1055
+        },
+        "chromatic_rate": {
+          "mean": 0.1153,
+          "median": 0.1111,
+          "ci_low": 0.1001,
+          "ci_high": 0.1275
+        },
+        "seventh_rate": {
+          "mean": 0.2587,
+          "median": 0.2539,
+          "ci_low": 0.2425,
+          "ci_high": 0.2746
+        },
+        "inversion_rate": {
+          "mean": 0.4304,
+          "median": 0.4516,
+          "ci_low": 0.4096,
+          "ci_high": 0.4502
+        },
+        "aug6_rate": {
+          "mean": 0.008,
+          "median": 0.0057,
+          "ci_low": 0.0059,
+          "ci_high": 0.0106
+        },
+        "tonic_share": {
+          "mean": 0.3554,
+          "median": 0.3466,
+          "ci_low": 0.3426,
+          "ci_high": 0.3694
+        },
+        "predom_share": {
+          "mean": 0.1472,
+          "median": 0.1489,
+          "ci_low": 0.1366,
+          "ci_high": 0.1587
+        },
+        "dom_share": {
+          "mean": 0.3344,
+          "median": 0.3285,
+          "ci_low": 0.3207,
+          "ci_high": 0.3483
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4809,
+          "median": 0.47,
+          "ci_low": 0.4568,
+          "ci_high": 0.5036
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0726,
+          "median": 0.0699,
+          "ci_low": 0.0643,
+          "ci_high": 0.0812
+        },
+        "auth_cadence_per_100": {
+          "mean": 19.0382,
+          "median": 18.409,
+          "ci_low": 17.9687,
+          "ci_high": 20.1183
+        },
+        "retrogression_per_100": {
+          "mean": 1.1089,
+          "median": 0.702,
+          "ci_low": 0.8344,
+          "ci_high": 1.429
+        },
+        "rel_pc_profile": [
+          0.17524,
+          0.00712,
+          0.12966,
+          0.02819,
+          0.12438,
+          0.10825,
+          0.01358,
+          0.2244,
+          0.01777,
+          0.05987,
+          0.01081,
+          0.10072
+        ]
+      },
+      {
+        "composer": "Ludwig van Beethoven",
+        "n_works": 166,
+        "n_groups": 65,
+        "total_events": 62919,
+        "chord_entropy_bits": {
+          "mean": 3.6128,
+          "median": 3.6227,
+          "ci_low": 3.5481,
+          "ci_high": 3.6816
+        },
+        "bigram_entropy_rate": {
+          "mean": 2.0071,
+          "median": 1.9777,
+          "ci_low": 1.9585,
+          "ci_high": 2.0536
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9852,
+          "median": 2.9949,
+          "ci_low": 2.9635,
+          "ci_high": 3.0087
+        },
+        "ks_key_clarity": {
+          "mean": 0.8541,
+          "median": 0.8666,
+          "ci_low": 0.8437,
+          "ci_high": 0.8635
+        },
+        "modulation_per_100": {
+          "mean": 3.295,
+          "median": 2.772,
+          "ci_low": 2.9511,
+          "ci_high": 3.6499
+        },
+        "applied_rate": {
+          "mean": 0.1421,
+          "median": 0.1207,
+          "ci_low": 0.1301,
+          "ci_high": 0.157
+        },
+        "chromatic_rate": {
+          "mean": 0.167,
+          "median": 0.151,
+          "ci_low": 0.1542,
+          "ci_high": 0.1823
+        },
+        "seventh_rate": {
+          "mean": 0.305,
+          "median": 0.3019,
+          "ci_low": 0.2928,
+          "ci_high": 0.3177
+        },
+        "inversion_rate": {
+          "mean": 0.4145,
+          "median": 0.4227,
+          "ci_low": 0.3997,
+          "ci_high": 0.4288
+        },
+        "aug6_rate": {
+          "mean": 0.007,
+          "median": 0.0031,
+          "ci_low": 0.0055,
+          "ci_high": 0.0087
+        },
+        "tonic_share": {
+          "mean": 0.3289,
+          "median": 0.3325,
+          "ci_low": 0.3198,
+          "ci_high": 0.3379
+        },
+        "predom_share": {
+          "mean": 0.1194,
+          "median": 0.1154,
+          "ci_low": 0.1133,
+          "ci_high": 0.1255
+        },
+        "dom_share": {
+          "mean": 0.3637,
+          "median": 0.3688,
+          "ci_low": 0.3528,
+          "ci_high": 0.3747
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4438,
+          "median": 0.4409,
+          "ci_low": 0.4297,
+          "ci_high": 0.4584
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0807,
+          "median": 0.0786,
+          "ci_low": 0.0749,
+          "ci_high": 0.0874
+        },
+        "auth_cadence_per_100": {
+          "mean": 15.7825,
+          "median": 15.876,
+          "ci_low": 15.0496,
+          "ci_high": 16.4823
+        },
+        "retrogression_per_100": {
+          "mean": 1.1039,
+          "median": 0.8915,
+          "ci_low": 0.9489,
+          "ci_high": 1.2651
+        },
+        "rel_pc_profile": [
+          0.1591,
+          0.00948,
+          0.13437,
+          0.04203,
+          0.10308,
+          0.11046,
+          0.01757,
+          0.21842,
+          0.02963,
+          0.04993,
+          0.01349,
+          0.11245
+        ]
+      },
+      {
+        "composer": "Louise Reichardt",
+        "n_works": 30,
+        "n_groups": 4,
+        "total_events": 851,
+        "chord_entropy_bits": {
+          "mean": 2.3683,
+          "median": 2.3968,
+          "ci_low": 2.1957,
+          "ci_high": 2.5324
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.0859,
+          "median": 1.0495,
+          "ci_low": 0.9956,
+          "ci_high": 1.1664
+        },
+        "pc_entropy_bits": {
+          "mean": 2.6983,
+          "median": 2.7159,
+          "ci_low": 2.6333,
+          "ci_high": 2.7619
+        },
+        "ks_key_clarity": {
+          "mean": 0.8666,
+          "median": 0.8674,
+          "ci_low": 0.8444,
+          "ci_high": 0.8863
+        },
+        "modulation_per_100": {
+          "mean": 1.8114,
+          "median": 0.0,
+          "ci_low": 0.5941,
+          "ci_high": 3.1708
+        },
+        "applied_rate": {
+          "mean": 0.0697,
+          "median": 0.0408,
+          "ci_low": 0.0444,
+          "ci_high": 0.0973
+        },
+        "chromatic_rate": {
+          "mean": 0.0759,
+          "median": 0.0606,
+          "ci_low": 0.0508,
+          "ci_high": 0.1029
+        },
+        "seventh_rate": {
+          "mean": 0.2942,
+          "median": 0.3167,
+          "ci_low": 0.2578,
+          "ci_high": 0.3243
+        },
+        "inversion_rate": {
+          "mean": 0.2636,
+          "median": 0.2722,
+          "ci_low": 0.2249,
+          "ci_high": 0.3023
+        },
+        "aug6_rate": {
+          "mean": 0.0061,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0142
+        },
+        "tonic_share": {
+          "mean": 0.4273,
+          "median": 0.424,
+          "ci_low": 0.3986,
+          "ci_high": 0.4555
+        },
+        "predom_share": {
+          "mean": 0.0879,
+          "median": 0.0606,
+          "ci_low": 0.0615,
+          "ci_high": 0.1227
+        },
+        "dom_share": {
+          "mean": 0.3896,
+          "median": 0.4153,
+          "ci_low": 0.3512,
+          "ci_high": 0.4237
+        },
+        "fifths_motion_rate": {
+          "mean": 0.6323,
+          "median": 0.6569,
+          "ci_low": 0.5797,
+          "ci_high": 0.6879
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0483,
+          "median": 0.0351,
+          "ci_low": 0.0295,
+          "ci_high": 0.0664
+        },
+        "auth_cadence_per_100": {
+          "mean": 23.7499,
+          "median": 23.8335,
+          "ci_low": 20.5316,
+          "ci_high": 26.8589
+        },
+        "retrogression_per_100": {
+          "mean": 1.0595,
+          "median": 0.0,
+          "ci_low": 0.2381,
+          "ci_high": 2.1362
+        },
+        "rel_pc_profile": [
+          0.18635,
+          0.00479,
+          0.11757,
+          0.0384,
+          0.13645,
+          0.09055,
+          0.00985,
+          0.25605,
+          0.01675,
+          0.03548,
+          0.00385,
+          0.1039
+        ]
+      },
+      {
+        "composer": "Franz Schubert",
+        "n_works": 46,
+        "n_groups": 7,
+        "total_events": 5517,
+        "chord_entropy_bits": {
+          "mean": 3.083,
+          "median": 3.1581,
+          "ci_low": 2.9206,
+          "ci_high": 3.237
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.5173,
+          "median": 1.5753,
+          "ci_low": 1.4238,
+          "ci_high": 1.6162
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8645,
+          "median": 2.8772,
+          "ci_low": 2.8045,
+          "ci_high": 2.9207
+        },
+        "ks_key_clarity": {
+          "mean": 0.8562,
+          "median": 0.8631,
+          "ci_low": 0.8359,
+          "ci_high": 0.8766
+        },
+        "modulation_per_100": {
+          "mean": 7.3565,
+          "median": 7.4085,
+          "ci_low": 6.2384,
+          "ci_high": 8.3569
+        },
+        "applied_rate": {
+          "mean": 0.0772,
+          "median": 0.0545,
+          "ci_low": 0.0592,
+          "ci_high": 0.0978
+        },
+        "chromatic_rate": {
+          "mean": 0.0972,
+          "median": 0.0735,
+          "ci_low": 0.0764,
+          "ci_high": 0.1187
+        },
+        "seventh_rate": {
+          "mean": 0.2941,
+          "median": 0.2863,
+          "ci_low": 0.2669,
+          "ci_high": 0.3176
+        },
+        "inversion_rate": {
+          "mean": 0.3667,
+          "median": 0.3722,
+          "ci_low": 0.3252,
+          "ci_high": 0.4071
+        },
+        "aug6_rate": {
+          "mean": 0.0152,
+          "median": 0.0,
+          "ci_low": 0.009,
+          "ci_high": 0.0222
+        },
+        "tonic_share": {
+          "mean": 0.3898,
+          "median": 0.3815,
+          "ci_low": 0.3632,
+          "ci_high": 0.4139
+        },
+        "predom_share": {
+          "mean": 0.0985,
+          "median": 0.0921,
+          "ci_low": 0.0816,
+          "ci_high": 0.1139
+        },
+        "dom_share": {
+          "mean": 0.4007,
+          "median": 0.3898,
+          "ci_low": 0.3742,
+          "ci_high": 0.4261
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4993,
+          "median": 0.4968,
+          "ci_low": 0.4569,
+          "ci_high": 0.538
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1035,
+          "median": 0.0931,
+          "ci_low": 0.0859,
+          "ci_high": 0.1215
+        },
+        "auth_cadence_per_100": {
+          "mean": 20.3792,
+          "median": 19.351,
+          "ci_low": 18.2362,
+          "ci_high": 22.5302
+        },
+        "retrogression_per_100": {
+          "mean": 1.5007,
+          "median": 0.8945,
+          "ci_low": 1.0403,
+          "ci_high": 2.0328
+        },
+        "rel_pc_profile": [
+          0.19206,
+          0.00679,
+          0.11374,
+          0.07921,
+          0.09747,
+          0.08545,
+          0.01512,
+          0.23751,
+          0.03579,
+          0.03273,
+          0.00802,
+          0.09612
+        ]
+      },
+      {
+        "composer": "Fanny Hensel",
+        "n_works": 20,
+        "n_groups": 4,
+        "total_events": 1352,
+        "chord_entropy_bits": {
+          "mean": 3.3311,
+          "median": 3.3872,
+          "ci_low": 3.1062,
+          "ci_high": 3.5473
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.3781,
+          "median": 1.3734,
+          "ci_low": 1.2718,
+          "ci_high": 1.4891
+        },
+        "pc_entropy_bits": {
+          "mean": 2.959,
+          "median": 2.9566,
+          "ci_low": 2.8924,
+          "ci_high": 3.0327
+        },
+        "ks_key_clarity": {
+          "mean": 0.8846,
+          "median": 0.8855,
+          "ci_low": 0.8705,
+          "ci_high": 0.8979
+        },
+        "modulation_per_100": {
+          "mean": 6.0892,
+          "median": 5.595,
+          "ci_low": 4.1507,
+          "ci_high": 8.1728
+        },
+        "applied_rate": {
+          "mean": 0.1149,
+          "median": 0.1239,
+          "ci_low": 0.0905,
+          "ci_high": 0.1381
+        },
+        "chromatic_rate": {
+          "mean": 0.134,
+          "median": 0.1351,
+          "ci_low": 0.1093,
+          "ci_high": 0.1618
+        },
+        "seventh_rate": {
+          "mean": 0.3621,
+          "median": 0.3705,
+          "ci_low": 0.3291,
+          "ci_high": 0.3945
+        },
+        "inversion_rate": {
+          "mean": 0.4151,
+          "median": 0.4165,
+          "ci_low": 0.3696,
+          "ci_high": 0.4606
+        },
+        "aug6_rate": {
+          "mean": 0.0152,
+          "median": 0.0,
+          "ci_low": 0.0064,
+          "ci_high": 0.0242
+        },
+        "tonic_share": {
+          "mean": 0.313,
+          "median": 0.3024,
+          "ci_low": 0.2799,
+          "ci_high": 0.3464
+        },
+        "predom_share": {
+          "mean": 0.1807,
+          "median": 0.181,
+          "ci_low": 0.1483,
+          "ci_high": 0.2109
+        },
+        "dom_share": {
+          "mean": 0.3468,
+          "median": 0.3453,
+          "ci_low": 0.3116,
+          "ci_high": 0.3848
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4716,
+          "median": 0.483,
+          "ci_low": 0.4205,
+          "ci_high": 0.527
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1036,
+          "median": 0.102,
+          "ci_low": 0.0758,
+          "ci_high": 0.1332
+        },
+        "auth_cadence_per_100": {
+          "mean": 16.6007,
+          "median": 16.235,
+          "ci_low": 14.3513,
+          "ci_high": 18.6081
+        },
+        "retrogression_per_100": {
+          "mean": 2.8258,
+          "median": 2.2985,
+          "ci_low": 1.5025,
+          "ci_high": 4.3541
+        },
+        "rel_pc_profile": [
+          0.18739,
+          0.00648,
+          0.11236,
+          0.05678,
+          0.10362,
+          0.10705,
+          0.01627,
+          0.21456,
+          0.03567,
+          0.04745,
+          0.02024,
+          0.09213
+        ]
+      },
+      {
+        "composer": "Fr\u00e9d\u00e9ric Chopin",
+        "n_works": 54,
+        "n_groups": 26,
+        "total_events": 9567,
+        "chord_entropy_bits": {
+          "mean": 3.3438,
+          "median": 3.3476,
+          "ci_low": 3.1785,
+          "ci_high": 3.5388
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.4233,
+          "median": 1.4479,
+          "ci_low": 1.3509,
+          "ci_high": 1.4959
+        },
+        "pc_entropy_bits": {
+          "mean": 3.0463,
+          "median": 3.0396,
+          "ci_low": 2.998,
+          "ci_high": 3.0982
+        },
+        "ks_key_clarity": {
+          "mean": 0.8297,
+          "median": 0.8469,
+          "ci_low": 0.8074,
+          "ci_high": 0.8512
+        },
+        "modulation_per_100": {
+          "mean": 2.1408,
+          "median": 1.6325,
+          "ci_low": 1.6114,
+          "ci_high": 2.7185
+        },
+        "applied_rate": {
+          "mean": 0.2092,
+          "median": 0.1954,
+          "ci_low": 0.178,
+          "ci_high": 0.2417
+        },
+        "chromatic_rate": {
+          "mean": 0.2354,
+          "median": 0.2161,
+          "ci_low": 0.2035,
+          "ci_high": 0.2703
+        },
+        "seventh_rate": {
+          "mean": 0.3994,
+          "median": 0.4,
+          "ci_low": 0.3689,
+          "ci_high": 0.4274
+        },
+        "inversion_rate": {
+          "mean": 0.2287,
+          "median": 0.2362,
+          "ci_low": 0.1963,
+          "ci_high": 0.2606
+        },
+        "aug6_rate": {
+          "mean": 0.0116,
+          "median": 0.0,
+          "ci_low": 0.0068,
+          "ci_high": 0.0175
+        },
+        "tonic_share": {
+          "mean": 0.3095,
+          "median": 0.2935,
+          "ci_low": 0.2851,
+          "ci_high": 0.3338
+        },
+        "predom_share": {
+          "mean": 0.1044,
+          "median": 0.0995,
+          "ci_low": 0.0888,
+          "ci_high": 0.1215
+        },
+        "dom_share": {
+          "mean": 0.3276,
+          "median": 0.3246,
+          "ci_low": 0.3031,
+          "ci_high": 0.3538
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4063,
+          "median": 0.4123,
+          "ci_low": 0.3762,
+          "ci_high": 0.4374
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0765,
+          "median": 0.0793,
+          "ci_low": 0.063,
+          "ci_high": 0.0899
+        },
+        "auth_cadence_per_100": {
+          "mean": 12.4613,
+          "median": 12.194,
+          "ci_low": 11.2015,
+          "ci_high": 13.7275
+        },
+        "retrogression_per_100": {
+          "mean": 0.7109,
+          "median": 0.0,
+          "ci_low": 0.3858,
+          "ci_high": 1.0966
+        },
+        "rel_pc_profile": [
+          0.16108,
+          0.00881,
+          0.12497,
+          0.05638,
+          0.09268,
+          0.10605,
+          0.0261,
+          0.20419,
+          0.03927,
+          0.05491,
+          0.02393,
+          0.10163
+        ]
+      },
+      {
+        "composer": "Robert Schumann",
+        "n_works": 33,
+        "n_groups": 5,
+        "total_events": 2659,
+        "chord_entropy_bits": {
+          "mean": 3.2547,
+          "median": 3.2019,
+          "ci_low": 3.1137,
+          "ci_high": 3.3972
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.3231,
+          "median": 1.372,
+          "ci_low": 1.2182,
+          "ci_high": 1.4228
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9632,
+          "median": 3.009,
+          "ci_low": 2.9115,
+          "ci_high": 3.0152
+        },
+        "ks_key_clarity": {
+          "mean": 0.8621,
+          "median": 0.8799,
+          "ci_low": 0.8354,
+          "ci_high": 0.8855
+        },
+        "modulation_per_100": {
+          "mean": 6.1176,
+          "median": 5.97,
+          "ci_low": 4.8738,
+          "ci_high": 7.635
+        },
+        "applied_rate": {
+          "mean": 0.1204,
+          "median": 0.1019,
+          "ci_low": 0.1011,
+          "ci_high": 0.1394
+        },
+        "chromatic_rate": {
+          "mean": 0.138,
+          "median": 0.1333,
+          "ci_low": 0.1196,
+          "ci_high": 0.1581
+        },
+        "seventh_rate": {
+          "mean": 0.3403,
+          "median": 0.3333,
+          "ci_low": 0.3086,
+          "ci_high": 0.3727
+        },
+        "inversion_rate": {
+          "mean": 0.3949,
+          "median": 0.3433,
+          "ci_low": 0.3501,
+          "ci_high": 0.4447
+        },
+        "aug6_rate": {
+          "mean": 0.0075,
+          "median": 0.0,
+          "ci_low": 0.0017,
+          "ci_high": 0.0157
+        },
+        "tonic_share": {
+          "mean": 0.3274,
+          "median": 0.3259,
+          "ci_low": 0.3007,
+          "ci_high": 0.3553
+        },
+        "predom_share": {
+          "mean": 0.163,
+          "median": 0.1509,
+          "ci_low": 0.1393,
+          "ci_high": 0.1866
+        },
+        "dom_share": {
+          "mean": 0.3541,
+          "median": 0.3582,
+          "ci_low": 0.3239,
+          "ci_high": 0.3841
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4692,
+          "median": 0.4857,
+          "ci_low": 0.4345,
+          "ci_high": 0.504
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0818,
+          "median": 0.0714,
+          "ci_low": 0.0642,
+          "ci_high": 0.1037
+        },
+        "auth_cadence_per_100": {
+          "mean": 16.6125,
+          "median": 15.789,
+          "ci_low": 14.9522,
+          "ci_high": 18.5446
+        },
+        "retrogression_per_100": {
+          "mean": 1.9227,
+          "median": 0.0,
+          "ci_low": 0.9433,
+          "ci_high": 3.3505
+        },
+        "rel_pc_profile": [
+          0.17532,
+          0.00735,
+          0.12284,
+          0.05104,
+          0.09839,
+          0.11447,
+          0.01499,
+          0.21024,
+          0.0348,
+          0.05855,
+          0.0138,
+          0.09821
+        ]
+      },
+      {
+        "composer": "Franz Liszt",
+        "n_works": 17,
+        "n_groups": 1,
+        "total_events": 4974,
+        "chord_entropy_bits": {
+          "mean": 3.6532,
+          "median": 3.7759,
+          "ci_low": 3.2571,
+          "ci_high": 4.0696
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.7567,
+          "median": 1.7428,
+          "ci_low": 1.6092,
+          "ci_high": 1.9101
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1167,
+          "median": 3.16,
+          "ci_low": 2.9948,
+          "ci_high": 3.226
+        },
+        "ks_key_clarity": {
+          "mean": 0.7973,
+          "median": 0.7968,
+          "ci_low": 0.7565,
+          "ci_high": 0.8322
+        },
+        "modulation_per_100": {
+          "mean": 2.5209,
+          "median": 2.096,
+          "ci_low": 1.6819,
+          "ci_high": 3.4118
+        },
+        "applied_rate": {
+          "mean": 0.1562,
+          "median": 0.0975,
+          "ci_low": 0.1045,
+          "ci_high": 0.2197
+        },
+        "chromatic_rate": {
+          "mean": 0.2487,
+          "median": 0.214,
+          "ci_low": 0.1709,
+          "ci_high": 0.3286
+        },
+        "seventh_rate": {
+          "mean": 0.365,
+          "median": 0.3839,
+          "ci_low": 0.3073,
+          "ci_high": 0.4237
+        },
+        "inversion_rate": {
+          "mean": 0.3491,
+          "median": 0.343,
+          "ci_low": 0.2664,
+          "ci_high": 0.4334
+        },
+        "aug6_rate": {
+          "mean": 0.0168,
+          "median": 0.0086,
+          "ci_low": 0.0069,
+          "ci_high": 0.0299
+        },
+        "tonic_share": {
+          "mean": 0.3042,
+          "median": 0.3036,
+          "ci_low": 0.2625,
+          "ci_high": 0.3451
+        },
+        "predom_share": {
+          "mean": 0.1384,
+          "median": 0.119,
+          "ci_low": 0.1104,
+          "ci_high": 0.1727
+        },
+        "dom_share": {
+          "mean": 0.2874,
+          "median": 0.2791,
+          "ci_low": 0.2432,
+          "ci_high": 0.3289
+        },
+        "fifths_motion_rate": {
+          "mean": 0.3191,
+          "median": 0.2647,
+          "ci_low": 0.246,
+          "ci_high": 0.3944
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1155,
+          "median": 0.1261,
+          "ci_low": 0.0884,
+          "ci_high": 0.1425
+        },
+        "auth_cadence_per_100": {
+          "mean": 9.2318,
+          "median": 8.772,
+          "ci_low": 6.8896,
+          "ci_high": 11.8594
+        },
+        "retrogression_per_100": {
+          "mean": 1.4268,
+          "median": 0.585,
+          "ci_low": 0.5583,
+          "ci_high": 2.4287
+        },
+        "rel_pc_profile": [
+          0.1569,
+          0.02293,
+          0.11268,
+          0.05577,
+          0.09719,
+          0.10538,
+          0.02656,
+          0.18627,
+          0.04876,
+          0.06502,
+          0.02235,
+          0.10018
+        ]
+      },
+      {
+        "composer": "Johannes Brahms",
+        "n_works": 14,
+        "n_groups": 5,
+        "total_events": 2874,
+        "chord_entropy_bits": {
+          "mean": 3.5409,
+          "median": 3.635,
+          "ci_low": 3.2616,
+          "ci_high": 3.8121
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.8386,
+          "median": 1.7186,
+          "ci_low": 1.603,
+          "ci_high": 2.0795
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9321,
+          "median": 2.9268,
+          "ci_low": 2.8446,
+          "ci_high": 3.0223
+        },
+        "ks_key_clarity": {
+          "mean": 0.8406,
+          "median": 0.8629,
+          "ci_low": 0.8084,
+          "ci_high": 0.8741
+        },
+        "modulation_per_100": {
+          "mean": 10.0334,
+          "median": 8.986,
+          "ci_low": 8.4044,
+          "ci_high": 11.8031
+        },
+        "applied_rate": {
+          "mean": 0.1284,
+          "median": 0.1368,
+          "ci_low": 0.0846,
+          "ci_high": 0.1736
+        },
+        "chromatic_rate": {
+          "mean": 0.1368,
+          "median": 0.151,
+          "ci_low": 0.093,
+          "ci_high": 0.1816
+        },
+        "seventh_rate": {
+          "mean": 0.2098,
+          "median": 0.1831,
+          "ci_low": 0.1459,
+          "ci_high": 0.2783
+        },
+        "inversion_rate": {
+          "mean": 0.3511,
+          "median": 0.3449,
+          "ci_low": 0.2816,
+          "ci_high": 0.4282
+        },
+        "aug6_rate": {
+          "mean": 0.0085,
+          "median": 0.0,
+          "ci_low": 0.0021,
+          "ci_high": 0.0172
+        },
+        "tonic_share": {
+          "mean": 0.3578,
+          "median": 0.3663,
+          "ci_low": 0.3059,
+          "ci_high": 0.4061
+        },
+        "predom_share": {
+          "mean": 0.1428,
+          "median": 0.1408,
+          "ci_low": 0.1165,
+          "ci_high": 0.1694
+        },
+        "dom_share": {
+          "mean": 0.3467,
+          "median": 0.3466,
+          "ci_low": 0.3093,
+          "ci_high": 0.3865
+        },
+        "fifths_motion_rate": {
+          "mean": 0.416,
+          "median": 0.4109,
+          "ci_low": 0.3434,
+          "ci_high": 0.4898
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1253,
+          "median": 0.1208,
+          "ci_low": 0.097,
+          "ci_high": 0.1519
+        },
+        "auth_cadence_per_100": {
+          "mean": 13.3381,
+          "median": 11.91,
+          "ci_low": 10.215,
+          "ci_high": 16.7929
+        },
+        "retrogression_per_100": {
+          "mean": 2.1331,
+          "median": 1.927,
+          "ci_low": 1.1817,
+          "ci_high": 3.3229
+        },
+        "rel_pc_profile": [
+          0.17971,
+          0.00413,
+          0.12039,
+          0.04628,
+          0.1092,
+          0.09977,
+          0.01053,
+          0.2223,
+          0.0332,
+          0.04655,
+          0.02585,
+          0.10208
+        ]
+      },
+      {
+        "composer": "Pyotr Ilyich Tchaikovsky",
+        "n_works": 12,
+        "n_groups": 1,
+        "total_events": 3194,
+        "chord_entropy_bits": {
+          "mean": 3.3762,
+          "median": 3.3694,
+          "ci_low": 3.1509,
+          "ci_high": 3.6121
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.8104,
+          "median": 1.8123,
+          "ci_low": 1.728,
+          "ci_high": 1.8948
+        },
+        "pc_entropy_bits": {
+          "mean": 3.0447,
+          "median": 3.047,
+          "ci_low": 2.9703,
+          "ci_high": 3.1197
+        },
+        "ks_key_clarity": {
+          "mean": 0.8424,
+          "median": 0.8394,
+          "ci_low": 0.8176,
+          "ci_high": 0.8686
+        },
+        "modulation_per_100": {
+          "mean": 5.6908,
+          "median": 5.1845,
+          "ci_low": 4.3118,
+          "ci_high": 7.3473
+        },
+        "applied_rate": {
+          "mean": 0.0822,
+          "median": 0.0788,
+          "ci_low": 0.0571,
+          "ci_high": 0.109
+        },
+        "chromatic_rate": {
+          "mean": 0.1235,
+          "median": 0.1197,
+          "ci_low": 0.0921,
+          "ci_high": 0.155
+        },
+        "seventh_rate": {
+          "mean": 0.3916,
+          "median": 0.3961,
+          "ci_low": 0.3376,
+          "ci_high": 0.4483
+        },
+        "inversion_rate": {
+          "mean": 0.4478,
+          "median": 0.4704,
+          "ci_low": 0.4007,
+          "ci_high": 0.4884
+        },
+        "aug6_rate": {
+          "mean": 0.013,
+          "median": 0.0078,
+          "ci_low": 0.004,
+          "ci_high": 0.0256
+        },
+        "tonic_share": {
+          "mean": 0.3558,
+          "median": 0.3677,
+          "ci_low": 0.3222,
+          "ci_high": 0.3865
+        },
+        "predom_share": {
+          "mean": 0.1247,
+          "median": 0.1039,
+          "ci_low": 0.0952,
+          "ci_high": 0.1609
+        },
+        "dom_share": {
+          "mean": 0.3624,
+          "median": 0.3426,
+          "ci_low": 0.3318,
+          "ci_high": 0.3924
+        },
+        "fifths_motion_rate": {
+          "mean": 0.3565,
+          "median": 0.3769,
+          "ci_low": 0.3063,
+          "ci_high": 0.4027
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0963,
+          "median": 0.1045,
+          "ci_low": 0.071,
+          "ci_high": 0.1193
+        },
+        "auth_cadence_per_100": {
+          "mean": 15.1043,
+          "median": 13.759,
+          "ci_low": 11.6795,
+          "ci_high": 18.7484
+        },
+        "retrogression_per_100": {
+          "mean": 1.349,
+          "median": 0.996,
+          "ci_low": 0.6607,
+          "ci_high": 2.2901
+        },
+        "rel_pc_profile": [
+          0.17452,
+          0.0067,
+          0.12209,
+          0.0711,
+          0.0882,
+          0.10614,
+          0.0189,
+          0.21103,
+          0.0465,
+          0.04573,
+          0.0157,
+          0.09338
+        ]
+      },
+      {
+        "composer": "Anton\u00edn Dvo\u0159\u00e1k",
+        "n_works": 12,
+        "n_groups": 1,
+        "total_events": 1609,
+        "chord_entropy_bits": {
+          "mean": 3.1702,
+          "median": 3.3056,
+          "ci_low": 2.8696,
+          "ci_high": 3.4286
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.5429,
+          "median": 1.5549,
+          "ci_low": 1.3723,
+          "ci_high": 1.6872
+        },
+        "pc_entropy_bits": {
+          "mean": 2.8932,
+          "median": 2.9399,
+          "ci_low": 2.8305,
+          "ci_high": 2.9457
+        },
+        "ks_key_clarity": {
+          "mean": 0.8545,
+          "median": 0.8649,
+          "ci_low": 0.8288,
+          "ci_high": 0.8803
+        },
+        "modulation_per_100": {
+          "mean": 4.721,
+          "median": 4.223,
+          "ci_low": 3.1236,
+          "ci_high": 6.7275
+        },
+        "applied_rate": {
+          "mean": 0.1066,
+          "median": 0.0794,
+          "ci_low": 0.0713,
+          "ci_high": 0.1441
+        },
+        "chromatic_rate": {
+          "mean": 0.1234,
+          "median": 0.113,
+          "ci_low": 0.085,
+          "ci_high": 0.1652
+        },
+        "seventh_rate": {
+          "mean": 0.3106,
+          "median": 0.2499,
+          "ci_low": 0.2484,
+          "ci_high": 0.3791
+        },
+        "inversion_rate": {
+          "mean": 0.3439,
+          "median": 0.3306,
+          "ci_low": 0.2921,
+          "ci_high": 0.404
+        },
+        "aug6_rate": {
+          "mean": 0.0043,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0116
+        },
+        "tonic_share": {
+          "mean": 0.3904,
+          "median": 0.385,
+          "ci_low": 0.3674,
+          "ci_high": 0.4151
+        },
+        "predom_share": {
+          "mean": 0.1339,
+          "median": 0.1544,
+          "ci_low": 0.0884,
+          "ci_high": 0.1786
+        },
+        "dom_share": {
+          "mean": 0.3303,
+          "median": 0.3273,
+          "ci_low": 0.2709,
+          "ci_high": 0.3939
+        },
+        "fifths_motion_rate": {
+          "mean": 0.4338,
+          "median": 0.4229,
+          "ci_low": 0.3708,
+          "ci_high": 0.4993
+        },
+        "mediant_motion_rate": {
+          "mean": 0.0697,
+          "median": 0.0603,
+          "ci_low": 0.0435,
+          "ci_high": 0.0978
+        },
+        "auth_cadence_per_100": {
+          "mean": 18.8476,
+          "median": 18.406,
+          "ci_low": 14.4543,
+          "ci_high": 24.0022
+        },
+        "retrogression_per_100": {
+          "mean": 1.5709,
+          "median": 1.3965,
+          "ci_low": 0.7969,
+          "ci_high": 2.4755
+        },
+        "rel_pc_profile": [
+          0.18776,
+          0.00289,
+          0.12073,
+          0.05538,
+          0.1151,
+          0.09885,
+          0.01354,
+          0.22412,
+          0.03057,
+          0.047,
+          0.00923,
+          0.09484
+        ]
+      },
+      {
+        "composer": "Edvard Grieg",
+        "n_works": 66,
+        "n_groups": 10,
+        "total_events": 9511,
+        "chord_entropy_bits": {
+          "mean": 3.6186,
+          "median": 3.6463,
+          "ci_low": 3.4682,
+          "ci_high": 3.7524
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.3108,
+          "median": 1.3043,
+          "ci_low": 1.252,
+          "ci_high": 1.3699
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1306,
+          "median": 3.1708,
+          "ci_low": 3.0745,
+          "ci_high": 3.1811
+        },
+        "ks_key_clarity": {
+          "mean": 0.8159,
+          "median": 0.8454,
+          "ci_low": 0.7931,
+          "ci_high": 0.8369
+        },
+        "modulation_per_100": {
+          "mean": 1.6915,
+          "median": 0.866,
+          "ci_low": 1.2296,
+          "ci_high": 2.219
+        },
+        "applied_rate": {
+          "mean": 0.2414,
+          "median": 0.2193,
+          "ci_low": 0.2071,
+          "ci_high": 0.2762
+        },
+        "chromatic_rate": {
+          "mean": 0.2901,
+          "median": 0.2768,
+          "ci_low": 0.2568,
+          "ci_high": 0.3239
+        },
+        "seventh_rate": {
+          "mean": 0.4189,
+          "median": 0.4159,
+          "ci_low": 0.383,
+          "ci_high": 0.4555
+        },
+        "inversion_rate": {
+          "mean": 0.3293,
+          "median": 0.3241,
+          "ci_low": 0.2972,
+          "ci_high": 0.3623
+        },
+        "aug6_rate": {
+          "mean": 0.0126,
+          "median": 0.0,
+          "ci_low": 0.0082,
+          "ci_high": 0.0174
+        },
+        "tonic_share": {
+          "mean": 0.286,
+          "median": 0.2673,
+          "ci_low": 0.2576,
+          "ci_high": 0.3143
+        },
+        "predom_share": {
+          "mean": 0.1439,
+          "median": 0.1341,
+          "ci_low": 0.1238,
+          "ci_high": 0.1652
+        },
+        "dom_share": {
+          "mean": 0.2748,
+          "median": 0.2543,
+          "ci_low": 0.2513,
+          "ci_high": 0.2998
+        },
+        "fifths_motion_rate": {
+          "mean": 0.3076,
+          "median": 0.2921,
+          "ci_low": 0.2766,
+          "ci_high": 0.3439
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1061,
+          "median": 0.0968,
+          "ci_low": 0.0914,
+          "ci_high": 0.1212
+        },
+        "auth_cadence_per_100": {
+          "mean": 8.153,
+          "median": 7.955,
+          "ci_low": 6.9765,
+          "ci_high": 9.3776
+        },
+        "retrogression_per_100": {
+          "mean": 2.561,
+          "median": 1.502,
+          "ci_low": 1.8343,
+          "ci_high": 3.3404
+        },
+        "rel_pc_profile": [
+          0.15694,
+          0.01898,
+          0.12174,
+          0.06328,
+          0.08548,
+          0.10325,
+          0.0259,
+          0.17977,
+          0.05376,
+          0.06907,
+          0.02985,
+          0.09198
+        ]
+      },
+      {
+        "composer": "Nikolai Medtner",
+        "n_works": 17,
+        "n_groups": 1,
+        "total_events": 6111,
+        "chord_entropy_bits": {
+          "mean": 4.6635,
+          "median": 4.6587,
+          "ci_low": 4.4479,
+          "ci_high": 4.8667
+        },
+        "bigram_entropy_rate": {
+          "mean": 1.9908,
+          "median": 2.0559,
+          "ci_low": 1.8566,
+          "ci_high": 2.1216
+        },
+        "pc_entropy_bits": {
+          "mean": 3.2329,
+          "median": 3.2967,
+          "ci_low": 3.1565,
+          "ci_high": 3.3028
+        },
+        "ks_key_clarity": {
+          "mean": 0.8648,
+          "median": 0.8787,
+          "ci_low": 0.8363,
+          "ci_high": 0.891
+        },
+        "modulation_per_100": {
+          "mean": 1.6558,
+          "median": 1.685,
+          "ci_low": 1.3437,
+          "ci_high": 1.9537
+        },
+        "applied_rate": {
+          "mean": 0.2584,
+          "median": 0.2454,
+          "ci_low": 0.2021,
+          "ci_high": 0.3137
+        },
+        "chromatic_rate": {
+          "mean": 0.3121,
+          "median": 0.3082,
+          "ci_low": 0.2571,
+          "ci_high": 0.3722
+        },
+        "seventh_rate": {
+          "mean": 0.4209,
+          "median": 0.4206,
+          "ci_low": 0.3894,
+          "ci_high": 0.4507
+        },
+        "inversion_rate": {
+          "mean": 0.3777,
+          "median": 0.3803,
+          "ci_low": 0.3357,
+          "ci_high": 0.4191
+        },
+        "aug6_rate": {
+          "mean": 0.0196,
+          "median": 0.0162,
+          "ci_low": 0.0128,
+          "ci_high": 0.0266
+        },
+        "tonic_share": {
+          "mean": 0.2784,
+          "median": 0.2722,
+          "ci_low": 0.2511,
+          "ci_high": 0.3033
+        },
+        "predom_share": {
+          "mean": 0.1634,
+          "median": 0.1628,
+          "ci_low": 0.1378,
+          "ci_high": 0.1884
+        },
+        "dom_share": {
+          "mean": 0.2275,
+          "median": 0.236,
+          "ci_low": 0.2022,
+          "ci_high": 0.2518
+        },
+        "fifths_motion_rate": {
+          "mean": 0.3558,
+          "median": 0.3476,
+          "ci_low": 0.3202,
+          "ci_high": 0.3908
+        },
+        "mediant_motion_rate": {
+          "mean": 0.1174,
+          "median": 0.1187,
+          "ci_low": 0.1027,
+          "ci_high": 0.1308
+        },
+        "auth_cadence_per_100": {
+          "mean": 8.204,
+          "median": 8.791,
+          "ci_low": 6.9818,
+          "ci_high": 9.6252
+        },
+        "retrogression_per_100": {
+          "mean": 2.0132,
+          "median": 1.86,
+          "ci_low": 1.6469,
+          "ci_high": 2.4755
+        },
+        "rel_pc_profile": [
+          0.16882,
+          0.02796,
+          0.10028,
+          0.09634,
+          0.06503,
+          0.10778,
+          0.02222,
+          0.17257,
+          0.06327,
+          0.06512,
+          0.04778,
+          0.06282
+        ]
+      }
+    ],
+    "vl_composer_summary": [
+      {
+        "composer": "Trecento Masters",
+        "n_works": 103,
+        "n_groups": 102,
+        "total_events": 72874,
+        "n_voices": {
+          "mean": 2.9029,
+          "median": 3.0,
+          "ci_low": 2.767,
+          "ci_high": 3.0485
+        },
+        "contrary_rate": {
+          "mean": 0.2805,
+          "median": 0.2577,
+          "ci_low": 0.2604,
+          "ci_high": 0.304
+        },
+        "oblique_rate": {
+          "mean": 0.5358,
+          "median": 0.5593,
+          "ci_low": 0.5081,
+          "ci_high": 0.5652
+        },
+        "similar_rate": {
+          "mean": 0.0994,
+          "median": 0.0969,
+          "ci_low": 0.0915,
+          "ci_high": 0.1075
+        },
+        "parallel_rate": {
+          "mean": 0.0843,
+          "median": 0.0767,
+          "ci_low": 0.0766,
+          "ci_high": 0.0924
+        },
+        "parallel_fifths_per_100": {
+          "mean": 12.8095,
+          "median": 9.453,
+          "ci_low": 10.6281,
+          "ci_high": 15.0434
+        },
+        "parallel_octaves_per_100": {
+          "mean": 8.7183,
+          "median": 6.061,
+          "ci_low": 7.2361,
+          "ci_high": 10.3272
+        },
+        "voice_crossing_rate": {
+          "mean": 0.101,
+          "median": 0.0966,
+          "ci_low": 0.0859,
+          "ci_high": 0.1161
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.4438,
+          "median": 1.4046,
+          "ci_low": 1.3927,
+          "ci_high": 1.4948
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0442,
+          "median": 0.0414,
+          "ci_low": 0.0392,
+          "ci_high": 0.0492
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.1943,
+          "median": 0.1876,
+          "ci_low": 0.1758,
+          "ci_high": 0.2142
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9031,
+          "median": 2.9222,
+          "ci_low": 2.8817,
+          "ci_high": 2.9233
+        },
+        "ks_key_clarity": {
+          "mean": 0.7729,
+          "median": 0.7664,
+          "ci_low": 0.7603,
+          "ci_high": 0.7857
+        }
+      },
+      {
+        "composer": "Giovanni Pierluigi da Palestrina",
+        "n_works": 1318,
+        "n_groups": 1318,
+        "total_events": 1130520,
+        "n_voices": {
+          "mean": 4.7003,
+          "median": 5.0,
+          "ci_low": 4.6548,
+          "ci_high": 4.7473
+        },
+        "contrary_rate": {
+          "mean": 0.2153,
+          "median": 0.2122,
+          "ci_low": 0.2132,
+          "ci_high": 0.2176
+        },
+        "oblique_rate": {
+          "mean": 0.6167,
+          "median": 0.6235,
+          "ci_low": 0.6125,
+          "ci_high": 0.6205
+        },
+        "similar_rate": {
+          "mean": 0.1251,
+          "median": 0.1195,
+          "ci_low": 0.1233,
+          "ci_high": 0.1269
+        },
+        "parallel_rate": {
+          "mean": 0.0429,
+          "median": 0.0417,
+          "ci_low": 0.042,
+          "ci_high": 0.0438
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.0367,
+          "median": 0.0,
+          "ci_low": 0.0277,
+          "ci_high": 0.0468
+        },
+        "parallel_octaves_per_100": {
+          "mean": 0.0808,
+          "median": 0.0,
+          "ci_low": 0.0401,
+          "ci_high": 0.1413
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0613,
+          "median": 0.0591,
+          "ci_low": 0.0594,
+          "ci_high": 0.0634
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.2547,
+          "median": 1.2324,
+          "ci_low": 1.2462,
+          "ci_high": 1.2634
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0557,
+          "median": 0.0521,
+          "ci_low": 0.0544,
+          "ci_high": 0.057
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.2803,
+          "median": 0.2844,
+          "ci_low": 0.2767,
+          "ci_high": 0.2839
+        },
+        "pc_entropy_bits": {
+          "mean": 2.826,
+          "median": 2.8335,
+          "ci_low": 2.8213,
+          "ci_high": 2.8308
+        },
+        "ks_key_clarity": {
+          "mean": 0.8687,
+          "median": 0.8728,
+          "ci_low": 0.8655,
+          "ci_high": 0.8716
+        }
+      },
+      {
+        "composer": "Claudio Monteverdi",
+        "n_works": 49,
+        "n_groups": 49,
+        "total_events": 54346,
+        "n_voices": {
+          "mean": 5.1633,
+          "median": 5.0,
+          "ci_low": 5.0612,
+          "ci_high": 5.2653
+        },
+        "contrary_rate": {
+          "mean": 0.1833,
+          "median": 0.1813,
+          "ci_low": 0.1704,
+          "ci_high": 0.1957
+        },
+        "oblique_rate": {
+          "mean": 0.6141,
+          "median": 0.6228,
+          "ci_low": 0.5925,
+          "ci_high": 0.6337
+        },
+        "similar_rate": {
+          "mean": 0.1379,
+          "median": 0.1362,
+          "ci_low": 0.1295,
+          "ci_high": 0.1453
+        },
+        "parallel_rate": {
+          "mean": 0.0646,
+          "median": 0.061,
+          "ci_low": 0.0577,
+          "ci_high": 0.0717
+        },
+        "parallel_fifths_per_100": {
+          "mean": 1.7521,
+          "median": 0.658,
+          "ci_low": 1.1195,
+          "ci_high": 2.468
+        },
+        "parallel_octaves_per_100": {
+          "mean": 4.9903,
+          "median": 0.83,
+          "ci_low": 3.0299,
+          "ci_high": 7.1217
+        },
+        "voice_crossing_rate": {
+          "mean": 0.072,
+          "median": 0.0696,
+          "ci_low": 0.0637,
+          "ci_high": 0.0804
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.1613,
+          "median": 1.1536,
+          "ci_low": 1.1028,
+          "ci_high": 1.217
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0885,
+          "median": 0.0837,
+          "ci_low": 0.0788,
+          "ci_high": 0.0978
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.3643,
+          "median": 0.2854,
+          "ci_low": 0.3114,
+          "ci_high": 0.4184
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9498,
+          "median": 2.9528,
+          "ci_low": 2.9213,
+          "ci_high": 2.9769
+        },
+        "ks_key_clarity": {
+          "mean": 0.8375,
+          "median": 0.8257,
+          "ci_low": 0.8206,
+          "ci_high": 0.8545
+        }
+      },
+      {
+        "composer": "Johann Sebastian Bach",
+        "n_works": 413,
+        "n_groups": 410,
+        "total_events": 182998,
+        "n_voices": {
+          "mean": 4.1622,
+          "median": 4.0,
+          "ci_low": 4.1162,
+          "ci_high": 4.2107
+        },
+        "contrary_rate": {
+          "mean": 0.2331,
+          "median": 0.2347,
+          "ci_low": 0.229,
+          "ci_high": 0.2374
+        },
+        "oblique_rate": {
+          "mean": 0.5207,
+          "median": 0.5211,
+          "ci_low": 0.5141,
+          "ci_high": 0.5278
+        },
+        "similar_rate": {
+          "mean": 0.1836,
+          "median": 0.1814,
+          "ci_low": 0.1802,
+          "ci_high": 0.187
+        },
+        "parallel_rate": {
+          "mean": 0.0627,
+          "median": 0.0605,
+          "ci_low": 0.0603,
+          "ci_high": 0.0652
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.143,
+          "median": 0.0,
+          "ci_low": 0.1046,
+          "ci_high": 0.1879
+        },
+        "parallel_octaves_per_100": {
+          "mean": 1.2399,
+          "median": 0.0,
+          "ci_low": 0.7759,
+          "ci_high": 1.752
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0079,
+          "median": 0.0027,
+          "ci_low": 0.0063,
+          "ci_high": 0.0095
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.5736,
+          "median": 1.5562,
+          "ci_low": 1.5536,
+          "ci_high": 1.5931
+        },
+        "leap_gt5_rate": {
+          "mean": 0.0781,
+          "median": 0.0759,
+          "ci_low": 0.0754,
+          "ci_high": 0.0809
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4345,
+          "median": 0.4423,
+          "ci_low": 0.4278,
+          "ci_high": 0.4415
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9521,
+          "median": 2.9638,
+          "ci_low": 2.9399,
+          "ci_high": 2.9635
+        },
+        "ks_key_clarity": {
+          "mean": 0.8636,
+          "median": 0.8731,
+          "ci_low": 0.8584,
+          "ci_high": 0.8687
+        }
+      },
+      {
+        "composer": "Franz Joseph Haydn",
+        "n_works": 9,
+        "n_groups": 2,
+        "total_events": 16654,
+        "n_voices": {
+          "mean": 4.0,
+          "median": 4.0,
+          "ci_low": 4.0,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.1349,
+          "median": 0.135,
+          "ci_low": 0.0994,
+          "ci_high": 0.1648
+        },
+        "oblique_rate": {
+          "mean": 0.6315,
+          "median": 0.6101,
+          "ci_low": 0.5502,
+          "ci_high": 0.7099
+        },
+        "similar_rate": {
+          "mean": 0.1343,
+          "median": 0.1441,
+          "ci_low": 0.1085,
+          "ci_high": 0.1609
+        },
+        "parallel_rate": {
+          "mean": 0.0992,
+          "median": 0.0662,
+          "ci_low": 0.0579,
+          "ci_high": 0.1467
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.6337,
+          "median": 0.202,
+          "ci_low": 0.091,
+          "ci_high": 1.616
+        },
+        "parallel_octaves_per_100": {
+          "mean": 23.5743,
+          "median": 15.966,
+          "ci_low": 13.8652,
+          "ci_high": 34.2288
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0438,
+          "median": 0.0536,
+          "ci_low": 0.0302,
+          "ci_high": 0.0575
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.7088,
+          "median": 1.6206,
+          "ci_low": 1.2993,
+          "ci_high": 2.1519
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1525,
+          "median": 0.1405,
+          "ci_low": 0.124,
+          "ci_high": 0.1929
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4058,
+          "median": 0.4224,
+          "ci_low": 0.3061,
+          "ci_high": 0.4991
+        },
+        "pc_entropy_bits": {
+          "mean": 2.9957,
+          "median": 2.9445,
+          "ci_low": 2.8481,
+          "ci_high": 3.1428
+        },
+        "ks_key_clarity": {
+          "mean": 0.9136,
+          "median": 0.9214,
+          "ci_low": 0.8804,
+          "ci_high": 0.941
+        }
+      },
+      {
+        "composer": "Wolfgang Amadeus Mozart",
+        "n_works": 16,
+        "n_groups": 5,
+        "total_events": 27729,
+        "n_voices": {
+          "mean": 3.875,
+          "median": 4.0,
+          "ci_low": 3.625,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.1542,
+          "median": 0.1483,
+          "ci_low": 0.129,
+          "ci_high": 0.1819
+        },
+        "oblique_rate": {
+          "mean": 0.5964,
+          "median": 0.5792,
+          "ci_low": 0.5463,
+          "ci_high": 0.6456
+        },
+        "similar_rate": {
+          "mean": 0.1633,
+          "median": 0.1588,
+          "ci_low": 0.1418,
+          "ci_high": 0.1862
+        },
+        "parallel_rate": {
+          "mean": 0.0861,
+          "median": 0.0774,
+          "ci_low": 0.0635,
+          "ci_high": 0.114
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.7087,
+          "median": 0.4565,
+          "ci_low": 0.3198,
+          "ci_high": 1.3356
+        },
+        "parallel_octaves_per_100": {
+          "mean": 14.6745,
+          "median": 10.3895,
+          "ci_low": 8.609,
+          "ci_high": 21.4625
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0286,
+          "median": 0.0273,
+          "ci_low": 0.022,
+          "ci_high": 0.0359
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.6735,
+          "median": 1.6174,
+          "ci_low": 1.454,
+          "ci_high": 1.8911
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1276,
+          "median": 0.125,
+          "ci_low": 0.1092,
+          "ci_high": 0.1465
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.3659,
+          "median": 0.3533,
+          "ci_low": 0.3204,
+          "ci_high": 0.4096
+        },
+        "pc_entropy_bits": {
+          "mean": 3.0264,
+          "median": 3.0291,
+          "ci_low": 2.9576,
+          "ci_high": 3.1
+        },
+        "ks_key_clarity": {
+          "mean": 0.891,
+          "median": 0.8944,
+          "ci_low": 0.8736,
+          "ci_high": 0.9093
+        }
+      },
+      {
+        "composer": "Ludwig van Beethoven",
+        "n_works": 26,
+        "n_groups": 10,
+        "total_events": 188518,
+        "n_voices": {
+          "mean": 4.0,
+          "median": 4.0,
+          "ci_low": 4.0,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.152,
+          "median": 0.1631,
+          "ci_low": 0.1352,
+          "ci_high": 0.1676
+        },
+        "oblique_rate": {
+          "mean": 0.6344,
+          "median": 0.6104,
+          "ci_low": 0.5994,
+          "ci_high": 0.6722
+        },
+        "similar_rate": {
+          "mean": 0.1172,
+          "median": 0.1251,
+          "ci_low": 0.1055,
+          "ci_high": 0.1281
+        },
+        "parallel_rate": {
+          "mean": 0.0964,
+          "median": 0.1001,
+          "ci_low": 0.0806,
+          "ci_high": 0.1154
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.6245,
+          "median": 0.303,
+          "ci_low": 0.3369,
+          "ci_high": 0.9574
+        },
+        "parallel_octaves_per_100": {
+          "mean": 24.4383,
+          "median": 22.4215,
+          "ci_low": 19.5834,
+          "ci_high": 29.5185
+        },
+        "voice_crossing_rate": {
+          "mean": 0.046,
+          "median": 0.0476,
+          "ci_low": 0.0366,
+          "ci_high": 0.0567
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.6881,
+          "median": 1.6248,
+          "ci_low": 1.5329,
+          "ci_high": 1.8424
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1534,
+          "median": 0.141,
+          "ci_low": 0.1335,
+          "ci_high": 0.1755
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.4696,
+          "median": 0.4549,
+          "ci_low": 0.4395,
+          "ci_high": 0.5027
+        },
+        "pc_entropy_bits": {
+          "mean": 3.3214,
+          "median": 3.3273,
+          "ci_low": 3.2868,
+          "ci_high": 3.3584
+        },
+        "ks_key_clarity": {
+          "mean": 0.8626,
+          "median": 0.8744,
+          "ci_low": 0.8426,
+          "ci_high": 0.8812
+        }
+      },
+      {
+        "composer": "Robert Schumann",
+        "n_works": 7,
+        "n_groups": 3,
+        "total_events": 17603,
+        "n_voices": {
+          "mean": 3.7143,
+          "median": 4.0,
+          "ci_low": 3.4286,
+          "ci_high": 4.0
+        },
+        "contrary_rate": {
+          "mean": 0.187,
+          "median": 0.1833,
+          "ci_low": 0.1196,
+          "ci_high": 0.2562
+        },
+        "oblique_rate": {
+          "mean": 0.559,
+          "median": 0.4261,
+          "ci_low": 0.4264,
+          "ci_high": 0.7094
+        },
+        "similar_rate": {
+          "mean": 0.1546,
+          "median": 0.113,
+          "ci_low": 0.0864,
+          "ci_high": 0.2334
+        },
+        "parallel_rate": {
+          "mean": 0.0994,
+          "median": 0.1192,
+          "ci_low": 0.0569,
+          "ci_high": 0.1324
+        },
+        "parallel_fifths_per_100": {
+          "mean": 1.4543,
+          "median": 0.74,
+          "ci_low": 0.5636,
+          "ci_high": 2.373
+        },
+        "parallel_octaves_per_100": {
+          "mean": 24.3213,
+          "median": 14.286,
+          "ci_low": 10.6979,
+          "ci_high": 40.1223
+        },
+        "voice_crossing_rate": {
+          "mean": 0.041,
+          "median": 0.0518,
+          "ci_low": 0.0213,
+          "ci_high": 0.0608
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 1.7538,
+          "median": 1.9599,
+          "ci_low": 1.4308,
+          "ci_high": 2.0922
+        },
+        "leap_gt5_rate": {
+          "mean": 0.1428,
+          "median": 0.1329,
+          "ci_low": 0.1164,
+          "ci_high": 0.1694
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.3524,
+          "median": 0.4114,
+          "ci_low": 0.2153,
+          "ci_high": 0.4894
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1333,
+          "median": 3.1991,
+          "ci_low": 2.8974,
+          "ci_high": 3.3534
+        },
+        "ks_key_clarity": {
+          "mean": 0.8292,
+          "median": 0.7793,
+          "ci_low": 0.7771,
+          "ci_high": 0.8838
+        }
+      },
+      {
+        "composer": "Clara Schumann",
+        "n_works": 5,
+        "n_groups": 5,
+        "total_events": 2633,
+        "n_voices": {
+          "mean": 2.4,
+          "median": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 3.2
+        },
+        "contrary_rate": {
+          "mean": 0.1552,
+          "median": 0.1497,
+          "ci_low": 0.1389,
+          "ci_high": 0.1734
+        },
+        "oblique_rate": {
+          "mean": 0.6758,
+          "median": 0.6778,
+          "ci_low": 0.6314,
+          "ci_high": 0.7202
+        },
+        "similar_rate": {
+          "mean": 0.1339,
+          "median": 0.1107,
+          "ci_low": 0.0883,
+          "ci_high": 0.1813
+        },
+        "parallel_rate": {
+          "mean": 0.0351,
+          "median": 0.0328,
+          "ci_low": 0.0189,
+          "ci_high": 0.0534
+        },
+        "parallel_fifths_per_100": {
+          "mean": 0.1434,
+          "median": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.4302
+        },
+        "parallel_octaves_per_100": {
+          "mean": 6.6814,
+          "median": 2.941,
+          "ci_low": 0.5882,
+          "ci_high": 16.9892
+        },
+        "voice_crossing_rate": {
+          "mean": 0.0463,
+          "median": 0.019,
+          "ci_low": 0.0051,
+          "ci_high": 0.1057
+        },
+        "mean_vl_l1_semitones": {
+          "mean": 2.9159,
+          "median": 2.7185,
+          "ci_low": 2.6857,
+          "ci_high": 3.2412
+        },
+        "leap_gt5_rate": {
+          "mean": 0.2769,
+          "median": 0.2718,
+          "ci_low": 0.2167,
+          "ci_high": 0.337
+        },
+        "dissonance_slice_rate": {
+          "mean": 0.2714,
+          "median": 0.2514,
+          "ci_low": 0.2379,
+          "ci_high": 0.3083
+        },
+        "pc_entropy_bits": {
+          "mean": 3.1744,
+          "median": 3.1785,
+          "ci_low": 3.1296,
+          "ci_high": 3.216
+        },
+        "ks_key_clarity": {
+          "mean": 0.8058,
+          "median": 0.804,
+          "ci_low": 0.7422,
+          "ci_high": 0.8649
+        }
+      }
+    ],
+    "tests": {
+      "kruskal_wir": [
+        {
+          "metric": "chord_entropy_bits",
+          "H": 204.377,
+          "p_value": 4.302433348978536e-43,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "bigram_entropy_rate",
+          "H": 386.597,
+          "p_value": 2.1872871683349275e-82,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "chromatic_rate",
+          "H": 165.074,
+          "p_value": 1.1926932665294946e-34,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "applied_rate",
+          "H": 102.604,
+          "p_value": 2.743241762202037e-21,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "modulation_per_100",
+          "H": 346.985,
+          "p_value": 7.852165204785409e-74,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "fifths_motion_rate",
+          "H": 67.868,
+          "p_value": 6.39567220831001e-14,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        },
+        {
+          "metric": "mediant_motion_rate",
+          "H": 59.347,
+          "p_value": 3.978819990469086e-12,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic",
+            "Early Modern"
+          ]
+        }
+      ],
+      "kruskal_vl": [
+        {
+          "metric": "contrary_rate",
+          "H": 130.544,
+          "p_value": 4.128554511347217e-28,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        },
+        {
+          "metric": "parallel_fifths_per_100",
+          "H": 142.618,
+          "p_value": 1.0304153942354405e-30,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        },
+        {
+          "metric": "parallel_octaves_per_100",
+          "H": 356.505,
+          "p_value": 5.821891520219486e-77,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        },
+        {
+          "metric": "mean_vl_l1_semitones",
+          "H": 524.016,
+          "p_value": 2.9774030885354764e-113,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        },
+        {
+          "metric": "dissonance_slice_rate",
+          "H": 734.701,
+          "p_value": 6.271030993533824e-159,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        },
+        {
+          "metric": "pc_entropy_bits",
+          "H": 467.058,
+          "p_value": 6.564328870876327e-101,
+          "groups": [
+            "Medieval/Renaissance",
+            "Baroque",
+            "Classical",
+            "Romantic"
+          ]
+        }
+      ],
+      "mann_whitney_pairs": [
+        {
+          "g1": "Baroque",
+          "g2": "Classical",
+          "metric": "chord_entropy_bits",
+          "n1": 602,
+          "n2": 263,
+          "mean1": 3.3501,
+          "mean2": 3.6075,
+          "diff_mean": 0.2574,
+          "U": 53796.5,
+          "rank_biserial": 0.3204,
+          "p_value": 6.177864177757517e-14
+        },
+        {
+          "g1": "Baroque",
+          "g2": "Classical",
+          "metric": "bigram_entropy_rate",
+          "n1": 602,
+          "n2": 263,
+          "mean1": 1.6236,
+          "mean2": 1.9933,
+          "diff_mean": 0.3697,
+          "U": 27843.0,
+          "rank_biserial": 0.6483,
+          "p_value": 4.6312310026908516e-52
+        },
+        {
+          "g1": "Classical",
+          "g2": "Romantic",
+          "metric": "chromatic_rate",
+          "n1": 263,
+          "n2": 349,
+          "mean1": 0.1576,
+          "mean2": 0.1737,
+          "diff_mean": 0.0161,
+          "U": 45851.0,
+          "rank_biserial": 0.0009,
+          "p_value": 0.9845247942567489
+        },
+        {
+          "g1": "Classical",
+          "g2": "Romantic",
+          "metric": "mediant_motion_rate",
+          "n1": 263,
+          "n2": 349,
+          "mean1": 0.0793,
+          "mean2": 0.0958,
+          "diff_mean": 0.0165,
+          "U": 40296.0,
+          "rank_biserial": 0.122,
+          "p_value": 0.009741633934638479
+        },
+        {
+          "g1": "Medieval/Renaissance",
+          "g2": "Baroque",
+          "metric": "dissonance_slice_rate",
+          "n1": 1423,
+          "n2": 464,
+          "mean1": 0.2739,
+          "mean2": 0.4266,
+          "diff_mean": 0.1527,
+          "U": 61547.0,
+          "rank_biserial": 0.8136,
+          "p_value": 4.844972639849115e-153
+        },
+        {
+          "g1": "Baroque",
+          "g2": "Classical",
+          "metric": "contrary_rate",
+          "n1": 464,
+          "n2": 52,
+          "mean1": 0.2277,
+          "mean2": 0.1491,
+          "diff_mean": -0.0787,
+          "U": 21433.5,
+          "rank_biserial": -0.7766,
+          "p_value": 3.9569352012463983e-20
+        },
+        {
+          "g1": "Baroque",
+          "g2": "Romantic",
+          "metric": "parallel_fifths_per_100",
+          "n1": 464,
+          "n2": 16,
+          "mean1": 0.3123,
+          "mean2": 0.7007,
+          "diff_mean": 0.3883,
+          "U": 2396.5,
+          "rank_biserial": 0.3544,
+          "p_value": 0.00042395223197593424
+        },
+        {
+          "g1": "Baroque",
+          "g2": "Romantic",
+          "metric": "dissonance_slice_rate",
+          "n1": 464,
+          "n2": 16,
+          "mean1": 0.4266,
+          "mean2": 0.3079,
+          "diff_mean": -0.1187,
+          "U": 5574.0,
+          "rank_biserial": -0.5016,
+          "p_value": 0.0006438255663520382
+        }
+      ]
+    },
+    "network_summaries": {
+      "Medieval/Renaissance": {
+        "nodes": 16,
+        "edges": 66,
+        "density": 0.275,
+        "unweighted_reciprocity": 0.7273,
+        "weighted_reciprocity": 0.8049,
+        "weighted_clustering": 0.0358,
+        "vocab_size_ge5": 16,
+        "top_pagerank": [
+          {
+            "chord": "I",
+            "score": 0.2778
+          },
+          {
+            "chord": "V",
+            "score": 0.2217
+          },
+          {
+            "chord": "IV",
+            "score": 0.1241
+          },
+          {
+            "chord": "ii",
+            "score": 0.0879
+          },
+          {
+            "chord": "vi",
+            "score": 0.0867
+          },
+          {
+            "chord": "iii",
+            "score": 0.0361
+          },
+          {
+            "chord": "i",
+            "score": 0.0315
+          },
+          {
+            "chord": "V/V",
+            "score": 0.0288
+          },
+          {
+            "chord": "bVII",
+            "score": 0.0203
+          },
+          {
+            "chord": "V/ii",
+            "score": 0.015
+          }
+        ]
+      },
+      "Baroque": {
+        "nodes": 91,
+        "edges": 1106,
+        "density": 0.135,
+        "unweighted_reciprocity": 0.5787,
+        "weighted_reciprocity": 0.5004,
+        "weighted_clustering": 0.0057,
+        "vocab_size_ge5": 91,
+        "top_pagerank": [
+          {
+            "chord": "V",
+            "score": 0.1467
+          },
+          {
+            "chord": "I",
+            "score": 0.1157
+          },
+          {
+            "chord": "i",
+            "score": 0.0899
+          },
+          {
+            "chord": "V7",
+            "score": 0.069
+          },
+          {
+            "chord": "IV",
+            "score": 0.0511
+          },
+          {
+            "chord": "iv",
+            "score": 0.0394
+          },
+          {
+            "chord": "ii",
+            "score": 0.0323
+          },
+          {
+            "chord": "V/5",
+            "score": 0.0319
+          },
+          {
+            "chord": "vi",
+            "score": 0.0317
+          },
+          {
+            "chord": "viio",
+            "score": 0.027
+          }
+        ]
+      },
+      "Classical": {
+        "nodes": 136,
+        "edges": 1698,
+        "density": 0.0925,
+        "unweighted_reciprocity": 0.5948,
+        "weighted_reciprocity": 0.5696,
+        "weighted_clustering": 0.0011,
+        "vocab_size_ge5": 136,
+        "top_pagerank": [
+          {
+            "chord": "I",
+            "score": 0.1491
+          },
+          {
+            "chord": "V7",
+            "score": 0.1284
+          },
+          {
+            "chord": "V",
+            "score": 0.1
+          },
+          {
+            "chord": "i",
+            "score": 0.0485
+          },
+          {
+            "chord": "IV",
+            "score": 0.0423
+          },
+          {
+            "chord": "ii",
+            "score": 0.0397
+          },
+          {
+            "chord": "Cad64",
+            "score": 0.0271
+          },
+          {
+            "chord": "vi",
+            "score": 0.0216
+          },
+          {
+            "chord": "iv",
+            "score": 0.0208
+          },
+          {
+            "chord": "Cad",
+            "score": 0.0197
+          }
+        ]
+      },
+      "Romantic": {
+        "nodes": 155,
+        "edges": 1794,
+        "density": 0.0752,
+        "unweighted_reciprocity": 0.5831,
+        "weighted_reciprocity": 0.5976,
+        "weighted_clustering": 0.0018,
+        "vocab_size_ge5": 155,
+        "top_pagerank": [
+          {
+            "chord": "V7",
+            "score": 0.1172
+          },
+          {
+            "chord": "I",
+            "score": 0.1083
+          },
+          {
+            "chord": "V",
+            "score": 0.0846
+          },
+          {
+            "chord": "i",
+            "score": 0.0645
+          },
+          {
+            "chord": "IV",
+            "score": 0.0321
+          },
+          {
+            "chord": "Cad64",
+            "score": 0.0302
+          },
+          {
+            "chord": "iv",
+            "score": 0.0253
+          },
+          {
+            "chord": "V7/V",
+            "score": 0.021
+          },
+          {
+            "chord": "ii",
+            "score": 0.0182
+          },
+          {
+            "chord": "ii\u00f87",
+            "score": 0.0167
+          }
+        ]
+      },
+      "Early Modern": {
+        "nodes": 110,
+        "edges": 844,
+        "density": 0.0704,
+        "unweighted_reciprocity": 0.5261,
+        "weighted_reciprocity": 0.4895,
+        "weighted_clustering": 0.0104,
+        "vocab_size_ge5": 110,
+        "top_pagerank": [
+          {
+            "chord": "V7",
+            "score": 0.0845
+          },
+          {
+            "chord": "i",
+            "score": 0.0743
+          },
+          {
+            "chord": "I",
+            "score": 0.0637
+          },
+          {
+            "chord": "V",
+            "score": 0.0633
+          },
+          {
+            "chord": "IV",
+            "score": 0.03
+          },
+          {
+            "chord": "Cad64",
+            "score": 0.027
+          },
+          {
+            "chord": "iv",
+            "score": 0.0263
+          },
+          {
+            "chord": "ii",
+            "score": 0.0208
+          },
+          {
+            "chord": "V7/III",
+            "score": 0.0197
+          },
+          {
+            "chord": "ii7",
+            "score": 0.0195
+          }
+        ]
+      },
+      "All Eras": {
+        "nodes": 203,
+        "edges": 3249,
+        "density": 0.0792,
+        "unweighted_reciprocity": 0.6316,
+        "weighted_reciprocity": 0.5761,
+        "weighted_clustering": 0.0006,
+        "vocab_size_ge5": 203,
+        "top_pagerank": [
+          {
+            "chord": "I",
+            "score": 0.1208
+          },
+          {
+            "chord": "V7",
+            "score": 0.1034
+          },
+          {
+            "chord": "V",
+            "score": 0.1012
+          },
+          {
+            "chord": "i",
+            "score": 0.0584
+          },
+          {
+            "chord": "IV",
+            "score": 0.0391
+          },
+          {
+            "chord": "ii",
+            "score": 0.0298
+          },
+          {
+            "chord": "Cad64",
+            "score": 0.0248
+          },
+          {
+            "chord": "iv",
+            "score": 0.0239
+          },
+          {
+            "chord": "vi",
+            "score": 0.0203
+          },
+          {
+            "chord": "viio",
+            "score": 0.015
+          }
+        ]
+      }
+    },
+    "func_matrices": {
+      "Medieval/Renaissance": {
+        "Tonic": {
+          "Tonic": 0.3317,
+          "Predominant": 0.3146,
+          "Dominant": 0.3276,
+          "Applied": 0.0204,
+          "Chromatic": 0.0057
+        },
+        "Predominant": {
+          "Tonic": 0.6571,
+          "Predominant": 0.1245,
+          "Dominant": 0.1782,
+          "Applied": 0.0402,
+          "Chromatic": 0.0
+        },
+        "Dominant": {
+          "Tonic": 0.7222,
+          "Predominant": 0.1029,
+          "Dominant": 0.1078,
+          "Applied": 0.0507,
+          "Chromatic": 0.0163
+        },
+        "Applied": {
+          "Tonic": 0.2644,
+          "Predominant": 0.069,
+          "Dominant": 0.5402,
+          "Applied": 0.1149,
+          "Chromatic": 0.0115
+        },
+        "Chromatic": {
+          "Tonic": 0.9474,
+          "Predominant": 0.0,
+          "Dominant": 0.0,
+          "Applied": 0.0,
+          "Chromatic": 0.0526
+        }
+      },
+      "Baroque": {
+        "Tonic": {
+          "Tonic": 0.3294,
+          "Predominant": 0.2645,
+          "Dominant": 0.2859,
+          "Applied": 0.1086,
+          "Chromatic": 0.0116
+        },
+        "Predominant": {
+          "Tonic": 0.1676,
+          "Predominant": 0.1998,
+          "Dominant": 0.516,
+          "Applied": 0.0927,
+          "Chromatic": 0.0238
+        },
+        "Dominant": {
+          "Tonic": 0.5782,
+          "Predominant": 0.0645,
+          "Dominant": 0.2842,
+          "Applied": 0.0611,
+          "Chromatic": 0.0119
+        },
+        "Applied": {
+          "Tonic": 0.2595,
+          "Predominant": 0.1755,
+          "Dominant": 0.3114,
+          "Applied": 0.2459,
+          "Chromatic": 0.0076
+        },
+        "Chromatic": {
+          "Tonic": 0.3171,
+          "Predominant": 0.1003,
+          "Dominant": 0.4351,
+          "Applied": 0.0664,
+          "Chromatic": 0.0811
+        }
+      },
+      "Classical": {
+        "Tonic": {
+          "Tonic": 0.3124,
+          "Predominant": 0.173,
+          "Dominant": 0.3596,
+          "Applied": 0.1204,
+          "Chromatic": 0.0346
+        },
+        "Predominant": {
+          "Tonic": 0.1573,
+          "Predominant": 0.2084,
+          "Dominant": 0.38,
+          "Applied": 0.1558,
+          "Chromatic": 0.0986
+        },
+        "Dominant": {
+          "Tonic": 0.5108,
+          "Predominant": 0.0326,
+          "Dominant": 0.357,
+          "Applied": 0.0718,
+          "Chromatic": 0.0278
+        },
+        "Applied": {
+          "Tonic": 0.1348,
+          "Predominant": 0.2267,
+          "Dominant": 0.2737,
+          "Applied": 0.3249,
+          "Chromatic": 0.0398
+        },
+        "Chromatic": {
+          "Tonic": 0.1435,
+          "Predominant": 0.0478,
+          "Dominant": 0.5408,
+          "Applied": 0.0889,
+          "Chromatic": 0.1791
+        }
+      },
+      "Romantic": {
+        "Tonic": {
+          "Tonic": 0.3858,
+          "Predominant": 0.1575,
+          "Dominant": 0.3028,
+          "Applied": 0.1069,
+          "Chromatic": 0.0471
+        },
+        "Predominant": {
+          "Tonic": 0.1999,
+          "Predominant": 0.281,
+          "Dominant": 0.3555,
+          "Applied": 0.0918,
+          "Chromatic": 0.0717
+        },
+        "Dominant": {
+          "Tonic": 0.4319,
+          "Predominant": 0.0567,
+          "Dominant": 0.4003,
+          "Applied": 0.0734,
+          "Chromatic": 0.0377
+        },
+        "Applied": {
+          "Tonic": 0.088,
+          "Predominant": 0.1361,
+          "Dominant": 0.1969,
+          "Applied": 0.5292,
+          "Chromatic": 0.0498
+        },
+        "Chromatic": {
+          "Tonic": 0.1861,
+          "Predominant": 0.0771,
+          "Dominant": 0.3483,
+          "Applied": 0.1128,
+          "Chromatic": 0.2758
+        }
+      },
+      "Early Modern": {
+        "Tonic": {
+          "Tonic": 0.3689,
+          "Predominant": 0.2105,
+          "Dominant": 0.2133,
+          "Applied": 0.1422,
+          "Chromatic": 0.0651
+        },
+        "Predominant": {
+          "Tonic": 0.1958,
+          "Predominant": 0.2859,
+          "Dominant": 0.3436,
+          "Applied": 0.1129,
+          "Chromatic": 0.0617
+        },
+        "Dominant": {
+          "Tonic": 0.4346,
+          "Predominant": 0.1029,
+          "Dominant": 0.3115,
+          "Applied": 0.1002,
+          "Chromatic": 0.0507
+        },
+        "Applied": {
+          "Tonic": 0.1209,
+          "Predominant": 0.0947,
+          "Dominant": 0.1187,
+          "Applied": 0.585,
+          "Chromatic": 0.0807
+        },
+        "Chromatic": {
+          "Tonic": 0.1601,
+          "Predominant": 0.0808,
+          "Dominant": 0.2247,
+          "Applied": 0.2129,
+          "Chromatic": 0.3216
+        }
+      }
+    }
+  },
+  "models": {
+    "sequence_modeling": {
+      "vocab_size": 48,
+      "top_vocab_coverage": 0.9422,
+      "train_works": 1029,
+      "test_works": 254,
+      "train_transitions": 155982,
+      "test_transitions": 36541,
+      "mlp_backend": "scikit-learn MLP (CPU)",
+      "models": [
+        {
+          "model": "Uniform Random Baseline",
+          "family": "Baseline",
+          "cross_entropy_bits": 5.585,
+          "perplexity": 48.0,
+          "top1_acc": 0.0208,
+          "top3_acc": 0.0625
+        },
+        {
+          "model": "Majority Class (I)",
+          "family": "Baseline",
+          "cross_entropy_bits": 15.1869,
+          "perplexity": 37300.286,
+          "top1_acc": 0.194,
+          "top3_acc": 0.2032
+        },
+        {
+          "model": "Corpus Unigram Prior",
+          "family": "Baseline",
+          "cross_entropy_bits": 4.1997,
+          "perplexity": 18.375,
+          "top1_acc": 0.194,
+          "top3_acc": 0.4708
+        },
+        {
+          "model": "Smoothed Bigram Markov",
+          "family": "Markov N-gram",
+          "cross_entropy_bits": 3.5717,
+          "perplexity": 11.89,
+          "top1_acc": 0.2924,
+          "top3_acc": 0.5815
+        },
+        {
+          "model": "Interpolated Trigram Markov",
+          "family": "Markov N-gram",
+          "cross_entropy_bits": 3.4057,
+          "perplexity": 10.598,
+          "top1_acc": 0.327,
+          "top3_acc": 0.6095
+        },
+        {
+          "model": "Era-Conditioned Trigram Markov",
+          "family": "Markov N-gram",
+          "cross_entropy_bits": 3.3594,
+          "perplexity": 10.263,
+          "top1_acc": 0.334,
+          "top3_acc": 0.6248
+        },
+        {
+          "model": "Multinomial Logistic (Context Features)",
+          "family": "Linear ML",
+          "cross_entropy_bits": 3.2439,
+          "perplexity": 9.473,
+          "top1_acc": 0.349,
+          "top3_acc": 0.6299
+        },
+        {
+          "model": "Context MLP (scikit-learn MLP (CPU))",
+          "family": "Neural Net",
+          "cross_entropy_bits": 3.1102,
+          "perplexity": 8.635,
+          "top1_acc": 0.3803,
+          "top3_acc": 0.6551
+        }
+      ],
+      "cross_era_transfer_bits": [
+        {
+          "train_era": "Medieval/Renaissance",
+          "scores": {
+            "Medieval/Renaissance": 2.5485,
+            "Baroque": 4.9109,
+            "Classical": 5.2896,
+            "Romantic": 5.4664,
+            "Early Modern": 5.833
+          }
+        },
+        {
+          "train_era": "Baroque",
+          "scores": {
+            "Medieval/Renaissance": 3.3103,
+            "Baroque": 3.5042,
+            "Classical": 3.9065,
+            "Romantic": 4.2182,
+            "Early Modern": 4.1373
+          }
+        },
+        {
+          "train_era": "Classical",
+          "scores": {
+            "Medieval/Renaissance": 3.608,
+            "Baroque": 4.0307,
+            "Classical": 3.3463,
+            "Romantic": 3.8782,
+            "Early Modern": 3.7079
+          }
+        },
+        {
+          "train_era": "Romantic",
+          "scores": {
+            "Medieval/Renaissance": 3.8735,
+            "Baroque": 4.2412,
+            "Classical": 3.5509,
+            "Romantic": 3.855,
+            "Early Modern": 3.7036
+          }
+        },
+        {
+          "train_era": "Early Modern",
+          "scores": {
+            "Medieval/Renaissance": 4.0885,
+            "Baroque": 4.3672,
+            "Classical": 3.9645,
+            "Romantic": 4.1375,
+            "Early Modern": 3.8003
+          }
+        }
+      ]
+    },
+    "era_harmonic_attribution": {
+      "target": "era",
+      "classes": [
+        "Baroque",
+        "Classical",
+        "Medieval/Renaissance",
+        "Romantic"
+      ],
+      "class_counts": {
+        "Baroque": 602,
+        "Classical": 263,
+        "Medieval/Renaissance": 41,
+        "Romantic": 349
+      },
+      "n_works": 1255,
+      "n_work_groups": 719,
+      "n_folds": 5,
+      "models": [
+        {
+          "model": "Majority Class Baseline",
+          "family": "Baseline",
+          "accuracy": 0.4797,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.1621,
+          "top2_accuracy": 0.7578,
+          "confusion_matrix": [
+            [
+              602,
+              0,
+              0,
+              0
+            ],
+            [
+              263,
+              0,
+              0,
+              0
+            ],
+            [
+              41,
+              0,
+              0,
+              0
+            ],
+            [
+              349,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "model": "Piece-Length Only Baseline",
+          "family": "Baseline",
+          "accuracy": 0.5992,
+          "balanced_accuracy": 0.6795,
+          "macro_f1": 0.5346,
+          "top2_accuracy": 0.8183,
+          "confusion_matrix": [
+            [
+              399,
+              15,
+              106,
+              82
+            ],
+            [
+              9,
+              195,
+              6,
+              53
+            ],
+            [
+              0,
+              0,
+              40,
+              1
+            ],
+            [
+              78,
+              55,
+              98,
+              118
+            ]
+          ]
+        },
+        {
+          "model": "Standardized L2 Logistic Regression",
+          "family": "Linear ML",
+          "accuracy": 0.8884,
+          "balanced_accuracy": 0.9051,
+          "macro_f1": 0.8926,
+          "top2_accuracy": 0.9849,
+          "confusion_matrix": [
+            [
+              560,
+              9,
+              3,
+              30
+            ],
+            [
+              7,
+              232,
+              0,
+              24
+            ],
+            [
+              0,
+              0,
+              41,
+              0
+            ],
+            [
+              30,
+              36,
+              1,
+              282
+            ]
+          ]
+        },
+        {
+          "model": "Random Forest (300 trees)",
+          "family": "Tree Ensemble",
+          "accuracy": 0.8869,
+          "balanced_accuracy": 0.902,
+          "macro_f1": 0.8992,
+          "top2_accuracy": 0.9737,
+          "confusion_matrix": [
+            [
+              557,
+              6,
+              1,
+              38
+            ],
+            [
+              9,
+              221,
+              0,
+              33
+            ],
+            [
+              0,
+              0,
+              41,
+              0
+            ],
+            [
+              27,
+              28,
+              0,
+              294
+            ]
+          ]
+        },
+        {
+          "model": "HistGradientBoosting",
+          "family": "Gradient Boosting",
+          "accuracy": 0.8892,
+          "balanced_accuracy": 0.8938,
+          "macro_f1": 0.8966,
+          "top2_accuracy": 0.9769,
+          "confusion_matrix": [
+            [
+              571,
+              5,
+              1,
+              25
+            ],
+            [
+              13,
+              218,
+              0,
+              32
+            ],
+            [
+              1,
+              0,
+              40,
+              0
+            ],
+            [
+              33,
+              29,
+              0,
+              287
+            ]
+          ]
+        },
+        {
+          "model": "Neural Net (MLP 64-32)",
+          "family": "Neural Net",
+          "accuracy": 0.8797,
+          "balanced_accuracy": 0.8572,
+          "macro_f1": 0.874,
+          "top2_accuracy": 0.9737,
+          "confusion_matrix": [
+            [
+              574,
+              4,
+              1,
+              23
+            ],
+            [
+              16,
+              217,
+              0,
+              30
+            ],
+            [
+              6,
+              0,
+              35,
+              0
+            ],
+            [
+              39,
+              32,
+              0,
+              278
+            ]
+          ]
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "seventh_rate",
+          "importance": 0.12095
+        },
+        {
+          "feature": "bigram_entropy_rate",
+          "importance": 0.1007
+        },
+        {
+          "feature": "inversion_rate",
+          "importance": 0.03646
+        },
+        {
+          "feature": "modulation_per_100",
+          "importance": 0.02671
+        },
+        {
+          "feature": "rel_pc_1",
+          "importance": 0.01523
+        },
+        {
+          "feature": "aug6_rate",
+          "importance": 0.01111
+        },
+        {
+          "feature": "rel_pc_6",
+          "importance": 0.00996
+        },
+        {
+          "feature": "mediant_motion_rate",
+          "importance": 0.0094
+        },
+        {
+          "feature": "retrogression_per_100",
+          "importance": 0.00777
+        },
+        {
+          "feature": "rel_pc_0",
+          "importance": 0.00737
+        },
+        {
+          "feature": "fifths_motion_rate",
+          "importance": 0.00675
+        },
+        {
+          "feature": "rel_pc_11",
+          "importance": 0.0049
+        },
+        {
+          "feature": "tonic_share",
+          "importance": 0.00378
+        },
+        {
+          "feature": "rel_pc_5",
+          "importance": 0.00375
+        }
+      ]
+    },
+    "composer_harmonic_attribution": {
+      "target": "composer",
+      "classes": [
+        "Arcangelo Corelli",
+        "Claude Goudimel",
+        "Claudio Monteverdi",
+        "Fr\u00e9d\u00e9ric Chopin",
+        "Johann Sebastian Bach",
+        "Ludwig van Beethoven",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "class_counts": {
+        "Arcangelo Corelli": 148,
+        "Claude Goudimel": 41,
+        "Claudio Monteverdi": 48,
+        "Fr\u00e9d\u00e9ric Chopin": 54,
+        "Johann Sebastian Bach": 404,
+        "Ludwig van Beethoven": 166,
+        "Wolfgang Amadeus Mozart": 63
+      },
+      "n_works": 924,
+      "n_work_groups": 644,
+      "n_folds": 5,
+      "models": [
+        {
+          "model": "Majority Class Baseline",
+          "family": "Baseline",
+          "accuracy": 0.4372,
+          "balanced_accuracy": 0.1429,
+          "macro_f1": 0.0869,
+          "top2_accuracy": 0.5054,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              148,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              41,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              48,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              54,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              404,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              166,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              63,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "model": "Piece-Length Only Baseline",
+          "family": "Baseline",
+          "accuracy": 0.6385,
+          "balanced_accuracy": 0.5755,
+          "macro_f1": 0.5129,
+          "top2_accuracy": 0.8106,
+          "confusion_matrix": [
+            [
+              57,
+              21,
+              8,
+              12,
+              49,
+              0,
+              1
+            ],
+            [
+              0,
+              38,
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              41,
+              3,
+              0,
+              0,
+              3
+            ],
+            [
+              10,
+              6,
+              9,
+              13,
+              3,
+              4,
+              9
+            ],
+            [
+              28,
+              14,
+              4,
+              5,
+              350,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              22,
+              22,
+              3,
+              70,
+              45
+            ],
+            [
+              5,
+              0,
+              1,
+              13,
+              0,
+              23,
+              21
+            ]
+          ]
+        },
+        {
+          "model": "Standardized L2 Logistic Regression",
+          "family": "Linear ML",
+          "accuracy": 0.8615,
+          "balanced_accuracy": 0.8632,
+          "macro_f1": 0.8349,
+          "top2_accuracy": 0.9643,
+          "confusion_matrix": [
+            [
+              132,
+              1,
+              2,
+              7,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              40,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              45,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              45,
+              0,
+              5,
+              2
+            ],
+            [
+              21,
+              1,
+              2,
+              5,
+              365,
+              9,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              9,
+              4,
+              120,
+              30
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              12,
+              49
+            ]
+          ]
+        },
+        {
+          "model": "Random Forest (300 trees)",
+          "family": "Tree Ensemble",
+          "accuracy": 0.868,
+          "balanced_accuracy": 0.8542,
+          "macro_f1": 0.8405,
+          "top2_accuracy": 0.9621,
+          "confusion_matrix": [
+            [
+              130,
+              1,
+              1,
+              3,
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              41,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              47,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              47,
+              0,
+              3,
+              0
+            ],
+            [
+              13,
+              0,
+              2,
+              2,
+              377,
+              10,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              12,
+              6,
+              124,
+              20
+            ],
+            [
+              4,
+              0,
+              0,
+              2,
+              2,
+              19,
+              36
+            ]
+          ]
+        },
+        {
+          "model": "HistGradientBoosting",
+          "family": "Gradient Boosting",
+          "accuracy": 0.8864,
+          "balanced_accuracy": 0.8479,
+          "macro_f1": 0.859,
+          "top2_accuracy": 0.9556,
+          "confusion_matrix": [
+            [
+              128,
+              1,
+              3,
+              1,
+              15,
+              0,
+              0
+            ],
+            [
+              0,
+              40,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              44,
+              5,
+              4,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              391,
+              5,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              3,
+              10,
+              136,
+              15
+            ],
+            [
+              3,
+              0,
+              0,
+              2,
+              2,
+              21,
+              35
+            ]
+          ]
+        },
+        {
+          "model": "Neural Net (MLP 64-32)",
+          "family": "Neural Net",
+          "accuracy": 0.8106,
+          "balanced_accuracy": 0.6923,
+          "macro_f1": 0.7171,
+          "top2_accuracy": 0.9351,
+          "confusion_matrix": [
+            [
+              119,
+              0,
+              1,
+              0,
+              26,
+              2,
+              0
+            ],
+            [
+              1,
+              39,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              7,
+              1,
+              26,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              33,
+              5,
+              12,
+              2
+            ],
+            [
+              13,
+              2,
+              0,
+              2,
+              382,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              4,
+              12,
+              141,
+              6
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              3,
+              48,
+              9
+            ]
+          ]
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "seventh_rate",
+          "importance": 0.06935
+        },
+        {
+          "feature": "modulation_per_100",
+          "importance": 0.05653
+        },
+        {
+          "feature": "bigram_entropy_rate",
+          "importance": 0.0497
+        },
+        {
+          "feature": "predom_share",
+          "importance": 0.02634
+        },
+        {
+          "feature": "inversion_rate",
+          "importance": 0.02028
+        },
+        {
+          "feature": "rel_pc_5",
+          "importance": 0.01511
+        },
+        {
+          "feature": "applied_rate",
+          "importance": 0.01234
+        },
+        {
+          "feature": "tonic_share",
+          "importance": 0.01049
+        },
+        {
+          "feature": "rel_pc_8",
+          "importance": 0.00975
+        },
+        {
+          "feature": "rel_pc_1",
+          "importance": 0.00869
+        },
+        {
+          "feature": "rel_pc_4",
+          "importance": 0.00864
+        },
+        {
+          "feature": "chromatic_rate",
+          "importance": 0.00832
+        },
+        {
+          "feature": "rel_pc_11",
+          "importance": 0.00788
+        },
+        {
+          "feature": "rel_pc_10",
+          "importance": 0.00647
+        }
+      ]
+    },
+    "era_voice_leading_attribution": {
+      "target": "era",
+      "classes": [
+        "Baroque",
+        "Classical",
+        "Medieval/Renaissance",
+        "Romantic"
+      ],
+      "class_counts": {
+        "Baroque": 464,
+        "Classical": 52,
+        "Medieval/Renaissance": 1423,
+        "Romantic": 16
+      },
+      "n_works": 1955,
+      "n_work_groups": 1913,
+      "n_folds": 5,
+      "models": [
+        {
+          "model": "Majority Class Baseline",
+          "family": "Baseline",
+          "accuracy": 0.7279,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.2106,
+          "top2_accuracy": 0.7361,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              464,
+              0
+            ],
+            [
+              0,
+              0,
+              52,
+              0
+            ],
+            [
+              0,
+              0,
+              1423,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ]
+          ]
+        },
+        {
+          "model": "Piece-Length Only Baseline",
+          "family": "Baseline",
+          "accuracy": 0.5872,
+          "balanced_accuracy": 0.6145,
+          "macro_f1": 0.4649,
+          "top2_accuracy": 0.9141,
+          "confusion_matrix": [
+            [
+              401,
+              1,
+              46,
+              16
+            ],
+            [
+              1,
+              31,
+              9,
+              11
+            ],
+            [
+              527,
+              23,
+              708,
+              165
+            ],
+            [
+              2,
+              3,
+              3,
+              8
+            ]
+          ]
+        },
+        {
+          "model": "Standardized L2 Logistic Regression",
+          "family": "Linear ML",
+          "accuracy": 0.9407,
+          "balanced_accuracy": 0.7751,
+          "macro_f1": 0.7373,
+          "top2_accuracy": 0.9898,
+          "confusion_matrix": [
+            [
+              407,
+              13,
+              36,
+              8
+            ],
+            [
+              3,
+              39,
+              0,
+              10
+            ],
+            [
+              37,
+              1,
+              1385,
+              0
+            ],
+            [
+              2,
+              6,
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "model": "Random Forest (300 trees)",
+          "family": "Tree Ensemble",
+          "accuracy": 0.9632,
+          "balanced_accuracy": 0.8313,
+          "macro_f1": 0.8116,
+          "top2_accuracy": 0.9964,
+          "confusion_matrix": [
+            [
+              417,
+              12,
+              33,
+              2
+            ],
+            [
+              3,
+              42,
+              0,
+              7
+            ],
+            [
+              9,
+              0,
+              1414,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              10
+            ]
+          ]
+        },
+        {
+          "model": "HistGradientBoosting",
+          "family": "Gradient Boosting",
+          "accuracy": 0.9668,
+          "balanced_accuracy": 0.7562,
+          "macro_f1": 0.7925,
+          "top2_accuracy": 0.9898,
+          "confusion_matrix": [
+            [
+              428,
+              1,
+              34,
+              1
+            ],
+            [
+              9,
+              38,
+              1,
+              4
+            ],
+            [
+              5,
+              0,
+              1418,
+              0
+            ],
+            [
+              5,
+              4,
+              1,
+              6
+            ]
+          ]
+        },
+        {
+          "model": "Neural Net (MLP 64-32)",
+          "family": "Neural Net",
+          "accuracy": 0.9535,
+          "balanced_accuracy": 0.6797,
+          "macro_f1": 0.6988,
+          "top2_accuracy": 0.9918,
+          "confusion_matrix": [
+            [
+              413,
+              8,
+              42,
+              1
+            ],
+            [
+              13,
+              37,
+              1,
+              1
+            ],
+            [
+              10,
+              0,
+              1412,
+              1
+            ],
+            [
+              5,
+              7,
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "mean_vl_l1_semitones",
+          "importance": 0.1814
+        },
+        {
+          "feature": "leap_gt5_rate",
+          "importance": 0.15573
+        },
+        {
+          "feature": "parallel_octaves_per_100",
+          "importance": 0.09084
+        },
+        {
+          "feature": "dissonance_slice_rate",
+          "importance": 0.07365
+        },
+        {
+          "feature": "ks_key_clarity",
+          "importance": 0.05844
+        },
+        {
+          "feature": "pc_entropy_bits",
+          "importance": 0.01784
+        },
+        {
+          "feature": "contrary_rate",
+          "importance": 0.01726
+        },
+        {
+          "feature": "voice_crossing_rate",
+          "importance": 0.01698
+        },
+        {
+          "feature": "similar_rate",
+          "importance": 0.00576
+        },
+        {
+          "feature": "parallel_fifths_per_100",
+          "importance": 0.00079
+        },
+        {
+          "feature": "oblique_rate",
+          "importance": -0.01349
+        },
+        {
+          "feature": "parallel_rate",
+          "importance": -0.03236
+        }
+      ]
+    }
+  },
+  "figures": {
+    "fig1": {
+      "svg": "data/figures/fig1_harmonic_evolution.svg",
+      "png": "data/figures/fig1_harmonic_evolution.png"
+    },
+    "fig2": {
+      "svg": "data/figures/fig2_counterpoint_physics.svg",
+      "png": "data/figures/fig2_counterpoint_physics.png"
+    },
+    "fig3": {
+      "svg": "data/figures/fig3_tonal_function_flows.svg",
+      "png": "data/figures/fig3_tonal_function_flows.png"
+    },
+    "fig4": {
+      "svg": "data/figures/fig4_model_benchmarks.svg",
+      "png": "data/figures/fig4_model_benchmarks.png"
+    }
+  },
+  "datasets": [
+    {
+      "filename": "chord_transitions_by_era.csv",
+      "path": "data/datasets/chord_transitions_by_era.csv",
+      "bytes": 16556,
+      "size_kb": 16.2
+    },
+    {
+      "filename": "era_harmony_summary.csv",
+      "path": "data/datasets/era_harmony_summary.csv",
+      "bytes": 4013,
+      "size_kb": 3.9
+    },
+    {
+      "filename": "era_voice_leading_summary.csv",
+      "path": "data/datasets/era_voice_leading_summary.csv",
+      "bytes": 2778,
+      "size_kb": 2.7
+    },
+    {
+      "filename": "harmony_works_summary.csv",
+      "path": "data/datasets/harmony_works_summary.csv",
+      "bytes": 578141,
+      "size_kb": 564.6
+    },
+    {
+      "filename": "harmony_works_summary.json",
+      "path": "data/datasets/harmony_works_summary.json",
+      "bytes": 1910250,
+      "size_kb": 1865.5
+    },
+    {
+      "filename": "voice_leading_scores_summary.csv",
+      "path": "data/datasets/voice_leading_scores_summary.csv",
+      "bytes": 468728,
+      "size_kb": 457.7
+    },
+    {
+      "filename": "voice_leading_scores_summary.json",
+      "path": "data/datasets/voice_leading_scores_summary.json",
+      "bytes": 1565214,
+      "size_kb": 1528.5
+    }
+  ]
+}

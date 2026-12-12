@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methods &amp; Citations Appendix — Cantus &amp; Lattice</title>
+  <meta name="description" content="Formal mathematical definitions, hypothesis testing procedures, corpus provenance, limitations, and academic citations.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Methods, Mathematics &amp; References</p>
+        <h1>Technical Appendix &amp; Corpus Provenance</h1>
+        <p class="lead">
+          Exact feature definitions, cross-validation anti-leakage rules, statistical hypothesis tests, and verified bibliography.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="prose" style="max-width:860px;">
+        <h2>1. Data Ingestion &amp; Cleaning Rules</h2>
+        <ul>
+          <li><strong>Exclusion of Synthetic Pedagogy:</strong> Inside <code>When-in-Rome/Corpus/</code>, folders under <code>Textbooks/</code> and <code>Resources/</code> contain short textbook harmonic modulation snippets rather than complete historical repertoire works. Both are excluded prior to analysis.</li>
+          <li><strong>Canonical One-Analysis-Per-Movement Rule:</strong> Where multiple analyst variants exist in a folder (e.g., <code>analysis_B.txt</code> or <code>analysis_automatic.rntxt</code>), only the single canonical <code>analysis.txt</code> file is parsed so movements are never double-counted. Minimum length filter: \(\ge 6\) parsed Roman-numeral tokens.</li>
+          <li><strong>Duplicate Protection Across Streams:</strong> In Stream B (polyphonic voice-leading), Bach chorales from <code>When-in-Rome</code> <code>Early_Choral</code> are skipped because the complete Bach chorale corpus is already parsed from <code>music21</code>, preventing overlap.</li>
+          <li><strong>Public-Domain Playback Filter:</strong> Playable browser excerpts (<code>data/web_excerpts.json</code>) and nearest-corpus score lists are restricted exclusively to composers who died prior to 1925 or works under CC0 dedication.</li>
+        </ul>
+
+        <h2>2. Mathematical Definitions</h2>
+        <ul>
+          <li><strong>Harmonic Shannon Entropy &amp; Conditional Entropy Rate:</strong> Given canonical chord frequencies \(p(c)\), unigram entropy is \(H(C) = -\sum_c p(c)\log_2 p(c)\). Bigram entropy rate is \(H(C_t \mid C_{t-1}) = -\sum_{a,b} p(a,b)\log_2 p(b \mid a)\).</li>
+          <li><strong>Key-Normalized Pitch-Class Histogram:</strong> For each chord event under local key tonic \(t \in \{0,\dots,11\}\) and duration \(d\), pitch classes \(pc\) are shifted to \((pc - t) \bmod 12\) and accumulated by \(d\) before normalizing to sum to 1. This ensures stylistic classifiers capture scale-degree usage rather than key-signature bias.</li>
+          <li><strong>Krumhansl-Schmuckler Key Clarity:</strong> Maximum Pearson correlation \(r\) between a piece's duration-weighted 12-bin pitch-class distribution and the 24 rotated Krumhansl (1990) major and minor probe-tone profiles.</li>
+          <li><strong>Voice-Leading \(L_1\) Displacement &amp; Motion Classes:</strong> Voices are ordered by median MIDI pitch. Across adjacent onset slices \((p_i, p_j) \to (q_i, q_j)\) with \(\Delta_i = q_i - p_i\) and \(\Delta_j = q_j - p_j\) (excluding stationary pairs \(\Delta_i = \Delta_j = 0\)):
+            <ul>
+              <li><em>Contrary:</em> \(\Delta_i \cdot \Delta_j &lt; 0\)</li>
+              <li><em>Oblique:</em> exactly one of \(\Delta_i, \Delta_j\) equals 0</li>
+              <li><em>Parallel / Similar:</em> \(\Delta_i \cdot \Delta_j &gt; 0\), partitioned by whether \(|q_j - q_i| = |p_j - p_i|\)</li>
+              <li><em>Strict Parallel Fifths / Octaves:</em> simultaneous same-direction motion (\(\Delta_i \cdot \Delta_j &gt; 0\)) where \(|p_j - p_i| \bmod 12 = |q_j - q_i| \bmod 12 \in \{7, 0\}\), normalized per 100 moving voice pairs.</li>
+            </ul>
+          </li>
+          <li><strong>Weighted Network Reciprocity:</strong> Given directed chord transition edge weights \(w(u,v)\), weighted reciprocity is \(\sum_{u,v} \min(w(u,v), w(v,u)) / \sum_{u,v} w(u,v)\).</li>
+        </ul>
+
+        <h2>3. Validation &amp; Anti-Leakage Protocol</h2>
+        <p>
+          To prevent movements from the same multi-movement sonata, string quartet, trio sonata, or song cycle from appearing in both training and test folds, <code>work_group_id</code> groups multi-movement sets (e.g., Beethoven Op. 18 No. 1, Schubert <em>Die schöne Müllerin</em>, Corelli Op. 1 No. 1) into one atomic unit under <code>StratifiedGroupKFold</code>, while standalone anthologies (e.g., Bach Chorales, Goudimel Psalms, Monteverdi Madrigals) are grouped by individual composition. Style attribution features strictly exclude piece length and event counts, which are tested separately as a length-only baseline.
+        </p>
+        <div class="callout callout-accent">
+          <strong>Descriptive Statistical Output Notice:</strong> All historical classifications, counterpoint violation counts, and composer probabilities produced by the browser analyzer and modeling tables are descriptive statistical measures based on symbolic corpus distributions—never qualitative, artistic, or normative judgments about composers or user submissions.
+        </div>
+
+        <h2>4. Hypothesis Test Results Summary</h2>
+        <div class="table-scroll" style="margin:1rem 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Corpus Stream &amp; Metric</th>
+                <th class="num">Kruskal-Wallis H</th>
+                <th class="num">p-value</th>
+              </tr>
+            </thead>
+            <tbody id="appendix-tests-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>5. Verified Bibliography &amp; Data Sources</h2>
+        <ul>
+          <li>Gotham, M., Micchi, G., Nápoles López, N., &amp; Sailor, M. (2023). <em>When in Rome: A Meta-corpus of Functional Harmony</em>. Transactions of the International Society for Music Information Retrieval (TISMIR), 6(1), 150–166. DOI: <code>10.5334/tismir.165</code>. URL: <a href="https://github.com/MarkGotham/When-in-Rome" target="_blank" rel="noopener">https://github.com/MarkGotham/When-in-Rome</a></li>
+          <li>Tymoczko, D., Gotham, M., Cuthbert, M. S., &amp; Ariza, C. (2019). <em>The RomanText Format: A Flexible and Standard Method for Representing Roman Numeral Analyses</em>. Proceedings of the 20th ISMIR Conference.</li>
+          <li>Cuthbert, M. S., &amp; Ariza, C. (2010). <em>music21: A Toolkit for Computer-Aided Musicology and Symbolic Music Data</em>. Proceedings of the 11th ISMIR Conference. URL: <a href="https://github.com/cuthbertLab/music21" target="_blank" rel="noopener">https://github.com/cuthbertLab/music21</a></li>
+          <li>Tymoczko, D. (2011). <em>A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice</em>. Oxford University Press.</li>
+          <li>Huron, D. (2006). <em>Sweet Anticipation: Music and the Psychology of Expectation</em>. MIT Press.</li>
+          <li>Krumhansl, C. L. (1990). <em>Cognitive Foundations of Musical Pitch</em>. Oxford University Press.</li>
+          <li>OpenScore Lieder Corpus (CC0-1.0). Maintained by OpenScore / Gotham et al. Included inside When-in-Rome.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    window.addEventListener("resultsready", (ev) => {
+      const r = ev.detail;
+      const tbody = document.getElementById("appendix-tests-tbody");
+      if (!tbody || !r?.theory?.tests) return;
+      const rows = [
+        ...r.theory.tests.kruskal_wir.map((x) => ({ stream: "Stream A (Harmony)", ...x })),
+        ...r.theory.tests.kruskal_vl.map((x) => ({ stream: "Stream B (Voice-Leading)", ...x })),
+      ];
+      tbody.innerHTML = rows
+        .map((x) => `<tr><td>${x.stream} · <code>${x.metric}</code></td><td class="num">${x.H.toFixed(1)}</td><td class="num">${x.p_value < 1e-4 ? "&lt; 1e-4 (" + x.p_value.toExponential(1) + ")" : x.p_value.toFixed(4)}</td></tr>`)
+        .join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads &amp; Data Dictionary — Cantus &amp; Lattice</title>
+  <meta name="description" content="Download cleaned CSV and JSON datasets, inspect the complete schema dictionary, and view corpus license attributions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Open Data &amp; Reproducibility</p>
+        <h1>Cleaned Datasets, Data Dictionary &amp; Licenses</h1>
+        <p class="lead">
+          Every dataset below is produced directly by running <code>python run_all.py</code> and stays strictly inside our compact web distribution.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <p class="eyebrow">Downloadable Exports</p>
+      <h2>Cleaned Tables &amp; Master Metrics</h2>
+      <div id="dataset-cards-grid" class="grid-3" style="margin-top:1rem;"></div>
+      <div class="card" style="margin-top:1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <strong>Master Pipeline Results &amp; Schema Files</strong>
+          <p class="small muted" style="margin:0.25rem 0 0;">Direct JSON outputs consumed by all pages in this lab.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <a class="btn btn-sm" href="data/results.json" download>results.json</a>
+          <a class="btn btn-sm" href="data/data_dictionary.json" download>data_dictionary.json</a>
+          <a class="btn btn-sm" href="data/web_excerpts.json" download>web_excerpts.json</a>
+        </div>
+      </div>
+
+      <section class="section-tight" style="margin-top:1.5rem; border-top:1px solid var(--color-border);">
+        <p class="eyebrow">Schema Reference</p>
+        <h2>Data Dictionary</h2>
+        <div class="grid-2" style="margin:1rem 0;">
+          <div class="field">
+            <label for="dict-dataset">Filter by Dataset</label>
+            <select id="dict-dataset">
+              <option value="ALL">All Datasets</option>
+              <option value="harmony_works_summary">harmony_works_summary</option>
+              <option value="voice_leading_scores_summary">voice_leading_scores_summary</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dict-filter">Search Column or Description</label>
+            <input id="dict-filter" type="text" placeholder="e.g., entropy, parallel, modulation...">
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Units / Range</th>
+                <th>Definition</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-tight" style="margin-top:1.5rem; border-top:1px solid var(--color-border);">
+        <p class="eyebrow">Attribution &amp; Licensing</p>
+        <h2>Source Corpora &amp; Software Licenses</h2>
+        <p class="small muted" style="margin-top:0.5rem;"><strong>Terms for the datasets on this page:</strong> because they are derived from CC BY-SA 4.0 and CC BY-NC-SA 4.0 analyses, the derived CSV/JSON datasets and figures here are shared under <strong>CC BY-NC-SA 4.0</strong> (non-commercial use, attribution to the source corpora listed below, same license for derivatives). The pipeline code is provided as-is for personal and educational use.</p>
+        <div class="grid-2" style="margin-top:1rem;">
+          <article class="card">
+            <h3>When in Rome Meta-Corpus</h3>
+            <p class="small muted">
+              Maintained by Mark Gotham, Gianluca Micchi, Néstor Nápoles López, and Malcolm Sailor (<a href="https://github.com/MarkGotham/When-in-Rome" target="_blank" rel="noopener">github.com/MarkGotham/When-in-Rome</a>).
+              Original analyses, code, and RomanText conversions are licensed under <strong>CC BY-SA 4.0</strong>. Included OpenScore Lieder scores carry <strong>CC0-1.0</strong> public-domain dedication. Converted DCML corpora (Beethoven String Quartets ABC, Mozart Piano Sonatas, Romantic Piano Corpus) originate from DCMLab under <strong>CC BY-NC-SA 4.0</strong> (used here strictly for non-commercial educational research with full attribution).
+            </p>
+          </article>
+          <article class="card">
+            <h3>music21 Public-Domain Score Corpus</h3>
+            <p class="small muted">
+              Packaged with <em>music21</em> (<a href="https://github.com/cuthbertLab/music21" target="_blank" rel="noopener">github.com/cuthbertLab/music21</a>, BSD-3-Clause software license; Michael Scott Cuthbert &amp; Christopher Ariza, MIT). Symbolic musical compositions used in Stream B and browser playable excerpts are strictly pre-1925 public-domain works (Palestrina, Trecento, Monteverdi, J.S. Bach, Haydn, Mozart, Beethoven, Schubert, Chopin, Clara &amp; Robert Schumann, Joplin).
+            </p>
+          </article>
+          <article class="card">
+            <h3>Client-Side Vendor Libraries</h3>
+            <p class="small muted">
+              Bundled locally under <code>vendor/</code> with full license files: <strong>D3 v7.9.0</strong> (<a href="vendor/D3-LICENSE.txt">ISC License</a>) and <strong>JSZip v3.10.1</strong> (<a href="vendor/JSZIP-LICENSE.md">MIT / GPLv3 License</a>).
+            </p>
+          </article>
+          <article class="card">
+            <h3>Reproducibility Metadata</h3>
+            <p class="small muted">
+              Latest pipeline run UTC: <code data-result="meta.generated_at_utc">—</code><br>
+              When-in-Rome SHA-256 prefix: <code data-result="meta.when_in_rome_sha256_short">—</code><br>
+              music21 version: <code data-result="meta.music21_version">—</code>
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/downloads.js"></script>
+</body>
+</html>

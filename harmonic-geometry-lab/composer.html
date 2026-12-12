@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Composer &amp; SATB Solver — Cantus &amp; Lattice</title>
+  <meta name="description" content="Sample era- or composer-conditioned chord progressions, run dynamic-programming 4-voice SATB voice-leading, and export MIDI or MusicXML.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Interactive Tool 02 · Generative Markov + Viterbi SATB Harmonizer</p>
+        <h1>Style-Conditioned Composer &amp; Voice-Leading Solver</h1>
+        <p class="lead">
+          Sample harmonic progressions from our corpus-trained era and composer trigram models, optimize four-part SATB voice leading in the browser, and export straight to <code>.mid</code> or <code>.musicxml</code>.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="workbench">
+        <aside class="control-panel">
+          <div class="field">
+            <label for="comp-style">Corpus Style / Composer</label>
+            <select id="comp-style"></select>
+          </div>
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="comp-tonic">Key Tonic</label>
+              <select id="comp-tonic">
+                <option value="0" selected>C</option>
+                <option value="7">G</option>
+                <option value="2">D</option>
+                <option value="9">A</option>
+                <option value="4">E</option>
+                <option value="5">F</option>
+                <option value="10">Bb</option>
+                <option value="3">Eb</option>
+                <option value="8">Ab</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comp-mode">Mode</label>
+              <select id="comp-mode">
+                <option value="major" selected>Major</option>
+                <option value="minor">Minor</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="comp-len">Phrase Length</label>
+              <select id="comp-len">
+                <option value="6">6 Chords</option>
+                <option value="8" selected>8 Chords</option>
+                <option value="12">12 Chords</option>
+                <option value="16">16 Chords</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comp-cadence">Cadence Goal</label>
+              <select id="comp-cadence">
+                <option value="PAC" selected>Authentic (V7→I)</option>
+                <option value="HC">Half (→V)</option>
+                <option value="DC">Deceptive (V7→vi)</option>
+                <option value="PC">Plagal (IV→I)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="comp-temp">Markov Temperature: <span id="comp-temp-val" class="mono">0.95</span></label>
+            <input id="comp-temp" type="range" min="0.40" max="1.60" step="0.05" value="0.95">
+          </div>
+
+          <label class="checkbox-row">
+            <input id="comp-strict" type="checkbox" checked>
+            <span>Strict Counterpoint DP (penalize ∥5ths &amp; ∥8ves)</span>
+          </label>
+
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="comp-timbre">Timbre</label>
+              <select id="comp-timbre">
+                <option value="piano">Piano</option>
+                <option value="harpsichord">Harpsichord</option>
+                <option value="strings">Strings</option>
+                <option value="organ" selected>Organ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comp-bpm">Tempo: <span id="comp-bpm-val" class="mono">92</span></label>
+              <input id="comp-bpm" type="range" min="55" max="145" value="92">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="comp-generate" type="button">Generate New</button>
+            <button class="btn btn-teal btn-sm" id="comp-play" type="button">&#9654; Play</button>
+            <button class="btn btn-sm" id="comp-stop" type="button">&#9632; Stop</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--color-border); margin:0.2rem 0;">
+
+          <div class="field">
+            <label for="comp-prog-text">Edit Roman Numerals Directly</label>
+            <input id="comp-prog-text" type="text" placeholder="I vi ii6 V7/V V7 I">
+            <button class="btn btn-sm" id="comp-reharm" type="button" style="margin-top:0.35rem;">Re-Voice with DP Solver</button>
+          </div>
+
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="comp-dl-midi" type="button">Export .MID</button>
+            <button class="btn btn-sm" id="comp-dl-xml" type="button">Export .MusicXML</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="canvas-frame">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+              <strong>SATB Four-Voice Piano Roll (Bass · Tenor · Alto · Soprano)</strong>
+              <div id="comp-vl-stats" style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div>
+            </div>
+            <canvas id="comp-piano-roll" width="760" height="330" aria-label="4-voice SATB piano roll with voice-leading paths"></canvas>
+            <p class="small muted" style="margin:0.6rem 0 0.45rem;">Click any chord block below to hear its exact SATB voicing, or toggle Strict Counterpoint DP to observe parallel fifth suppression.</p>
+            <div id="comp-chord-strip" class="chord-strip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/music_io.js"></script>
+  <script src="js/composer.js"></script>
+</body>
+</html>

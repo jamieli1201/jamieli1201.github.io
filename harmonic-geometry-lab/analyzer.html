@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicXML &amp; MIDI Analyzer — Cantus &amp; Lattice</title>
+  <meta name="description" content="Analyze your own MuseScore .mxl, MusicXML, MIDI, Roman numerals, or piano chords in the browser for counterpoint checks and ML style attribution.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Interactive Tool 03 · Browser Score Auditor &amp; Live ML Inference</p>
+        <h1>MusicXML, MIDI &amp; Progression Analyzer</h1>
+        <p class="lead">
+          Drop any MuseScore <code>.mxl</code>, <code>.musicxml</code>, or Logic Pro <code>.mid</code> file—or enter Roman numerals or piano chords—to audit voice-leading locally and run our Python-trained ML classifier right in your browser.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="workbench">
+        <aside class="control-panel">
+          <div class="dropzone" id="an-dropzone" tabindex="0" role="button" aria-label="Upload MusicXML, MXL, or MIDI file">
+            <strong>Drop .mxl, .musicxml, or .mid</strong>
+            <p class="small muted" style="margin:0.35rem 0 0;">Runs 100% locally in your browser (JSZip + SMF binary parser)</p>
+            <input id="an-file-input" type="file" accept=".mxl,.xml,.musicxml,.mid,.midi" hidden>
+          </div>
+
+          <div class="field">
+            <label>Load Built-In Test Case</label>
+            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+              <button class="btn btn-sm" type="button" data-an-sample="homework_flawed">Theory Homework (With ∥5ths &amp; Crossing)</button>
+              <button class="btn btn-sm" type="button" data-an-sample="bach_clean">Clean 4-Part Chorale (Bach-style)</button>
+              <button class="btn btn-sm" type="button" data-an-sample="romantic_chrom">Romantic Chromaticism (a: i VI N6 Ger+6)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="an-text-input">Or Paste Roman Numerals / Chord Symbols</label>
+            <textarea id="an-text-input">C: I vi IV ii6 V7/V Cad64 V7 I</textarea>
+            <button class="btn btn-primary btn-sm" id="an-parse-text" type="button" style="margin-top:0.35rem;">Analyze Text Progression</button>
+          </div>
+
+          <div class="field">
+            <label>Or Click Piano Keys to Append Chord</label>
+            <div id="an-piano" class="piano-wrap"></div>
+            <div style="display:flex; gap:0.45rem; margin-top:0.4rem;">
+              <button class="btn btn-sm btn-teal" id="an-add-piano-chord" type="button">+ Append Chord</button>
+              <button class="btn btn-sm" id="an-clear-piano" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.45rem;">
+            <button class="btn btn-primary btn-sm" id="an-play-score" type="button">&#9654; Play Analyzed</button>
+            <button class="btn btn-sm" id="an-stop-score" type="button">&#9632; Stop</button>
+          </div>
+        </aside>
+
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h2 style="margin:0; font-size:1.3rem;" id="an-source-label">Analysis Output</h2>
+              <span class="badge badge-teal">Zero Server Upload · Pure JS</span>
+            </div>
+            <div id="an-metrics-grid" class="kpi-grid"></div>
+            <div style="margin-top:1rem;">
+              <div class="eyebrow" style="margin-bottom:0.4rem;">Extracted Harmonic Sequence (Click to Audition)</div>
+              <div id="an-chord-seq" class="chord-strip"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <p class="eyebrow">Python-Trained L2 Logistic Inference</p>
+              <h3>Estimated Historical Era</h3>
+              <div id="an-era-bars"></div>
+              <h3 style="margin-top:1rem;">Closest Style Among 7 Composers</h3>
+              <div id="an-comp-bars"></div>
+              <p class="small muted" style="margin:0.75rem 0 0;">
+                <em>Statistical note:</em> Probabilities reflect similarity to corpus harmonic &amp; scale-degree profiles, not aesthetic evaluation.
+              </p>
+            </article>
+
+            <article class="card">
+              <p class="eyebrow">Key-Normalized Profile &amp; Neighbors</p>
+              <h3>Scale-Degree Distribution</h3>
+              <div id="an-pc-chart"></div>
+              <h4 style="margin-top:0.85rem;">Nearest Corpus Works (Cosine Similarity)</h4>
+              <ol id="an-neighbors" class="small" style="padding-left:1.25rem; margin:0;"></ol>
+            </article>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">Counterpoint Homework Audit</p>
+            <h3>Voice-Leading Diagnostics (∥5ths, ∥8ves, Crossings, Spacing)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Location</th>
+                    <th>Flag</th>
+                    <th>Voice-Leading Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="an-violations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/music_io.js"></script>
+  <script src="js/analyzer.js"></script>
+</body>
+</html>

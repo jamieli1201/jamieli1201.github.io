@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tonnetz &amp; Markov Atlas — Cantus &amp; Lattice</title>
+  <meta name="description" content="Interactive 3D-tilted Euler Tonnetz lattice, real score step-through player with harmonic surprise meter, and directed chord transition network.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Interactive Tool 01 · Geometric Harmony &amp; Information Surprise</p>
+        <h1>Tonnetz Lattice &amp; Directed Chord Atlas</h1>
+        <p class="lead">
+          Play <span data-result="headline.playable_excerpts" data-format="int">—</span> real public-domain scores across a 3D-tilted Euler Tonnetz, measure chord-by-chord bit surprise from our trained Markov model, or inspect directed transition graphs across eras.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="workbench">
+        <aside class="control-panel">
+          <div class="pill-tabs" role="tablist" aria-label="Visualization mode">
+            <button class="pill-tab active" type="button" data-tonnetz-mode="tonnetz">Tonnetz Lattice</button>
+            <button class="pill-tab" type="button" data-tonnetz-mode="network">Markov Network</button>
+          </div>
+
+          <div class="field">
+            <label for="tonnetz-excerpt">Public-Domain Excerpt (<span data-result="headline.playable_excerpts" data-format="int">—</span> Works)</label>
+            <select id="tonnetz-excerpt"></select>
+          </div>
+
+          <div class="field">
+            <label for="tonnetz-timbre">Synthesizer Timbre</label>
+            <select id="tonnetz-timbre">
+              <option value="piano">Concert Piano</option>
+              <option value="harpsichord">Baroque Harpsichord</option>
+              <option value="strings">String Quartet</option>
+              <option value="organ">Chorale Pipe Organ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tonnetz-tilt">3D Perspective Tilt</label>
+            <input id="tonnetz-tilt" type="range" min="0" max="54" value="28">
+          </div>
+
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="tonnetz-play" type="button">&#9654; Play Score</button>
+            <button class="btn btn-sm" id="tonnetz-stop" type="button">&#9632; Stop</button>
+            <button class="btn btn-sm" id="tonnetz-prev" type="button">&larr; Prev</button>
+            <button class="btn btn-sm" id="tonnetz-next" type="button">Next &rarr;</button>
+          </div>
+
+          <div class="field">
+            <label>Markov Surprise Meter (−log₂ P)</label>
+            <div style="height:10px; background:var(--color-surface-alt); border-radius:6px; overflow:hidden; border:1px solid var(--color-border);">
+              <div id="tonnetz-surprise-bar" style="width:12%; height:100%; background:var(--color-accent); transition:width 180ms ease;"></div>
+            </div>
+            <p id="tonnetz-surprise-txt" class="small mono muted" style="margin:0.35rem 0 0;">Select Play or click a chord chip.</p>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--color-border); margin:0.25rem 0;">
+
+          <div class="field">
+            <label for="network-era-sel">Markov Network Era</label>
+            <select id="network-era-sel">
+              <option value="Medieval/Renaissance">Medieval/Renaissance</option>
+              <option value="Baroque" selected>Baroque</option>
+              <option value="Classical">Classical</option>
+              <option value="Romantic">Romantic</option>
+              <option value="Early Modern">Early Modern</option>
+            </select>
+          </div>
+          <p class="small muted" style="margin:0;">
+            Tip: Click any pitch-class node on the Tonnetz to audition a triad, or switch to <strong>Markov Network</strong> and click any chord node to highlight outgoing paths and hear it.
+          </p>
+        </aside>
+
+        <div>
+          <div id="tonnetz-view-panel" class="canvas-frame">
+            <canvas id="tonnetz-canvas" width="760" height="430" aria-label="Interactive 3D-tilted Tonnetz lattice"></canvas>
+            <p id="tonnetz-readout" class="small mono muted" style="margin:0.6rem 0 0.5rem;"></p>
+            <div id="tonnetz-steps" class="chord-strip"></div>
+          </div>
+
+          <div id="network-view-panel" class="canvas-frame" style="display:none;">
+            <p class="small muted" style="margin:0 0 0.5rem;">
+              Top 16 canonical chords arranged on the network wheel. Arrow thickness and opacity encode empirical transition probability \(P(c_t \mid c_{t-1}) \ge 3\%\). Click a node to isolate its outgoing arrows and play the chord.
+            </p>
+            <div id="tonnetz-network-svg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/tonnetz.js"></script>
+</body>
+</html>

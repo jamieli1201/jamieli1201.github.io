@@ -1,0 +1,191 @@
+[
+  {
+    "dataset": "harmony_works_summary",
+    "column": "work_id",
+    "type": "string",
+    "unit": "identifier",
+    "description": "Unique movement/work path identifier within When-in-Rome."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "work_group_id",
+    "type": "string",
+    "unit": "identifier",
+    "description": "Opus/sonata/cycle grouping key used to prevent train-test leakage across movements."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "composer",
+    "type": "string",
+    "unit": "category",
+    "description": "Normalized composer name."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "era",
+    "type": "string",
+    "unit": "category",
+    "description": "Historical style era (Medieval/Renaissance, Baroque, Classical, Romantic, Early Modern)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "genre",
+    "type": "string",
+    "unit": "category",
+    "description": "When-in-Rome repertoire category (Early_Choral, Quartets, Piano_Sonatas, OpenScore-LiederCorpus, etc.)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "chord_count",
+    "type": "integer",
+    "unit": "chords",
+    "description": "Total annotated Roman-numeral harmonic events in the work."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "chord_entropy_bits",
+    "type": "float",
+    "unit": "bits",
+    "description": "Shannon entropy H(C) over canonical Roman-numeral chord frequencies."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "bigram_entropy_rate",
+    "type": "float",
+    "unit": "bits",
+    "description": "Empirical conditional entropy H(C_t | C_{t-1}) measuring local chord transition unpredictability."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "pc_entropy_bits",
+    "type": "float",
+    "unit": "bits",
+    "description": "Shannon entropy across the 12 key-normalized pitch classes (max log2(12) = 3.585 bits)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "ks_key_clarity",
+    "type": "float",
+    "unit": "Pearson r [0,1]",
+    "description": "Maximum Krumhansl-Schmuckler pitch-class profile correlation across 24 major/minor keys."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "modulation_per_100",
+    "type": "float",
+    "unit": "per 100 chords",
+    "description": "Local key-center changes per 100 annotated chord events."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "applied_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of chords that are secondary dominants or leading-tone chords (e.g., V/V, viio7/vi)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "chromatic_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of chords involving secondary tonicizations, mode mixture, Neapolitan, or augmented sixths."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "seventh_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of chords containing a chordal seventh."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "inversion_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of chords appearing in inverted bass positions (6, 6/4, 6/5, 4/3, 4/2)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "fifths_motion_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of transitions where chord roots move by perfect fourth or fifth (\u00b15 or \u00b17 semitones)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "mediant_motion_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Share of transitions where chord roots move by major or minor third (\u00b13 or \u00b14 semitones)."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "retrogression_per_100",
+    "type": "float",
+    "unit": "per 100 transitions",
+    "description": "Frequency of Dominant -> Predominant transitions per 100 chord transitions."
+  },
+  {
+    "dataset": "harmony_works_summary",
+    "column": "rel_pc_0..rel_pc_11",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Duration-weighted pitch-class share relative to local tonic (0 = tonic, 7 = dominant, 11 = leading tone)."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "score_id",
+    "type": "string",
+    "unit": "identifier",
+    "description": "Source score identifier across music21 and When-in-Rome public-domain MXL scores."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "source_corpus",
+    "type": "string",
+    "unit": "category",
+    "description": "Originating corpus (music21 or When-in-Rome MXL)."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "n_voices",
+    "type": "integer",
+    "unit": "voices",
+    "description": "Number of simultaneous polyphonic part streams analyzed (2 to 6)."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "contrary_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Fraction of changing voice-pair transitions moving in opposite pitch directions."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "parallel_fifths_per_100",
+    "type": "float",
+    "unit": "per 100 moving pairs",
+    "description": "Strict parallel fifths (same-direction motion from P5 to P5) per 100 simultaneously moving voice pairs."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "parallel_octaves_per_100",
+    "type": "float",
+    "unit": "per 100 moving pairs",
+    "description": "Parallel octaves/unisons (same-direction motion from P8/P1 to P8/P1) per 100 simultaneously moving voice pairs."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "mean_vl_l1_semitones",
+    "type": "float",
+    "unit": "semitones",
+    "description": "Mean voice-leading L1 semitone displacement per active voice across consecutive onset slices."
+  },
+  {
+    "dataset": "voice_leading_scores_summary",
+    "column": "dissonance_slice_rate",
+    "type": "float",
+    "unit": "proportion [0,1]",
+    "description": "Fraction of vertical onset slices containing interval classes 1, 2, or 6 (seconds, sevenths, or tritones)."
+  }
+]

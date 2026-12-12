@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantus &amp; Lattice — Computational Musicology Lab</title>
+  <meta name="description" content="An independent computational musicology lab exploring five centuries of harmony, counterpoint, and voice-leading geometry across 3,239 public-domain works.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">♯</span>
+        <span>Cantus &amp; Lattice</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Computational Musicology &amp; Voice-Leading Lab</p>
+          <h1>Did Western Harmony Become Freer, or Simply Trade Rules?</h1>
+          <p class="lead">
+            An empirical study and interactive browser instrument built across
+            <strong class="num" data-result="headline.total_harmony_works" data-format="int">—</strong>
+            expert-annotated harmonic works (<strong class="num" data-result="headline.total_chord_events" data-format="int">—</strong> chord events) and
+            <strong class="num" data-result="headline.total_vl_scores" data-format="int">—</strong>
+            polyphonic scores (<strong class="num" data-result="headline.total_vl_transitions" data-format="int">—</strong> voice-pair transitions) from Trecento polyphony to Early Modernism.
+          </p>
+          <p class="small muted">
+            Built by Jamie Li with AI assistance using public-domain and openly licensed corpora.
+            This is a personal project, separate from my research assistant and internship work.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.2rem;">
+            <a class="btn btn-primary" href="essay.html">Read the Full Essay</a>
+            <a class="btn" href="analyzer.html">Analyze Your MusicXML / MIDI</a>
+            <a class="btn" href="composer.html">Compose in Any Era</a>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Interactive five-century cadence preview">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <span class="eyebrow" style="margin:0;">60-Second Sound &amp; Lattice Preview</span>
+            <button class="btn btn-primary btn-sm" id="hero-play-btn" type="button">&#9654; Play Cadence</button>
+          </div>
+          <div class="pill-tabs" role="tablist" aria-label="Select historical era preset" style="margin-bottom:0.75rem;">
+            <button class="pill-tab" type="button" data-hero-era="Medieval/Renaissance">Renaissance</button>
+            <button class="pill-tab" type="button" data-hero-era="Baroque">Baroque</button>
+            <button class="pill-tab active" type="button" data-hero-era="Classical">Classical</button>
+            <button class="pill-tab" type="button" data-hero-era="Romantic">Romantic</button>
+            <button class="pill-tab" type="button" data-hero-era="Early Modern">Early Mod.</button>
+          </div>
+          <div class="canvas-frame" style="padding:0.5rem; margin-bottom:0.75rem;">
+            <canvas id="hero-tonnetz" width="520" height="270" aria-label="Interactive pitch-class harmonic lattice showing active triad geometry"></canvas>
+          </div>
+          <div id="hero-era-title" class="small" style="font-weight:700; margin-bottom:0.4rem;"></div>
+          <div id="hero-chord-strip" class="chord-strip" style="margin-bottom:0.65rem;"></div>
+          <p id="hero-era-note" class="small muted" style="margin-bottom:0;"></p>
+        </aside>
+      </div>
+
+      <div class="container kpi-grid" aria-label="Headline corpus metrics">
+        <div class="kpi-card">
+          <div class="kpi-value" data-result="headline.combined_analyzed_works" data-format="int">—</div>
+          <div class="kpi-label">Total Analyzed Works</div>
+          <div class="kpi-sub">
+            <span data-result="headline.total_harmony_works" data-format="int">—</span> harmonic +
+            <span data-result="headline.total_vl_scores" data-format="int">—</span> polyphonic scores
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" data-result="headline.total_chord_events" data-format="int">—</div>
+          <div class="kpi-label">Annotated Chord Events</div>
+          <div class="kpi-sub">Across <span data-result="headline.total_harmony_composers" data-format="int">—</span> composers (When-in-Rome)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" data-result="headline.total_vl_transitions" data-format="int">—</div>
+          <div class="kpi-label">Voice-Pair Transitions</div>
+          <div class="kpi-sub">Tracked note-by-note across <span data-result="headline.total_vl_composers" data-format="int">—</span> composers</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value"><span data-result="headline.best_seq_top3_pct" data-format="dec1">—</span>%</div>
+          <div class="kpi-label">Next-Chord Top-3 Accuracy</div>
+          <div class="kpi-sub">MLP reduces entropy <span data-result="headline.uniform_ce_bits" data-format="dec2">—</span> → <span data-result="headline.best_seq_ce_bits" data-format="dec2">—</span> bits</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value"><span data-result="headline.best_era_bacc_pct" data-format="dec1">—</span>%</div>
+          <div class="kpi-label">4-Era Balanced Accuracy</div>
+          <div class="kpi-sub">Opus-grouped CV vs. <span data-result="models.era_harmonic_attribution.models.0.balanced_accuracy" data-format="pct1">—</span> majority</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Four Empirical Findings</p>
+        <h2>What Five Centuries of Data Reveal</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          <article class="card">
+            <span class="badge badge-ochre">Counterpoint Physics</span>
+            <h3 style="margin-top:0.6rem;">Palestrina Enforced Textbook Rules at 99.96% Precision</h3>
+            <p class="muted small">
+              Across <span class="num" data-result="highlights.palestrina_n" data-format="int">—</span> Renaissance mass movements, Palestrina averaged just
+              <strong class="num" data-result="highlights.palestrina_p5" data-format="dec2">—</strong> parallel fifths and
+              <strong class="num" data-result="highlights.palestrina_p8" data-format="dec2">—</strong> parallel octaves per 100 moving voice pairs—down dramatically from
+              <strong class="num" data-result="highlights.trecento_p5" data-format="dec1">—</strong> parallel fifths per 100 in 14th-century Trecento polyphony.
+              Later Classical string quartets relaxed octave independence to <strong class="num" data-result="highlights.classical_p8" data-format="dec1">—</strong> per 100 for orchestral doubling, yet kept parallel fifths below 1%.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge badge-teal">Harmonic Vocabulary</span>
+            <h3 style="margin-top:0.6rem;">Sevenths &amp; Chromaticism Rose Steadily; Entropy Did Not</h3>
+            <p class="muted small">
+              Seventh-chord share climbed monotonically from <strong class="num" data-result="highlights.ren_seventh_pct" data-format="dec1">—</strong>% (Renaissance) to
+              <strong class="num" data-result="highlights.baroque_seventh_pct" data-format="dec1">—</strong>% (Baroque),
+              <strong class="num" data-result="highlights.classical_seventh_pct" data-format="dec1">—</strong>% (Classical),
+              <strong class="num" data-result="highlights.romantic_seventh_pct" data-format="dec1">—</strong>% (Romantic), and
+              <strong class="num" data-result="highlights.early_mod_seventh_pct" data-format="dec1">—</strong>% (Early Modern).
+              Yet Classical movements actually exhibit higher chord-to-chord transition entropy (<strong class="num" data-result="highlights.classical_h2" data-format="dec2">—</strong> bits) than Romantic songs (<strong class="num" data-result="highlights.romantic_h2" data-format="dec2">—</strong> bits), which linger longer on rich chromatic sonorities.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge badge-accent">Teleological Syntax</span>
+            <h3 style="margin-top:0.6rem;">Classical Harmony Had the Strictest One-Way Arrows</h3>
+            <p class="muted small">
+              Using directed chord-network reciprocity and functional transition matrices, Classical harmony suppresses Dominant → Predominant retrogressions to just
+              <strong class="num" data-result="highlights.classical_retro" data-format="dec2">—</strong> per 100 transitions (versus <strong class="num" data-result="highlights.baroque_retro" data-format="dec2">—</strong> in Baroque and
+              <strong class="num" data-result="highlights.romantic_retro" data-format="dec2">—</strong> in Romantic works). Meanwhile, Baroque chorales modulate most rapidly at
+              <strong class="num" data-result="highlights.baroque_mod100" data-format="dec2">—</strong> key shifts per 100 chords.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge badge-violet">Honest ML Evaluation</span>
+            <h3 style="margin-top:0.6rem;">Regularized Linear Models Beat Neural Nets on Composer Attribution</h3>
+            <p class="muted small">
+              On <span data-result="headline.n_comp_classes" data-format="int">—</span>-composer attribution grouped strictly by opus/cycle, Standardized L2 Logistic Regression hits
+              <strong class="num" data-result="headline.best_comp_bacc_pct" data-format="dec1">—</strong>% balanced accuracy (<strong class="num" data-result="headline.best_comp_top2_pct" data-format="dec1">—</strong>% top-2), outperforming a deeper MLP (<span data-result="models.composer_harmonic_attribution.models.5.balanced_accuracy" data-format="pct1">—</span>) and tree ensembles. Well-chosen scale-degree and cadence features separate styles nearly linearly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" style="border-top:1px solid var(--color-border);">
+      <div class="container">
+        <p class="eyebrow">Explore the Lab</p>
+        <h2>Interactive Instruments &amp; Research Pages</h2>
+        <div class="grid-3" style="margin-top:1.25rem;">
+          <a class="card card-interactive" href="tonnetz.html" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-teal">Interactive Tool 01</span>
+            <h3 style="margin-top:0.65rem;">Tonnetz &amp; Markov Atlas</h3>
+            <p class="small muted">Step through 24 real public-domain scores on an interactive Euler Tonnetz &amp; directed Markov network with live bit-surprise tracking and Web Audio.</p>
+          </a>
+          <a class="card card-interactive" href="composer.html" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-accent">Interactive Tool 02</span>
+            <h3 style="margin-top:0.65rem;">Style Generator &amp; SATB Solver</h3>
+            <p class="small muted">Sample era-conditioned chord progressions, toggle strict counterpoint DP voice-leading, edit beats live, and export <code>.mid</code> or <code>.musicxml</code>.</p>
+          </a>
+          <a class="card card-interactive" href="analyzer.html" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-violet">Interactive Tool 03</span>
+            <h3 style="margin-top:0.65rem;">MusicXML / MIDI Analyzer</h3>
+            <p class="small muted">Drop a MuseScore <code>.mxl</code>, <code>.musicxml</code>, or <code>.mid</code> file (or build chords on the piano) for instant counterpoint checks and ML style attribution.</p>
+          </a>
+          <a class="card card-interactive" href="counterpoint.html" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-sage">Interactive Tool 04</span>
+            <h3 style="margin-top:0.65rem;">4-Voice Counterpoint Sandbox</h3>
+            <p class="small muted">Manipulate Soprano, Alto, Tenor, and Bass lines in real time to observe voice-leading L1 distance, contrary motion, and parallel fifth detectors.</p>
+          </a>
+          <a class="card card-interactive" href="essay.html" style="text-decoration:none; color:inherit;">
+            <span class="badge badge-ochre">Long-Form Research</span>
+            <h3 style="margin-top:0.65rem;">Empirical Essay</h3>
+            <p class="small muted">Full narrative paper covering research question, data engineering, statistical tests, robustness checks, and music-theoretic limitations.</p>
+          </a>
+          <a class="card card-interactive" href="models.html" style="text-decoration:none; color:inherit;">
+            <span class="badge">ML &amp; Networks</span>
+            <h3 style="margin-top:0.65rem;">Modeling Lab &amp; Baselines</h3>
+            <p class="small muted">Next-chord N-grams vs. Logistic/MLP sequence models, 5x5 cross-era generalization, work-grouped style attribution, and confusion matrices.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/hub.js"></script>
+</body>
+</html>

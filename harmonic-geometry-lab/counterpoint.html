@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Voice Counterpoint Sandbox — Cantus &amp; Lattice</title>
+  <meta name="description" content="Interactive SATB grand-staff voice-leading sandbox with real-time parallel fifth detection, contrary-motion scoring, and corpus comparison.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♯</span><span>Cantus &amp; Lattice</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Lab Hub</a>
+        <a href="essay.html">Essay</a>
+        <a href="tonnetz.html">Tonnetz</a>
+        <a href="composer.html">Composer</a>
+        <a href="analyzer.html">Analyzer</a>
+        <a href="counterpoint.html">Counterpoint</a>
+        <a href="models.html">Models</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="appendix.html">Appendix</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark hall</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Interactive Tool 04 · SATB Grand Staff &amp; Rule Diagnostics</p>
+        <h1>4-Voice Counterpoint &amp; Voice-Leading Sandbox</h1>
+        <p class="lead">
+          Adjust individual Soprano, Alto, Tenor, and Bass notes across a five-chord phrase to see parallel fifths, octaves, and contrary-motion ratios react live against 1,956 historical scores.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="workbench">
+        <aside class="control-panel">
+          <div class="field">
+            <label>Load Counterpoint Example</label>
+            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+              <button class="btn btn-sm" type="button" data-cp-preset="p5_trap">Parallel 5ths &amp; 8ves Trap</button>
+              <button class="btn btn-sm" type="button" data-cp-preset="clean">Clean SATB Cadence</button>
+              <button class="btn btn-sm" type="button" data-cp-preset="bach_diss">Bach Contrary Motion &amp; V7</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="cp-play" type="button">&#9654; Play Phrase</button>
+            <button class="btn btn-teal btn-sm" id="cp-autofix" type="button">Auto-Fix with DP Solver</button>
+          </div>
+
+          <div class="field">
+            <label>Live Counterpoint Flags</label>
+            <div id="cp-flags-list" style="display:flex; flex-direction:column; gap:0.35rem;"></div>
+          </div>
+
+          <div class="field">
+            <label>Parallel 5ths / 100 Moving Pairs vs. History</label>
+            <div id="cp-corpus-chart"></div>
+          </div>
+        </aside>
+
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div class="canvas-frame">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+              <strong>Grand Staff Voice Trajectories (Red Boxes Highlight Parallel 5ths/8ves or Crossings)</strong>
+              <div id="cp-live-metrics" style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div>
+            </div>
+            <canvas id="cp-staff-canvas" width="760" height="280" aria-label="Grand staff counterpoint diagram"></canvas>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:0.65rem;">Adjust Voice Pitches Beat-by-Beat</h3>
+            <div class="table-scroll" id="cp-voice-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Cantus &amp; Lattice</strong> · Independent computational musicology lab by Jamie Li (built with AI assistance using public-domain &amp; CC BY-SA/CC0 corpora).</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="downloads.html">Datasets &amp; Dictionary</a>
+        <a href="appendix.html">Methods &amp; Citations</a>
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/harmonic-geometry-lab/code" target="_blank" rel="noopener">Pipeline Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/counterpoint.js"></script>
+</body>
+</html>
