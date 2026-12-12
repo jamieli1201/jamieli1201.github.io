@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Methods &amp; Data Appendix — US Bank Fragility Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container prose-container">
+        <span class="eyebrow">Technical Appendix</span>
+        <h1>Econometric Specifications, Accounting Notes &amp; Pipeline Provenance</h1>
+        <p class="lead">
+          Full formal specification of the panel estimators, survival hazard models, walk-forward validation design, duration stress calibration, and API provenance.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose-container">
+        <h2>A.1 Deposit Pass-Through Panel Regressions</h2>
+        <p>
+          For bank <em>i</em> in consecutive quarter <em>t</em> (restricted to institutions with domestic deposits &ge; $10M to avoid de novo shell noise and winsorized at 0.5%/99.5%), we compute annualized domestic deposit cost <code>DepCost<sub>i,t</sub> = 400 &times; EDEPDOMQ<sub>i,t</sub> / avg(DEPDOM<sub>i,t</sub>, DEPDOM<sub>i,t-1</sub>)</code> and estimate two specifications via <code>linearmodels.PanelOLS</code> with two-way standard errors clustered by both bank (CERT) and quarter:
+        </p>
+        <div class="equation-box">
+          Spec 1 (Bank FE):  ΔDepCost_it = β1 ΔEFFR_t + β2 (ΔEFFR_t × Unins_i,t-1) + β3 (ΔEFFR_t × NonInt_i,t-1) + β4 (ΔEFFR_t × LogAssets_i,t-1) + β5 (ΔEFFR_t × LTD_i,t-1) + Controls_i,t-1 + α_i + ε_it
+          <br>
+          Spec 2 (Two-Way):  ΔDepCost_it = γ1 (ΔEFFR_t × Unins_i,t-1) + γ2 (ΔEFFR_t × NonInt_i,t-1) + γ3 (ΔEFFR_t × LogAssets_i,t-1) + γ4 (ΔEFFR_t × LTD_i,t-1) + Controls_i,t-1 + α_i + δ_t + ε_it
+        </div>
+        <p class="small">
+          Sample size: <span data-result="econometrics.panel_n_obs" data-format="int">{{RESULT: panel N}}</span> observations; within-<em>R</em><sup>2</sup> = <span data-result="econometrics.panel_r2_within" data-format="dec3">{{RESULT: within R2}}</span>. All cross-sectional bank characteristics are lagged one quarter (<em>t</em> &minus; 1) and demeaned (with uninsured and noninterest shares scaled per +10 pp).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Regressor</th>
+                <th class="num">Spec 1 (Entity FE) Coef</th>
+                <th class="num">Spec 1 SE</th>
+                <th class="num">Spec 2 (Two-Way FE) Coef</th>
+                <th class="num">Spec 2 SE</th>
+                <th class="num">Spec 2 <em>p</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ΔEFFR<sub>t</sub></td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_1q.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_1q.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num">Absorbed by δ<sub>t</sub></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>ΔEFFR<sub>t</sub> &times; Uninsured Share (+10 pp)</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_unins.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_unins.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_unins.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_unins.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_unins.p" data-format="dec3">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>ΔEFFR<sub>t</sub> &times; Noninterest Share (+10 pp)</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_nonint.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_nonint.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_nonint.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_nonint.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_nonint.p" data-format="dec3">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>ΔEFFR<sub>t</sub> &times; Log Assets</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_size.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_size.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_size.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_size.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_size.p" data-format="dec3">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>ΔEFFR<sub>t</sub> &times; Loans/Deposits (+10 pp)</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_ltd.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec1.d_effr_x_ltd.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_ltd.coef" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_ltd.se" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.spec2.d_effr_x_ltd.p" data-format="dec3">{{RESULT}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>A.2 Jordà (2005) Local Projections</h2>
+        <p>
+          For each horizon <em>h</em> = 0, 1, &hellip;, 8 quarters, we regress cumulative changes <code>Y<sub>i,t+h</sub> &minus; Y<sub>i,t&minus;1</sub></code> (for both Deposit Cost and Net Interest Margin <code>NIMY</code>) on <code>ΔEFFR<sub>t</sub></code>, its interaction with a top-quartile uninsured-deposit dummy <code>HighUnins<sub>i,t&minus;1</sub></code>, lagged bank controls (lagged dependent change, log assets, Tier 1 leverage), macro controls (<code>UNRATE</code>, 10Y–2Y spread), and bank fixed effects with two-way clustered standard errors.
+        </p>
+
+        <h2>A.3 Discrete-Time Hazard &amp; Walk-Forward Embargo</h2>
+        <p>
+          A bank-quarter observation is coded <code>fail_next_4q = 1</code> iff the bank fails within (0, 375] calendar days after its Call Report date <code>REPDTE</code>. Any filing dated on or after failure is removed. Because labels span up to 4 quarters ahead, all walk-forward and regime-split ML training sets enforce a strict minimum 5-quarter (4-quarter + 1) embargo before the start of any evaluation window to eliminate label overlap leakage.
+        </p>
+
+        <h2>A.4 Duration Calibration &amp; Stress Simulation</h2>
+        <p>
+          For each active bank observed in both 2021Q4 and 2023Q1 with at least $1M in securities, empirical effective portfolio duration is estimated as <code>D<sub>i</sub> = &minus;(UnrealPct<sub>i,2023Q1</sub> &minus; UnrealPct<sub>i,2021Q4</sub>) / Δy<sub>5Y</sub></code> (clipped to [0.5, 9.0] years; median <span data-result="stress_test.median_duration_yrs" data-format="dec2">{{RESULT: median duration}}</span> years used as fallback for newer or zero-securities banks). Under parallel rate shock Δ<em>r</em>, stressed market value is <code>MV'(r) = max(SCMV &minus; D<sub>i</sub> &middot; Δr &middot; SCMV, 0)</code>, unencumbered securities equal <code>max(MV'(r) &minus; SCPLEDGE, 0)</code>, and liquidity coverage against uninsured runoff rate ρ with fire-sale haircut <em>h</em> equals <code>[CHBAL + (1 &minus; h) &middot; UnencumbMV'(r)] / (ρ &middot; DEPUNINS)</code>.
+        </p>
+
+        <h2>A.5 Exact Public Endpoints</h2>
+        <ul class="small">
+          <li><code>https://api.fdic.gov/banks/financials</code> (RISVIEW Call Report panel, 1994Q1–<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>)</li>
+          <li><code>https://api.fdic.gov/banks/failures</code> (FDIC failed-bank ledger)</li>
+          <li><code>https://api.fdic.gov/banks/institutions</code> (FDIC institution directory)</li>
+          <li><code>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all</code> (Daily Treasury par yields)</li>
+          <li><code>https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json</code> (Daily Effective Fed Funds Rate)</li>
+          <li><code>https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/research/fred-md/monthly/current.csv</code> (FRED-MD monthly macro series)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public data.</div>
+      <div><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>

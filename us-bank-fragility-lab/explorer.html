@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>US Bank &amp; State Explorer — US Bank Fragility Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Interactive Explorer • <span data-result="latest.quarter">{{RESULT: latest quarter}}</span></span>
+        <h1>U.S. State Map, Active Bank Watchlist &amp; Historical Failures (1994–2026)</h1>
+        <p class="lead">
+          Inspect all <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active FDIC-insured banks in
+          <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> alongside all <span data-result="meta.n_failures_1994_present" data-format="int">{{RESULT: total failures}}</span> historical bank failures since 1994.
+          Click any state on the map or select any bank row to inspect its full balance sheet and risk profile.
+        </p>
+        <div class="disclosure-banner" role="note">
+          <strong>Read this first:</strong> Everything on this page is a statistical screening exercise built from public FDIC, Treasury and Federal Reserve data by a student. Scores, percentiles and stress-test results for individual banks are model outputs, not assessments of any bank's actual financial condition, not predictions that any bank will fail, and not investment, deposit or legal advice. All FDIC-insured deposits remain insured up to applicable limits.
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-3); margin-bottom:var(--space-3);">
+              <div>
+                <h2 style="margin:0;">State Fragility Map</h2>
+                <p class="xs muted" style="margin:2px 0 0;">Click any state to filter banks &amp; failures below.</p>
+              </div>
+              <div class="btn-group">
+                <label class="sr-only" for="map-metric">Map metric</label>
+                <select id="map-metric" aria-label="State map metric">
+                  <option value="w_unins_share_dom">Weighted Uninsured Share (%)</option>
+                  <option value="w_mtm_t1_lev">Weighted Full-MTM Tier 1 Lev. (%)</option>
+                  <option value="med_unreal_eq_pct">Median Unrealized Sec. / Eq. (%)</option>
+                  <option value="w_cre_assets">Weighted CRE / Assets (%)</option>
+                  <option value="med_ew_pct">Median ML Fragility Percentile</option>
+                  <option value="failures_all">FDIC Failures (1994–2026)</option>
+                  <option value="failures_gfc">GFC Failures (2008–2012)</option>
+                </select>
+                <button id="clear-state-btn" class="btn btn-sm btn-outline" type="button">All States</button>
+              </div>
+            </div>
+            <div id="state-map-box" style="min-height:330px;" aria-label="Interactive US states choropleth map"></div>
+            <div id="state-summary-bar" class="small muted" style="margin-top:var(--space-2);">Showing all U.S. states and territories.</div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3);">
+              <div>
+                <h2 style="margin:0;">Cross-Section Peer Scatter</h2>
+                <p class="xs muted" style="margin:2px 0 0;">Top 350 matching banks by assets; click any circle to inspect.</p>
+              </div>
+              <span class="badge badge-info" id="scatter-count-badge">Loading...</span>
+            </div>
+            <div id="peer-scatter-box" style="min-height:330px;" aria-label="Peer scatter of MTM Tier 1 Leverage vs Uninsured Deposit Share"></div>
+            <p class="xs muted" style="margin-top:var(--space-2);">
+              X-axis: Uninsured Deposits / Domestic Deposits (%). Y-axis: Full-MTM Tier 1 Leverage Ratio (%). Red dashed line: 5% leverage benchmark. Color: ML Early-Warning Risk Percentile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="bank-detail-section" style="display:none;">
+      <div class="container">
+        <div class="card" id="bank-detail-card" style="border-left:4px solid var(--accent-primary);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-4); flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-info" id="detail-badge">Selected Bank</span>
+              <h2 id="detail-name" style="margin:var(--space-2) 0 4px;">—</h2>
+              <p id="detail-sub" class="small muted" style="margin:0;">—</p>
+            </div>
+            <button id="close-detail-btn" class="btn btn-sm btn-outline" type="button">Close detail</button>
+          </div>
+          <div class="detail-grid" id="detail-metrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="Explorer view tabs">
+          <button class="tab-btn" id="tab-active-btn" role="tab" aria-selected="true" aria-controls="panel-active" type="button">
+            Active Banks (<span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span>)
+          </button>
+          <button class="tab-btn" id="tab-failures-btn" role="tab" aria-selected="false" aria-controls="panel-failures" type="button">
+            Historical Bank Failures (<span data-result="meta.n_failures_1994_present" data-format="int">{{RESULT: failed banks}}</span>)
+          </button>
+        </div>
+
+        <div id="panel-active" role="tabpanel" aria-labelledby="tab-active-btn">
+          <div class="controls-bar">
+            <div class="control-group">
+              <label for="f-search">Search Name / City / CERT</label>
+              <input id="f-search" type="search" placeholder="e.g. JPMorgan, Silicon, 628...">
+            </div>
+            <div class="control-group">
+              <label for="f-state">State</label>
+              <select id="f-state"><option value="">All States</option></select>
+            </div>
+            <div class="control-group">
+              <label for="f-tier">Asset Size Tier</label>
+              <select id="f-tier">
+                <option value="">All Tiers</option>
+                <option value="Large (>$100B)">Large (&gt;$100B)</option>
+                <option value="Regional ($10B-$100B)">Regional ($10B–$100B)</option>
+                <option value="Small Regional ($1B-$10B)">Small Regional ($1B–$10B)</option>
+                <option value="Community (<$1B)">Community (&lt;$1B)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="f-min-unins">Min Uninsured % <span id="lbl-min-unins" class="tabular">0%</span></label>
+              <input id="f-min-unins" type="range" min="0" max="80" step="5" value="0">
+            </div>
+            <div class="control-group">
+              <label for="f-min-assets">Min Assets ($M)</label>
+              <select id="f-min-assets">
+                <option value="0">All Sizes</option>
+                <option value="100">$100M+</option>
+                <option value="1000">$1B+</option>
+                <option value="10000">$10B+</option>
+                <option value="100000">$100B+</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="f-preset">Quick Screen</label>
+              <select id="f-preset">
+                <option value="">None (All matching)</option>
+                <option value="dual">MTM Lev &lt; 6% &amp; Uninsured &ge; 40%</option>
+                <option value="high_ew">Top 5% ML Early-Warning (&ge; 95th pct)</option>
+                <option value="cre_heavy">CRE Concentration &ge; 30% of Assets</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3);">
+            <div id="active-count-summary" class="small muted">Loading banks...</div>
+            <div class="btn-group">
+              <button id="prev-page-btn" class="btn btn-sm btn-outline" type="button">Prev</button>
+              <span id="page-indicator" class="small muted" style="align-self:center;">Page 1</span>
+              <button id="next-page-btn" class="btn btn-sm btn-outline" type="button">Next</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="active-table">
+              <thead>
+                <tr>
+                  <th class="sortable" tabindex="0" role="button" data-sort="name">Institution</th>
+                  <th class="sortable" tabindex="0" role="button" data-sort="st">ST</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="asset_k">Assets</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="t1_lev">Tier 1 Lev</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="mtm_t1_lev">Full-MTM Lev</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="unins_pct">Uninsured %</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="unr_eq_pct">Unreal / Eq</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="liq_cov">Liq Cov</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="cre_tot_pct">CRE / Ast</th>
+                  <th class="sortable num" tabindex="0" role="button" data-sort="ew_pct">EW Risk Pct</th>
+                </tr>
+              </thead>
+              <tbody id="active-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="panel-failures" role="tabpanel" aria-labelledby="tab-failures-btn" hidden>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label for="fail-search">Search Failed Bank / CERT / Acquirer</label>
+              <input id="fail-search" type="search" placeholder="e.g. Silicon Valley, Washington Mutual, 24735...">
+            </div>
+            <div class="control-group">
+              <label for="fail-regime">Crisis Regime</label>
+              <select id="fail-regime">
+                <option value="">All Failures (1994–2026)</option>
+                <option value="Tightening Era (2022-2026)">Tightening Era (2022–2026)</option>
+                <option value="GFC (2008-2012)">GFC Wave (2008–2012)</option>
+                <option value="Other Years">Other Years (1994–2007, 2013–2021)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="fail-sort">Sort Failed Banks By</label>
+              <select id="fail-sort">
+                <option value="fail_date_str">Most Recent Failure</option>
+                <option value="qbf_assets_m">Largest Pre-Failure Assets</option>
+                <option value="est_cost_m">Largest FDIC DIF Cost</option>
+                <option value="unins_share_dom">Highest Uninsured Share %</option>
+                <option value="NCLNLSR">Highest Noncurrent Loans %</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fail-count-summary" class="small muted" style="margin-bottom:var(--space-3);">Loading failures...</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Institution (CERT)</th>
+                  <th>ST</th>
+                  <th>Fail Date</th>
+                  <th class="num">Assets ($M)</th>
+                  <th class="num">DIF Cost ($M)</th>
+                  <th>Last Qtr</th>
+                  <th class="num">Uninsured %</th>
+                  <th class="num">Unreal / Eq</th>
+                  <th class="num">Tier 1 Lev</th>
+                  <th class="num">NCL %</th>
+                  <th class="num">CRE Constr %</th>
+                </tr>
+              </thead>
+              <tbody id="failures-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public data.</div>
+      <div><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>

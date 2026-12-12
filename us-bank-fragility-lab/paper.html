@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Research Paper — US Bank Fragility Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container prose-container">
+        <span class="eyebrow">Working Research Paper</span>
+        <h1>Two Crises, Two Mechanisms: Monetary Policy Pass-Through, Unrealized Duration Losses &amp; U.S. Bank Failure Regimes (1994–2026)</h1>
+        <p class="lead">
+          Jamie Li • Independent Personal Research Project (<span data-result="meta.start_quarter">{{RESULT: start quarter}}</span>–<span data-result="meta.latest_quarter">{{RESULT: latest quarter}}</span>).
+          Built with AI assistance using public FDIC Call Reports, FDIC bank failure ledgers, U.S. Treasury yield curves, NY Fed EFFR, and St. Louis Fed FRED-MD.
+        </p>
+        <div class="toc-pills" aria-label="Paper sections">
+          <a href="#question">1. Question</a>
+          <a href="#data">2. Data</a>
+          <a href="#method">3. Empirical Strategy</a>
+          <a href="#results">4. Results</a>
+          <a href="#robustness">5. Robustness</a>
+          <a href="#limitations">6. Limitations</a>
+          <a href="#references">7. References</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose-container">
+        <h2 id="question">1. Research Question</h2>
+        <p>
+          Classic empirical banking models calibrated on the 1980s–1990s savings-and-loan crisis and the 2008–2012 Great Financial Crisis (GFC) show that commercial bank failures are driven primarily by deteriorated loan credit quality, construction and commercial real estate (CRE) concentration, and thin regulatory leverage ratios (Cole &amp; White, 2012). Yet the spring 2023 regional banking turmoil—and subsequent 2024–2026 failures—occurred alongside historically low aggregate delinquency rates and seemingly strong regulatory Tier 1 capital ratios.
+        </p>
+        <p>
+          This study links 33 years of bank-level balance sheets with Treasury yields and Federal Reserve policy rates to answer three quantitative questions:
+        </p>
+        <ol>
+          <li><strong>Deposit-cost pass-through:</strong> How strongly do changes in the Effective Federal Funds Rate (EFFR) transmit into domestic deposit interest expense across banks with high versus low uninsured deposit shares, and how does rapid pass-through compress Net Interest Margins (NIM) over an 8-quarter horizon?</li>
+          <li><strong>Regime inversion in failure and run hazards:</strong> Do the balance-sheet predictors of bank failure and acute deposit outflow (&ge; 12% single-quarter contraction) shift statistically between the 2007–2012 credit-default wave and the 2022–2026 monetary-tightening wave?</li>
+          <li><strong>Out-of-sample predictability &amp; live vulnerability:</strong> Can a walk-forward early-warning classifier incorporating uninsured deposit concentration, unrecognized Held-to-Maturity (HTM) losses, Available-for-Sale (AFS) marks, and unencumbered liquidity buffers outperform standard CAMELS baselines out-of-sample—and how exposed is the active <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> U.S. banking system to renewed rate shocks or uninsured runs?</li>
+        </ol>
+
+        <h2 id="data">2. Linked Public Data</h2>
+        <p>
+          We construct an institution-quarter panel spanning <span data-result="meta.start_quarter">{{RESULT: start quarter}}</span> through
+          <span data-result="meta.latest_quarter">{{RESULT: latest quarter}}</span> (<span data-result="meta.n_quarters" data-format="int">{{RESULT: quarter count}}</span> quarters)
+          by merging four public sources:
+        </p>
+        <ul>
+          <li><strong>FDIC BankFind Suite Financials (Call Reports / RISVIEW):</strong> All FDIC-insured commercial banks and savings institutions filing positive assets (<span data-result="meta.n_bank_quarters" data-format="int">{{RESULT: panel observations}}</span> bank-quarter observations across <span data-result="meta.n_unique_banks" data-format="int">{{RESULT: unique institutions}}</span> unique CERT identifiers; <span data-result="meta.n_active_latest" data-format="int">{{RESULT: latest active banks}}</span> active institutions holding <span data-result="latest.agg_assets_t" data-format="usd_t">{{RESULT: total active assets}}</span> in assets in <span data-result="latest.quarter">{{RESULT: latest quarter}}</span>).</li>
+          <li><strong>FDIC Failed Bank Ledger:</strong> <span data-result="meta.n_failures_1994_present" data-format="int">{{RESULT: total failures since 1994}}</span> institution failures since 1994 matched by CERT, including <span data-result="meta.n_failures_gfc_2008_2012" data-format="int">{{RESULT: GFC failures}}</span> failures during 2008–2012 (<span data-result="meta.failed_assets_gfc_b" data-format="usd_b">{{RESULT: GFC failed assets}}</span> in pre-failure assets) and <span data-result="meta.n_failures_2022_present" data-format="int">{{RESULT: recent failures}}</span> failures during 2022–2026 (<span data-result="meta.failed_assets_2022_plus_b" data-format="usd_b">{{RESULT: recent failed assets}}</span>). Any Call Report dated on or after failure is excluded to prevent receivership accounting artifacts.</li>
+          <li><strong>U.S. Treasury Daily Yield Curve &amp; NY Fed Reference Rates:</strong> Daily constant-maturity yields (3M, 2Y, 5Y, 10Y, 30Y) and daily EFFR (supplemented prior to July 2000 and for unemployment/spreads by St. Louis Fed FRED-MD), aggregated to quarterly averages.</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Accounting Precision: AFS vs. Unrecognized HTM Losses</div>
+          <p class="small" style="margin:0;">
+            From 1994Q1 onward (FAS 115 / ASC 320), Call Reports disclose both amortized cost and fair value separately for Held-to-Maturity (<code>SCHA</code>, <code>SCHF</code>) and Available-for-Sale (<code>SCAA</code>, <code>SCAF</code>) debt securities. While AFS unrealized losses reduce GAAP equity (<code>EQ</code>) via Accumulated Other Comprehensive Income (AOCI), most U.S. banks below Category I/II opted out of AOCI in regulatory Tier 1 capital (<code>RBCT1</code>), and HTM unrealized losses (<code>SCHF - SCHA</code>) remain unrecognized in both GAAP equity and regulatory leverage. In <span data-result="latest.quarter">{{RESULT: latest quarter}}</span>, U.S. banks held <span data-result="latest.agg_htm_unreal_b" data-format="usd_b">{{RESULT: HTM unrealized}}</span> in HTM unrealized net gains/losses and <span data-result="latest.agg_afs_unreal_b" data-format="usd_b">{{RESULT: AFS unrealized}}</span> in AFS unrealized net gains/losses.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="data/figures/fig1_two_regimes_failure_rates.png" alt="Two-panel time series chart showing quarterly FDIC bank failures with the Effective Fed Funds Rate in panel A, and aggregate AFS and HTM unrealized securities gains and losses alongside uninsured deposit share in panel B from 1994 to 2026.">
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Two regimes of U.S. banking stress (1994–2026). Aggregate unrealized securities losses peaked at <span data-result="peaks.peak_unreal_loss_b" data-format="usd_b">{{RESULT: peak unrealized loss}}</span> in <span data-result="peaks.peak_unreal_loss_q">{{RESULT: peak loss quarter}}</span> as the Fed Funds rate rose <span data-result="peaks.effr_tight_hike_pp" data-format="dec2">{{RESULT: tightening hike pp}}</span> percentage points from <span data-result="peaks.effr_2021q4" data-format="pct2">{{RESULT: 2021Q4 EFFR}}</span> to <span data-result="peaks.effr_tight_peak" data-format="pct2">{{RESULT: tightening peak EFFR}}</span>, while asset-weighted uninsured deposits peaked at <span data-result="peaks.peak_unins_share_dom" data-format="pct1">{{RESULT: peak uninsured share}}</span> in <span data-result="peaks.peak_unins_share_q">{{RESULT: peak uninsured quarter}}</span>.
+          </figcaption>
+        </figure>
+
+        <h2 id="method">3. Empirical Strategy</h2>
+        <p>We combine four complementary quantitative methodologies (detailed equations appear in the <a href="methods.html">Technical Appendix</a>):</p>
+        <ol>
+          <li><strong>Panel Fixed-Effects Deposit Pass-Through &amp; Jordà Local Projections:</strong> Two-way fixed-effects regressions (bank FE + quarter FE, two-way clustered SEs) estimate how quarterly changes in annualized domestic deposit interest cost (<code>400 &times; EDEPDOMQ / avg(DEPDOM)</code>) vary with uninsured deposit share, noninterest-bearing deposit mix, size, and loan-to-deposit ratios across <span data-result="econometrics.panel_n_obs" data-format="int">{{RESULT: panel FE observations}}</span> observations. Jordà (2005) local projections trace cumulative deposit-cost and NIM responses 0–8 quarters after a +100 bps rate shock.</li>
+          <li><strong>Discrete-Time Two-Regime Survival Hazards:</strong> Clustered-SE logit models predict (a) actual FDIC failure within 4 quarters (<code>fail_next_4q</code>) and (b) acute deposit-flight or failure stress within 4 quarters (<code>stress_next_4q</code>: failure or &ge; 12% single-quarter deposit drop for banks with &ge; $25M lagged deposits) on 1-SD standardized predictors, plus pooled interaction tests testing coefficient shifts between 2007–2012 and 2022–2026.</li>
+          <li><strong>Strict Temporal Walk-Forward ML Benchmarks:</strong> Expanding-window models trained exclusively prior to each test block with a 4-quarter label embargo compare a 7-variable CAMELS logistic baseline against L2 structural interaction logit, <code>HistGradientBoostingClassifier</code>, and Random Forest.</li>
+          <li><strong>Empirically Calibrated Mark-to-Market &amp; Runoff Stress Test:</strong> Active <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> balance sheets are shocked across parallel yield shifts and uninsured deposit runoff rates using each bank's empirically calibrated 2021Q4–2023Q1 securities duration (median <span data-result="stress_test.median_duration_yrs" data-format="dec2">{{RESULT: median duration}}</span> years) and unencumbered liquid assets (cash + unpledged market-value securities).</li>
+        </ol>
+
+        <h2 id="results">4. Results</h2>
+
+        <h3>4.1 Monetary Tightening &amp; Uninsured Deposit Pass-Through</h3>
+        <p>
+          Aggregate deposit pass-through accelerated markedly in the 2022–2024 tightening cycle (asset-weighted cumulative deposit beta of <span data-result="econometrics.cycles.2022-2024 Cycle.agg_weighted_beta" data-format="dec3">{{RESULT: 2022-24 beta}}</span> across a +<span data-result="econometrics.cycles.2022-2024 Cycle.d_effr_pp" data-format="dec2">{{RESULT: 2022-24 EFFR change}}</span> pp policy rise) compared with <span data-result="econometrics.cycles.2015-2019 Cycle.agg_weighted_beta" data-format="dec3">{{RESULT: 2015-19 beta}}</span> in 2015–2019 and <span data-result="econometrics.cycles.2004-2006 Cycle.agg_weighted_beta" data-format="dec3">{{RESULT: 2004-06 beta}}</span> in 2004–2006. In two-way fixed-effects regressions (<span data-result="econometrics.panel_n_obs" data-format="int">{{RESULT: panel FE obs}}</span> bank-quarters), each additional +10 percentage points of lagged uninsured deposit share is associated with a statistically significant <span data-result="econometrics.spec2.d_effr_x_unins.coef" data-format="signed_dec2">{{RESULT: spec2 unins interaction}}</span> pp higher quarterly deposit-cost sensitivity per +1.00 pp EFFR change (<em>t</em> = <span data-result="econometrics.spec2.d_effr_x_unins.t" data-format="dec2">{{RESULT: spec2 unins t}}</span>, <em>p</em> = <span data-result="econometrics.spec2.d_effr_x_unins.p" data-format="dec3">{{RESULT: spec2 unins p}}</span>), while a +10 pp higher noninterest-bearing deposit share is associated with <span data-result="econometrics.spec2.d_effr_x_nonint.coef" data-format="signed_dec2">{{RESULT: spec2 nonint interaction}}</span> pp lower pass-through (<em>p</em> = <span data-result="econometrics.spec2.d_effr_x_nonint.p" data-format="dec3">{{RESULT: spec2 nonint p}}</span>).
+        </p>
+        <p>
+          Local projections confirm faster early pass-through followed by gradual catch-up: at <em>h</em> = 4 quarters after a +100 bps EFFR shock, cumulative domestic deposit funding costs rise by <span data-result="econometrics.lp_h4.dep_cost_high_unins" data-format="signed_dec2">{{RESULT: LP h4 high cost}}</span> pp among top-quartile uninsured-deposit banks versus <span data-result="econometrics.lp_h4.dep_cost_low_unins" data-format="signed_dec2">{{RESULT: LP h4 low cost}}</span> pp among lower-uninsured peers (differential = <span data-result="econometrics.lp_h4.dep_cost_diff" data-format="signed_dec2">{{RESULT: LP h4 diff}}</span> pp), before lower-uninsured peers largely converge by <em>h</em> = 8 quarters (<span data-result="econometrics.lp_h8.dep_cost_high_unins" data-format="signed_dec2">{{RESULT: LP h8 high cost}}</span> pp vs. <span data-result="econometrics.lp_h8.dep_cost_low_unins" data-format="signed_dec2">{{RESULT: LP h8 low cost}}</span> pp). Because high-uninsured institutions also hold more floating-rate commercial assets, their cumulative Net Interest Margin response averages <span data-result="econometrics.lp_h8.nim_high_unins" data-format="signed_dec2">{{RESULT: LP h8 NIM high}}</span> pp at <em>h</em> = 8 quarters (differential = <span data-result="econometrics.lp_h8.nim_diff" data-format="signed_dec2">{{RESULT: LP h8 NIM diff}}</span> pp).
+        </p>
+
+        <figure class="figure-card">
+          <img src="data/figures/fig2_deposit_beta_pass_through.png" alt="Two-panel chart showing cumulative deposit betas across three tightening cycles by uninsured deposit quartile in panel A, and Jordà local projection impulse responses for deposit cost and NIM over 0 to 8 quarters in panel B.">
+          <figcaption class="figure-caption">
+            <strong>Figure 2.</strong> Deposit-beta heterogeneity and dynamic pass-through. High-uninsured-deposit institutions exhibit steeper cumulative betas across cycles and faster deposit-cost pass-through following +100 bps rate shocks.
+          </figcaption>
+        </figure>
+
+        <h3>4.2 Structural Regime Inversion Between 2007–2012 and 2022–2026</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Standardized Predictor (+1 SD)</th>
+                <th class="num">GFC Stress &beta; (SE)</th>
+                <th class="num">2022–26 Stress &beta; (SE)</th>
+                <th class="num">Regime Shift <em>p</em></th>
+                <th class="num">GFC Actual Fail OR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Uninsured Deposits / Dom. Dep. (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.unins_share_dom.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.unins_share_dom.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.unins_share_dom.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.unins_share_dom.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.unins_share_dom.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.unins_share_dom.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>Unrealized Sec. Loss / Equity (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.unreal_loss_eq_pos.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.unreal_loss_eq_pos.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.unreal_loss_eq_pos.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.unreal_loss_eq_pos.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.unreal_loss_eq_pos.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.unreal_loss_eq_pos.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>Tier 1 Leverage Ratio (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.RBC1AAJ.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.RBC1AAJ.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.RBC1AAJ.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.RBC1AAJ.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.RBC1AAJ.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.RBC1AAJ.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>Noncurrent Loans / Gross Loans (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.NCLNLSR.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.NCLNLSR.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.NCLNLSR.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.NCLNLSR.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.NCLNLSR.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.NCLNLSR.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>Construction &amp; Land Dev. / Assets (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.cre_constr_assets.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.cre_constr_assets.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.cre_constr_assets.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.cre_constr_assets.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.cre_constr_assets.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.cre_constr_assets.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+              <tr>
+                <td>Brokered Deposits / Deposits (%)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_gfc.coefficients.brokered_share.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_gfc.coefficients.brokered_share.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular"><span data-result="econometrics.hazards.stress_tight.coefficients.brokered_share.beta" data-format="signed_dec2">{{RESULT}}</span> (<span data-result="econometrics.hazards.stress_tight.coefficients.brokered_share.se" data-format="dec2">{{RESULT}}</span>)</td>
+                <td class="num tabular" data-result="econometrics.hazards.shift_tests.brokered_share.diff_p" data-format="dec3">{{RESULT}}</td>
+                <td class="num tabular" data-result="econometrics.hazards.fail_gfc.coefficients.brokered_share.odds_ratio_1sd" data-format="dec2">{{RESULT}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-card">
+          <img src="data/figures/fig3_hazard_coefficient_shift.png" alt="Dot-whisker coefficient plot comparing 1-SD standardized logit coefficients for acute deposit-flight or failure stress during 2007–2012 versus 2022–2026.">
+          <figcaption class="figure-caption">
+            <strong>Figure 3.</strong> Standardized 4-quarter acute stress/failure hazard coefficients across regimes (95% bank-clustered confidence intervals).
+          </figcaption>
+        </figure>
+
+        <h3>4.3 Out-of-Sample Machine Learning &amp; Counterfactual Vulnerability</h3>
+        <p>
+          Across expanding walk-forward tests (2004–2026, <span data-result="ml.walk_forward.HistGradientBoosting.events" data-format="int">{{RESULT: walk-forward event quarters}}</span> failure quarters), <code>HistGradientBoosting</code> achieves an overall AUROC of <span data-result="ml.walk_forward.HistGradientBoosting.auroc" data-format="dec3">{{RESULT: WF HGBM AUROC}}</span> with the strongest rare-event precision-recall (AUPRC <span data-result="ml.walk_forward.HistGradientBoosting.auprc" data-format="dec3">{{RESULT: WF HGBM AUPRC}}</span> vs. <span data-result="ml.walk_forward.CAMELS Logit (Baseline).auprc" data-format="dec3">{{RESULT: WF CAMELS AUPRC}}</span> for CAMELS), capturing <span data-result="ml.walk_forward.HistGradientBoosting.recall_top5pct" data-format="pct1">{{RESULT: WF HGBM recall@5%}}</span> of failure quarters inside the top 5% tail (<code>Random Forest</code> reaches AUROC <span data-result="ml.walk_forward.Random Forest.auroc" data-format="dec3">{{RESULT: WF RF AUROC}}</span>). Crucially, when trained strictly on pre-2021 data and evaluated out-of-sample on the 2022–2026 tightening era, <code>HistGradientBoosting</code> achieves over five times the failure AUPRC of CAMELS (<span data-result="ml.tight_fail_oos.HistGradientBoosting.auprc" data-format="dec3">{{RESULT: Tight HGBM AUPRC}}</span> vs. <span data-result="ml.tight_fail_oos.CAMELS Logit (Baseline).auprc" data-format="dec3">{{RESULT: Tight CAMELS AUPRC}}</span>) and outperforms CAMELS by nearly 20 AUROC points when predicting acute deposit-flight or failure stress (<span data-result="ml.tight_stress_oos.HistGradientBoosting.auroc" data-format="dec3">{{RESULT: Tight stress HGBM AUROC}}</span> vs. <span data-result="ml.tight_stress_oos.CAMELS Logit (Baseline).auroc" data-format="dec3">{{RESULT: Tight stress CAMELS AUROC}}</span>). On its final pre-failure filing (2022Q4), Silicon Valley Bank ranked at the <span data-result="ml.cases.24735.oos_hgbm_percentile" data-format="dec1">{{RESULT: SVB OOS HGBM pct}}</span>th risk percentile out-of-sample under <code>HistGradientBoosting</code> versus the <span data-result="ml.cases.24735.oos_camels_percentile" data-format="dec1">{{RESULT: SVB OOS CAMELS pct}}</span>th percentile under CAMELS (full model cards and case studies appear in the <a href="model.html">Early-Warning &amp; Stress Lab</a>).
+        </p>
+
+        <figure class="figure-card">
+          <img src="data/figures/fig4_walkforward_ml_auc.png" alt="Two-panel machine learning chart showing expanding-window walk-forward AUROC from 2004 to 2026 in panel A, and out-of-sample permutation feature importance in the 2022–2026 wave in panel B.">
+          <figcaption class="figure-caption">
+            <strong>Figure 4.</strong> Temporal walk-forward out-of-sample AUROC and permutation feature importance in the held-out 2022–2026 wave.
+          </figcaption>
+        </figure>
+
+        <h3>4.4 Mark-to-Market Capital &amp; Uninsured Run Stress Test (<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>)</h3>
+        <p>
+          Applying each institution's empirically calibrated securities duration (median <span data-result="stress_test.median_duration_yrs" data-format="dec2">{{RESULT: median duration}}</span> years) to the <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active U.S. banks in <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> reveals <span data-result="stress_test.n_base_mtm_t1_below_5" data-format="int">{{RESULT: baseline MTM <5%}}</span> institutions (<span data-result="stress_test.assets_base_mtm_t1_below_5_b" data-format="usd_b">{{RESULT: baseline MTM assets}}</span> in assets) whose full mark-to-market Tier 1 leverage falls below 5% even before additional rate hikes. Under a severe +200 bps parallel yield shock paired with 50% uninsured depositor runoff and a 10% securities fire-sale haircut, <span data-result="stress_test.scen_sev.n_cap_below_5pct" data-format="int">{{RESULT: severe cap <5%}}</span> banks experience MTM leverage below 5%, <span data-result="stress_test.scen_sev.n_liq_shortfall" data-format="int">{{RESULT: severe liq shortfall}}</span> face an unencumbered liquidity shortfall, and <span data-result="stress_test.scen_sev.n_dual_fragile" data-format="int">{{RESULT: severe dual fragile}}</span> banks (<span data-result="stress_test.scen_sev.assets_dual_fragile_b" data-format="usd_b">{{RESULT: severe dual assets}}</span>) breach both thresholds simultaneously.
+        </p>
+
+        <figure class="figure-card">
+          <img src="data/figures/fig5_stress_test_vulnerability.png" alt="Scatter plot of active US banks full-MTM Tier 1 leverage versus uninsured deposit share in panel A, and horizontal bars of banks triggered across counterfactual rate and runoff scenarios in panel B.">
+          <figcaption class="figure-caption">
+            <strong>Figure 5.</strong> Latest-quarter (<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>) active-bank mark-to-market leverage versus uninsured deposit exposure and counterfactual scenario counts.
+          </figcaption>
+        </figure>
+
+        <h2 id="robustness">5. Robustness Checks</h2>
+        <ul>
+          <li><strong>Uninsured deposit denominator consistency:</strong> FDIC reports <code>DEPUNINS</code> for domestic offices and insured U.S. territories; our baseline ratio divides by <code>DEPDOM</code>. Across active institutions in <span data-result="latest.quarter">{{RESULT: latest quarter}}</span>, only <span data-result="robustness.n_banks_with_foreign_deposits" data-format="int">{{RESULT: foreign deposit banks}}</span> institutions carry foreign-office deposits, yielding a median denominator difference between <code>DEPUNINS/DEPDOM</code> and <code>DEPUNINS/DEP</code> of <span data-result="robustness.unins_denom_med_diff_pp" data-format="dec3">{{RESULT: median diff}}</span> percentage points (max <span data-result="robustness.unins_denom_max_diff_pp" data-format="dec2">{{RESULT: max diff}}</span> pp among global money-center banks).</li>
+          <li><strong>Size-floor sensitivity:</strong> Restricting to institutions with at least $100M in total assets retains <span data-result="robustness.n_active_ge_100m" data-format="int">{{RESULT: active >=100M}}</span> institutions covering <span data-result="robustness.assets_ge_100m_share_pct" data-format="pct2">{{RESULT: asset share >=100M}}</span> of total U.S. banking assets, eliminating tiny-shell ratio noise while leaving all pass-through and stress-test conclusions intact.</li>
+          <li><strong>Alternative stress endpoint:</strong> Comparing rare actual FDIC failures against the broader acute deposit-flight or failure endpoint (<code>stress_next_4q</code>) confirms consistent directional signs for uninsured share and unrealized securities erosion without relying solely on a small-sample failure count.</li>
+        </ul>
+
+        <h2 id="limitations">6. Limitations</h2>
+        <ul>
+          <li><strong>Small modern failure count:</strong> While the 2008–2012 GFC wave provides <span data-result="meta.n_failures_gfc_2008_2012" data-format="int">{{RESULT: GFC failures}}</span> failures, the 2022–2026 era comprises <span data-result="meta.n_failures_2022_present" data-format="int">{{RESULT: recent failures}}</span> resolved bank failures (some driven by idiosyncratic fraud or niche concentration), limiting statistical precision for pure failure-only regressions in the modern period.</li>
+          <li><strong>Quarterly reporting lag &amp; unhedged duration proxy:</strong> Call Reports are filed quarterly; rapid intra-quarter deposit outflows and interest-rate swap hedges on AFS/HTM securities are only partially observable in summary RISVIEW fields.</li>
+          <li><strong>Predictive vs. causal interpretation:</strong> While lagged balance-sheet covariates and bank/quarter fixed effects control for time-invariant bank heterogeneity and aggregate shocks, balance-sheet composition is endogenously chosen by management; estimates should be interpreted as conditional risk associations and out-of-sample predictive signals rather than randomized causal parameters.</li>
+        </ul>
+
+        <h2 id="references">7. References</h2>
+        <ul class="small">
+          <li>Cole, R. A., &amp; White, L. J. (2012). <em>Déjà Vu All Over Again: The Causes of U.S. Commercial Bank Failures This Time Around</em>. Journal of Financial Services Research, 42(1–2), 5–29.</li>
+          <li>Drechsler, I., Savov, A., &amp; Schnabl, P. (2017). <em>The Deposits Channel of Monetary Policy</em>. Quarterly Journal of Economics, 132(4), 1819–1876.</li>
+          <li>Drechsler, I., Savov, A., &amp; Schnabl, P. (2021). <em>Banking on Deposits: Maturity Transformation without Interest Rate Risk</em>. Journal of Finance, 76(3), 1091–1143.</li>
+          <li>Jiang, E. X., Matvos, G., Piskorski, T., &amp; Seru, A. (2024). <em>Monetary Tightening and U.S. Bank Fragility in 2023: Mark-to-Market Losses and Uninsured Depositor Runs?</em> Journal of Financial Economics, 159, 103899.</li>
+          <li>Jordà, Ò. (2005). <em>Estimation and Inference of Impulse Responses by Local Projections</em>. American Economic Review, 95(1), 161–182.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public data.</div>
+      <div><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>

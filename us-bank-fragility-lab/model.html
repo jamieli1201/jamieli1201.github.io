@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Early-Warning ML &amp; Stress Simulator — US Bank Fragility Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="model.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Predictive Models &amp; Counterfactual Lab</span>
+        <h1>Walk-Forward Early-Warning ML &amp; Live Balance-Sheet Stress Simulator</h1>
+        <p class="lead">
+          Part I lets you shock all <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active U.S. banks in
+          <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> across parallel Treasury yield changes and uninsured depositor runoff rates.
+          Part II reports strict out-of-sample walk-forward and cross-regime benchmarks against a CAMELS baseline.
+        </p>
+        <div class="disclosure-banner" role="note">
+          <strong>Read this first:</strong> Everything on this page is a statistical screening exercise built from public FDIC, Treasury and Federal Reserve data by a student. Scores, percentiles and stress-test results for individual banks are model outputs, not assessments of any bank's actual financial condition, not predictions that any bank will fail, and not investment, deposit or legal advice. All FDIC-insured deposits remain insured up to applicable limits.
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Part I. Live Counterfactual Rate-Shock &amp; Deposit-Run Simulator</h2>
+        <p class="small muted">
+          Uses each bank's actual <span data-result="latest.quarter">{{RESULT: latest quarter}}</span> Call Report balance sheet, pledged securities (<code>SCPLEDGE</code>), and empirically calibrated securities duration (system median <span data-result="stress_test.median_duration_yrs" data-format="dec2">{{RESULT: median duration}}</span> yrs) to evaluate mark-to-market Tier 1 leverage and uninsured depositor liquidity coverage.
+        </p>
+
+        <div class="btn-group" style="margin-bottom:var(--space-4);">
+          <button class="btn btn-sm btn-outline sim-preset" type="button" data-dr="0" data-run="25" data-hair="5">Baseline (0 bps, 25% run)</button>
+          <button class="btn btn-sm btn-outline sim-preset" type="button" data-dr="100" data-run="50" data-hair="10">+100 bps, 50% run</button>
+          <button class="btn btn-sm btn-outline sim-preset" type="button" data-dr="200" data-run="50" data-hair="10">Severe (+200 bps, 50% run)</button>
+          <button class="btn btn-sm btn-outline sim-preset" type="button" data-dr="200" data-run="75" data-hair="15">Extreme (+200 bps, 75% run)</button>
+          <button class="btn btn-sm btn-outline sim-preset" type="button" data-dr="-150" data-run="25" data-hair="5">Rate Cut Relief (-150 bps)</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="sim-dr">Parallel Yield Shock (Δr) <span id="lbl-sim-dr" class="tabular">+100 bps</span></label>
+            <input id="sim-dr" type="range" min="-200" max="300" step="25" value="100">
+          </div>
+          <div class="control-group">
+            <label for="sim-run">Uninsured Runoff Rate (ρ) <span id="lbl-sim-run" class="tabular">50%</span></label>
+            <input id="sim-run" type="range" min="0" max="100" step="5" value="50">
+          </div>
+          <div class="control-group">
+            <label for="sim-hair">Securities Fire-Sale Haircut (h) <span id="lbl-sim-hair" class="tabular">10%</span></label>
+            <input id="sim-hair" type="range" min="0" max="30" step="2" value="10">
+          </div>
+          <div class="control-group">
+            <label for="sim-min-assets">Scope Filter</label>
+            <select id="sim-min-assets">
+              <option value="0">All Active Banks</option>
+              <option value="1000">Regional &amp; Larger ($1B+)</option>
+              <option value="10000">Large Regional ($10B+)</option>
+              <option value="100000">Mega / GSIB ($100B+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:var(--space-6);">
+          <div class="kpi-card">
+            <div class="kpi-label">Stressed Unrealized Sec.</div>
+            <div class="kpi-value tabular" id="sim-kpi-unreal">—</div>
+            <div class="kpi-sub" id="sim-kpi-unreal-sub">Aggregate MTM gain/loss across scope</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Stressed MTM Tier 1 Lev &lt; 5%</div>
+            <div class="kpi-value tabular" id="sim-kpi-cap" style="color:var(--status-danger);">—</div>
+            <div class="kpi-sub" id="sim-kpi-cap-sub">Banks &amp; assets under 5%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Uninsured Liquidity Shortfall</div>
+            <div class="kpi-value tabular" id="sim-kpi-liq" style="color:var(--status-warning);">—</div>
+            <div class="kpi-sub" id="sim-kpi-liq-sub">Cash + unpledged sec &lt; runoff</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dual-Fragile Institutions</div>
+            <div class="kpi-value tabular" id="sim-kpi-dual" style="color:var(--status-danger);">—</div>
+            <div class="kpi-sub" id="sim-kpi-dual-sub">Both MTM Lev &lt; 5% and liquidity gap</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <h3 style="margin-top:0;">Most Exposed Institutions Under Selected Shock</h3>
+            <p class="xs muted">Ranked by largest stressed uninsured liquidity shortfall ($M), or lowest stressed MTM Tier 1 leverage when runoff is 0%.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Bank (ST)</th>
+                    <th class="num">Assets</th>
+                    <th class="num">Base MTM Lev</th>
+                    <th class="num">Stressed Lev</th>
+                    <th class="num">Cov Ratio</th>
+                    <th class="num">Shortfall ($M)</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-top-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">Pre-Computed Counterfactual Grid (Full System)</h3>
+            <p class="xs muted">Summary of pipeline stress scenarios across all <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active U.S. banks.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th class="num">MTM Lev &lt; 5%</th>
+                    <th class="num">Liq. Shortfall</th>
+                    <th class="num">Dual Fragile</th>
+                    <th class="num">Dual Assets ($B)</th>
+                  </tr>
+                </thead>
+                <tbody id="precomp-scen-tbody"></tbody>
+              </table>
+            </div>
+            <figure style="margin:var(--space-5) 0 0;">
+              <img src="data/figures/fig5_stress_test_vulnerability.png" alt="Scatter of MTM Tier 1 leverage vs uninsured deposits and bar chart of counterfactual scenario counts." style="width:100%; border-radius:var(--radius-sm);">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Part II. Strict Temporal Walk-Forward Early-Warning Benchmarks</h2>
+        <p class="small muted">
+          All models predict 4-quarter-ahead bank failure (<code>fail_next_4q</code>) or acute stress (<code>stress_next_4q</code>) strictly out-of-sample with at least a 4-quarter label embargo between training and test periods.
+        </p>
+
+        <div class="table-wrap" style="margin-bottom:var(--space-6);">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Walk-Forward AUROC (2004–26)</th>
+                <th class="num">WF AUPRC</th>
+                <th class="num">WF Recall @ Top 5%</th>
+                <th class="num">WF Lift @ 5%</th>
+                <th class="num">Pre-07 → GFC AUROC</th>
+                <th class="num">Pre-21 → 2022–26 Fail AUROC</th>
+                <th class="num">Pre-21 → 2022–26 Stress AUROC</th>
+              </tr>
+            </thead>
+            <tbody id="ml-bench-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3);">
+              <h3 style="margin:0;">Out-of-Sample ROC &amp; Walk-Forward Stability</h3>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-primary ml-chart-tab" type="button" data-view="wf">Walk-Forward AUROC</button>
+                <button class="btn btn-sm btn-outline ml-chart-tab" type="button" data-view="roc_wf">ROC (2004–26)</button>
+                <button class="btn btn-sm btn-outline ml-chart-tab" type="button" data-view="roc_tight">ROC (2022–26)</button>
+              </div>
+            </div>
+            <div id="ml-perf-chart" class="chart-box" aria-label="Out-of-sample ML performance chart"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3);">
+              <h3 style="margin:0;">Out-of-Sample Feature Importance Shift</h3>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-primary imp-tab" type="button" data-era="tight">2022–2026 Held-Out</button>
+                <button class="btn btn-sm btn-outline imp-tab" type="button" data-era="gfc">2008–2012 Held-Out</button>
+              </div>
+            </div>
+            <div id="ml-imp-chart" class="chart-box" aria-label="Permutation feature importance bar chart"></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:var(--space-8);">Out-of-Sample Case Study Validation: Historical Failed Banks</h3>
+        <p class="small muted">
+          Strictly out-of-sample risk percentiles (0–100, higher = riskier) on each institution's final pre-failure Call Report—predicted using only models trained before the crisis wave began.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Institution (CERT)</th>
+                <th>Fail Date</th>
+                <th>Last Call Report</th>
+                <th class="num">Assets ($B)</th>
+                <th class="num">Uninsured %</th>
+                <th class="num">Unrealized / Eq</th>
+                <th class="num">Tier 1 Lev</th>
+                <th class="num">NCL %</th>
+                <th class="num">HGBM OOS Pct</th>
+                <th class="num">CAMELS OOS Pct</th>
+              </tr>
+            </thead>
+            <tbody id="oos-cases-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public data.</div>
+      <div><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>

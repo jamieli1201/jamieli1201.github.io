@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Downloads &amp; Data Dictionary — US Bank Fragility Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+        <span>US Bank Fragility Lab</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="paper.html">Research Paper</a></li>
+          <li><a href="explorer.html">Bank Explorer</a></li>
+          <li><a href="model.html">Early-Warning &amp; Stress Lab</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="methods.html">Appendix</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Open Research Artifacts</span>
+        <h1>Cleaned Datasets &amp; Variable Dictionary</h1>
+        <p class="lead">
+          All processed tables below are exported directly by <code>python run_all.py</code> (generated <span data-result="meta.generated_at">{{RESULT: timestamp}}</span>) from public FDIC, U.S. Treasury, NY Fed, and St. Louis Fed FRED-MD sources.
+        </p>
+        <div class="disclosure-banner" role="note">
+          <strong>Read this first:</strong> Everything on this page is a statistical screening exercise built from public FDIC, Treasury and Federal Reserve data by a student. Scores, percentiles and stress-test results for individual banks are model outputs, not assessments of any bank's actual financial condition, not predictions that any bank will fail, and not investment, deposit or legal advice. All FDIC-insured deposits remain insured up to applicable limits.
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Downloadable CSV &amp; JSON Datasets</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Active U.S. Bank Watchlist (<span data-result="latest.quarter">{{RESULT: latest quarter}}</span>)</h3>
+            <p class="small muted">All <span data-result="meta.n_active_latest" data-format="int">{{RESULT: active banks}}</span> active FDIC-insured banks with Call Report balance sheets, HTM/AFS unrealized gains/losses, unencumbered liquid coverage, calibrated securities duration, and out-of-sample ML risk percentiles.</p>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-sm" href="data/bank_watchlist.csv" download>Download CSV</a>
+              <a class="btn btn-outline btn-sm" href="data/banks_latest.json" download>Download JSON</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Historical Failed Banks Panel (1994–2026)</h3>
+            <p class="small muted">All <span data-result="meta.n_failures_1994_present" data-format="int">{{RESULT: failures count}}</span> FDIC-insured bank failures since 1994 matched to their final pre-failure Call Report indicators, asset size, DIF cost, and acquiring institution.</p>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-sm" href="data/failed_banks_panel.csv" download>Download CSV</a>
+              <a class="btn btn-outline btn-sm" href="data/failures_history.json" download>Download JSON</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quarterly Macro &amp; Banking Time Series</h3>
+            <p class="small muted">System-wide quarterly totals and asset-weighted ratios across <span data-result="meta.n_quarters" data-format="int">{{RESULT: quarter count}}</span> quarters (<span data-result="meta.start_quarter">{{RESULT: start}}</span>–<span data-result="meta.latest_quarter">{{RESULT: latest}}</span>), merged with Treasury yields, EFFR, unemployment, and Baa spreads.</p>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-sm" href="data/macro_banking_ts.csv" download>Download CSV</a>
+              <a class="btn btn-outline btn-sm" href="data/macro_quarterly.json" download>Download JSON</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>State Fragility &amp; Failure Summary</h3>
+            <p class="small muted">State- and territory-level banking totals, weighted uninsured deposit share, MTM leverage, CRE exposure, and historical failure counts (total, GFC, and 2022–2026).</p>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-sm" href="data/state_fragility.csv" download>Download CSV</a>
+              <a class="btn btn-outline btn-sm" href="data/states_summary.json" download>Download JSON</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:var(--space-6);">
+          <h3>Full Statistical Results &amp; Static Figures</h3>
+          <p class="small muted">Machine-readable <code>results.json</code> (every coefficient, SE, p-value, and model score quoted on this site) plus <code>model_eval.json</code> and publication SVG/PNG figures.</p>
+          <div class="btn-group">
+            <a class="btn btn-outline btn-sm" href="data/results.json" download>results.json</a>
+            <a class="btn btn-outline btn-sm" href="data/model_eval.json" download>model_eval.json</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig1_two_regimes_failure_rates.svg" download>Fig 1 SVG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig1_two_regimes_failure_rates.png" download>Fig 1 PNG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig2_deposit_beta_pass_through.svg" download>Fig 2 SVG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig2_deposit_beta_pass_through.png" download>Fig 2 PNG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig3_hazard_coefficient_shift.svg" download>Fig 3 SVG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig3_hazard_coefficient_shift.png" download>Fig 3 PNG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig4_walkforward_ml_auc.svg" download>Fig 4 SVG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig4_walkforward_ml_auc.png" download>Fig 4 PNG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig5_stress_test_vulnerability.svg" download>Fig 5 SVG</a>
+            <a class="btn btn-outline btn-sm" href="data/figures/fig5_stress_test_vulnerability.png" download>Fig 5 PNG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Data Dictionary (Exact Numerators &amp; Denominators)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable (Watchlist / JSON)</th>
+                <th>Source / Formula</th>
+                <th>Units</th>
+                <th>Description &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cert</code></td>
+                <td>FDIC <code>CERT</code></td>
+                <td>Integer ID</td>
+                <td>Unique FDIC Certificate Number linking Call Reports, institutions, and failures.</td>
+              </tr>
+              <tr>
+                <td><code>asset_k</code></td>
+                <td>FDIC <code>ASSET</code></td>
+                <td>$ Thousands</td>
+                <td>Total bank assets on consolidated Call Report.</td>
+              </tr>
+              <tr>
+                <td><code>unins_pct</code></td>
+                <td><code>100 * DEPUNINS / DEPDOM</code></td>
+                <td>% (0–100)</td>
+                <td>Estimated uninsured deposits (domestic offices &amp; insured territories) divided by total domestic deposits.</td>
+              </tr>
+              <tr>
+                <td><code>htm_unr_k</code></td>
+                <td><code>SCHF - SCHA</code></td>
+                <td>$ Thousands</td>
+                <td>Unrecognized net unrealized gain/loss on Held-to-Maturity (HTM) debt securities (Fair Value minus Amortized Cost).</td>
+              </tr>
+              <tr>
+                <td><code>afs_unr_k</code></td>
+                <td><code>SCAF - SCAA</code></td>
+                <td>$ Thousands</td>
+                <td>Net unrealized gain/loss on Available-for-Sale (AFS) debt securities (already reflected in GAAP equity AOCI).</td>
+              </tr>
+              <tr>
+                <td><code>unr_eq_pct</code></td>
+                <td><code>100 * (htm_unr_k + afs_unr_k) / EQ</code></td>
+                <td>%</td>
+                <td>Total AFS + HTM unrealized securities gain/loss relative to GAAP equity capital. Negative = unrealized loss.</td>
+              </tr>
+              <tr>
+                <td><code>t1_lev</code></td>
+                <td>FDIC <code>RBC1AAJ</code></td>
+                <td>%</td>
+                <td>Reported Tier 1 Leverage Ratio (Prompt Corrective Action definition).</td>
+              </tr>
+              <tr>
+                <td><code>htm_t1_lev</code></td>
+                <td><code>RBC1AAJ + 100 * htm_unr_k / ASSET</code></td>
+                <td>%</td>
+                <td>Tier 1 Leverage Ratio adjusted for unrecognized HTM unrealized gains/losses.</td>
+              </tr>
+              <tr>
+                <td><code>mtm_t1_lev</code></td>
+                <td><code>RBC1AAJ + 100 * tot_unr_k / ASSET</code></td>
+                <td>%</td>
+                <td>Full mark-to-market Tier 1 Leverage adjusting for total (HTM + AFS) securities marks (appropriate for AOCI opt-out banks).</td>
+              </tr>
+              <tr>
+                <td><code>liq_cov</code></td>
+                <td><code>(CHBAL + max(SCMV - SCPLEDGE, 0)) / DEPUNINS</code></td>
+                <td>Ratio (x)</td>
+                <td>Unencumbered liquid assets (cash + unpledged market-value securities) divided by estimated uninsured deposits.</td>
+              </tr>
+              <tr>
+                <td><code>dep_cost</code></td>
+                <td><code>400 * EDEPDOMQ / avg_2q(DEPDOM)</code></td>
+                <td>% Annualized</td>
+                <td>Quarterly domestic deposit interest expense annualized and scaled by average consecutive-quarter domestic deposits.</td>
+              </tr>
+              <tr>
+                <td><code>cre_tot_pct</code></td>
+                <td><code>100 * (LNRECONS + LNREMULT + LNRENRES) / ASSET</code></td>
+                <td>%</td>
+                <td>Total commercial real estate loans (construction/land dev + multifamily + nonfarm nonresidential) over total assets.</td>
+              </tr>
+              <tr>
+                <td><code>dur</code></td>
+                <td>Calibrated from 2021Q4–2023Q1 MTM shift</td>
+                <td>Years</td>
+                <td>Empirical effective securities duration used in the counterfactual rate-shock simulator (median <span data-result="stress_test.median_duration_yrs" data-format="dec2">{{RESULT}}</span> yrs).</td>
+              </tr>
+              <tr>
+                <td><code>ew_pct</code></td>
+                <td><code>HistGradientBoosting</code> rank</td>
+                <td>Percentile (0–100)</td>
+                <td>Cross-sectional percentile rank of 4-quarter failure score trained on historical resolved quarters.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>US Bank Fragility Lab</strong> • Independent personal project by Jamie Li, built with AI assistance using public data.</div>
+      <div><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/us-bank-fragility-lab/code" target="_blank" rel="noopener noreferrer">View Pipeline Code on GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>
