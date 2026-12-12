@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Workbench | Landscape &amp; Night-Sky Lab</title>
+  <style>
+    :root {
+      --bg: #ffffff; --bg-soft: #f6f8fa; --ink: #1a2330; --ink-2: #4a5868; --muted: #6c7886;
+      --rule: #e2e8f0; --accent: #2f5d8a; --good: #257a54; --warn: #b4541f; --danger: #b3261e;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0f151e; --bg-soft: #161f2c; --ink: #e8eef5; --ink-2: #b0bdcc; --muted: #7f8fa2;
+      --rule: #283444; --accent: #68a0d8; --good: #45b884; --warn: #e0854b; --danger: #ea6a63;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 var(--sans); background: var(--bg-soft); color: var(--ink); }
+    header { background: var(--bg); border-bottom: 1px solid var(--rule); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 16px; }
+    .tabs { display: flex; gap: 8px; }
+    .tabs button { padding: 7px 14px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { padding: 16px 20px; max-width: 1360px; margin: 0 auto; }
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .panel { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    input, select, button { font: inherit; }
+    input[type="text"], input[type="number"], select { padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+    .btn { padding: 7px 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 7px; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .thumb-list { max-height: 540px; overflow-y: auto; display: grid; gap: 8px; }
+    .asset-card { display: flex; gap: 10px; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; align-items: center; }
+    .asset-card.selected { border-color: var(--accent); background: rgba(47,93,138,0.08); }
+    .asset-card img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; background: #111; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 99px; background: var(--bg-soft); border: 1px solid var(--rule); }
+    .viewer-box { position: relative; overflow: hidden; background: #0c1016; border-radius: 10px; min-height: 440px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+    .viewer-box img { max-width: 100%; max-height: 580px; transition: transform 0.15s ease; }
+    .viewer-box.zoom100 { overflow: auto; cursor: zoom-out; display: block; }
+    .viewer-box.zoom100 img { max-width: none; max-height: none; }
+    .ba-wrap { position: relative; width: 100%; max-height: 520px; overflow: hidden; background: #0c1016; border-radius: 10px; user-select: none; }
+    .ba-wrap img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+    .ba-after { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; box-shadow: 0 0 6px #000; pointer-events: none; }
+    .progress-track { height: 10px; border-radius: 99px; background: var(--rule); overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
+    .log-box { font: 12px/1.4 var(--mono); background: #0e131b; color: #dbe6f2; padding: 10px; border-radius: 8px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Landscape &amp; Night-Sky Lab — Local Workbench</div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="nav-tab" data-view="review" aria-selected="true">Library &amp; Culling</button>
+      <button type="button" class="nav-tab" data-view="merge" aria-selected="false">Merge Workbench</button>
+      <button type="button" class="nav-tab" data-view="jobs" aria-selected="false">Jobs &amp; Doctor</button>
+    </div>
+    <button type="button" class="btn" id="btn-theme">Toggle Dark</button>
+  </header>
+
+  <main>
+    <!-- REVIEW VIEW -->
+    <section id="view-review">
+      <div class="panel row">
+        <input type="text" id="ingest-dir" placeholder="/path/to/photos" style="min-width:240px">
+        <button type="button" class="btn btn-primary" id="btn-ingest">Ingest Folder</button>
+        <input type="text" id="search-q" placeholder="Semantic search (EN / 中文)...">
+        <button type="button" class="btn" id="btn-search">Search</button>
+        <select id="filter-seq"><option value="">All sequence types</option><option value="exposure_bracket">Exposure Bracket</option><option value="focus_stack">Focus Stack</option><option value="panorama">Panorama</option><option value="astro">Astro</option><option value="timelapse">Time-Lapse</option><option value="burst">Burst</option></select>
+        <input type="text" id="filter-reason" placeholder="Filter reason code...">
+        <button type="button" class="btn" id="btn-group-toggle">Group View (G)</button>
+        <button type="button" class="btn" id="btn-xmp-dry">XMP Dry-Run</button>
+        <button type="button" class="btn" id="btn-export-csv">Export CSV</button>
+      </div>
+
+      <div class="layout">
+        <div class="panel">
+          <div id="asset-count" style="font-weight:600;margin-bottom:8px">0 assets</div>
+          <div id="dust-alert" style="font-size:12px;color:var(--warn);margin-bottom:8px"></div>
+          <div class="thumb-list" id="thumb-list"></div>
+        </div>
+        <div class="panel">
+          <div class="row" style="justify-content:space-between">
+            <div id="detail-title" style="font-weight:700">Select an image (1–5 rate, P pick, X reject, U unflag, Space 100% zoom)</div>
+            <div class="row" style="margin:0">
+              <button type="button" class="btn" onclick="setCull({flag:'pick'})">Pick (P)</button>
+              <button type="button" class="btn" onclick="setCull({flag:'reject'})">Reject (X)</button>
+              <button type="button" class="btn" onclick="setCull({flag:'none'})">Unflag (U)</button>
+              <button type="button" class="btn btn-primary" id="btn-send-merge">Send Sequence to Merge</button>
+            </div>
+          </div>
+          <div class="viewer-box" id="viewer-box"><img id="viewer-img" alt="Preview"></div>
+          <div id="detail-meta" style="margin-top:10px;font-size:13px;color:var(--ink-2)"></div>
+          <div id="group-box" hidden style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MERGE WORKBENCH -->
+    <section id="view-merge" hidden>
+      <div class="layout">
+        <div class="panel">
+          <h3 style="margin-top:0">Merge Parameters</h3>
+          <div class="row"><label style="width:100%">Engine<select id="m-engine" style="width:100%;margin-top:4px">
+            <option value="focus_stack">Focus Stacking (Pyramid / Depth Map)</option>
+            <option value="hdr">Exposure Merge / HDR / Fusion</option>
+            <option value="panorama">Panorama Stitcher</option>
+            <option value="astro">Night-Sky Astro Stack</option>
+            <option value="star_trails">Star Trails (Lighten / Comet)</option>
+            <option value="timelapse">Time-Lapse Deflicker + Render</option>
+          </select></label></div>
+          <div class="row"><label style="width:100%">Input Paths (one per line)<textarea id="m-inputs" rows="5" style="width:100%;margin-top:4px;font:12px var(--mono)"></textarea></label></div>
+          <div class="row"><label style="width:100%">Output Path (.tif / .exr / dir for timelapse)<input type="text" id="m-output" value="merge_output.tif" style="width:100%;margin-top:4px"></label></div>
+          <div class="row">
+            <label style="flex:1">Mode<select id="m-mode" style="width:100%;margin-top:4px"><option value="pyramid">pyramid / hdr / spherical</option><option value="depth_map">depth_map / fusion / cylindrical</option><option value="comet">comet / perspective</option></select></label>
+            <label style="flex:1">Color Space<select id="m-cs" style="width:100%;margin-top:4px"><option>sRGB</option><option>AdobeRGB</option><option>ProPhotoRGB</option></select></label>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="m-float"> Save 32-bit float TIFF</label>
+            <label><input type="checkbox" id="m-exr"> Save OpenEXR</label>
+          </div>
+          <div id="retouch-controls" style="margin-bottom:10px;font-size:12px;color:var(--ink-2)">
+            <strong>Focus Stack Retouch:</strong> Click Before/After preview to paint source frame <input type="number" id="retouch-idx" value="0" min="0" style="width:52px"> (radius <input type="number" id="retouch-rad" value="48" style="width:60px"> px). <button type="button" class="btn" id="btn-clear-retouch" style="padding:2px 8px">Clear</button>
+            <div id="retouch-list">0 retouch regions</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btn-run-merge" style="flex:1">Run Merge</button>
+            <button type="button" class="btn btn-danger" id="btn-cancel-merge">Cancel</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="m-prog-bar"></div></div>
+          <div id="m-prog-text" style="font-size:12px;color:var(--ink-2);margin-bottom:8px">Idle</div>
+          <div class="log-box" id="m-log">Ready.</div>
+        </div>
+
+        <div class="panel">
+          <div class="row" style="justify-content:space-between">
+            <strong>Before / After Comparison</strong>
+            <label style="font-size:12px">Split <input type="range" id="ba-slider" min="0" max="100" value="50"></label>
+          </div>
+          <div class="ba-wrap" id="ba-wrap">
+            <img id="ba-before-img" alt="Before">
+            <div class="ba-after" id="ba-after-box"><img id="ba-after-img" alt="After"></div>
+            <div class="ba-divider" id="ba-divider"></div>
+          </div>
+          <div id="m-metrics" style="margin-top:10px;font-size:13px;color:var(--ink-2)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS & DOCTOR -->
+    <section id="view-jobs" hidden>
+      <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="panel"><h3 style="margin-top:0">Environment Doctor</h3><pre id="doctor-pre" style="white-space:pre-wrap;font-size:12px"></pre></div>
+        <div class="panel"><h3 style="margin-top:0">Recent Jobs</h3><div id="jobs-list"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let assets = [];
+    let selectedIdx = -1;
+    let groupView = false;
+    let zoom100 = false;
+    let activeJobId = null;
+    let retouchRegions = [];
+
+    async function api(url, opts) {
+      const r = await fetch(url, opts);
+      if (!r.ok) throw new Error(await r.text());
+      return r.json();
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === name)));
+      ["review", "merge", "jobs"].forEach(v => $("view-" + v).hidden = v !== name);
+      if (name === "jobs") loadDoctorAndJobs();
+    }
+    document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchView(b.dataset.view));
+    $("btn-theme").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+    };
+
+    async function loadCatalog() {
+      const seq = $("filter-seq").value;
+      const reason = $("filter-reason").value;
+      const data = await api(`/api/catalog?seq_type=${encodeURIComponent(seq)}&reason=${encodeURIComponent(reason)}`);
+      assets = data.assets || [];
+      $("asset-count").textContent = `${assets.length} assets · ${(data.sequences || []).length} sequences`;
+      const dust = data.dust_spots || [];
+      $("dust-alert").textContent = dust.length ? `Sensor dust alert: ${dust.length} persistent spot(s) across frames` : "";
+      renderList();
+      if (assets.length && selectedIdx < 0) selectAsset(0);
+    }
+
+    function renderList() {
+      $("thumb-list").innerHTML = assets.map((a, i) => `
+        <div class="asset-card ${i === selectedIdx ? "selected" : ""}" onclick="selectAsset(${i})">
+          <img src="/api/preview/${a.asset_id}" alt="">
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.file_name}</div>
+            <div style="font-size:11px;color:var(--muted)">★${a.rating} · ${a.flag} · ${a.sequence_type || "single"}</div>
+            <div style="font-size:11px;color:var(--ink-2)">${(a.reason_codes || []).slice(0, 2).join(", ")}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    window.selectAsset = function(idx) {
+      if (idx < 0 || idx >= assets.length) return;
+      selectedIdx = idx;
+      renderList();
+      const a = assets[idx];
+      $("detail-title").textContent = `${a.file_name} (${a.model || "Camera"}, ${a.focal_length_mm || "?"}mm, f/${a.aperture_f || "?"})`;
+      $("viewer-img").src = zoom100 ? `/api/full/${a.asset_id}` : `/api/preview/${a.asset_id}`;
+      $("detail-meta").innerHTML = `
+        <span class="pill">Peak Sharpness: ${a.sharpness_peak_tile ?? "–"}</span>
+        <span class="pill">Shallow DoF Ratio: ${a.shallow_dof_ratio ?? "–"}</span>
+        <span class="pill">Shake: ${a.shake_score ?? "–"}</span>
+        <span class="pill">Clip Hi: ${a.raw_clip_hi_pct ?? "–"}% (${a.clipping_source || ""})</span>
+        <span class="pill">Horizon: ${a.horizon_deg != null ? a.horizon_deg + "° (conf " + a.horizon_conf + ")" : "n/a"}</span>
+        <div style="margin-top:6px">Reasons: ${(a.reason_codes || []).join(" · ") || "none"}</div>`;
+    };
+
+    $("viewer-box").onclick = () => {
+      if (selectedIdx < 0) return;
+      zoom100 = !zoom100;
+      $("viewer-box").classList.toggle("zoom100", zoom100);
+      $("viewer-img").src = zoom100 ? `/api/full/${assets[selectedIdx].asset_id}` : `/api/preview/${assets[selectedIdx].asset_id}`;
+    };
+
+    window.setCull = async function(patch) {
+      if (selectedIdx < 0) return;
+      const a = assets[selectedIdx];
+      await api("/api/catalog/cull", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ asset_id: a.asset_id, ...patch }) });
+      Object.assign(a, patch);
+      renderList();
+      selectAsset(selectedIdx);
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key >= "0" && e.key <= "5") setCull({ rating: Number(e.key) });
+      else if (e.key.toLowerCase() === "p") setCull({ flag: "pick" });
+      else if (e.key.toLowerCase() === "x") setCull({ flag: "reject" });
+      else if (e.key.toLowerCase() === "u") setCull({ flag: "none" });
+      else if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") selectAsset(Math.min(assets.length - 1, selectedIdx + 1));
+      else if (e.key === "ArrowLeft" || e.key.toLowerCase() === "k") selectAsset(Math.max(0, selectedIdx - 1));
+      else if (e.key === " ") { e.preventDefault(); $("viewer-box").click(); }
+      else if (e.key.toLowerCase() === "g") { groupView = !groupView; $("group-box").hidden = !groupView; }
+    });
+
+    $("filter-seq").onchange = loadCatalog;
+    $("filter-reason").oninput = loadCatalog;
+    $("btn-group-toggle").onclick = async () => {
+      groupView = !groupView;
+      $("group-box").hidden = !groupView;
+      if (groupView) {
+        const data = await api("/api/catalog");
+        $("group-box").innerHTML = "<h4>Detected Sequences</h4>" + (data.sequences || []).map(s => `
+          <div style="border-top:1px solid var(--rule);padding:6px 0">
+            <strong>${s.sequence_id}</strong> · ${s.sequence_type} (conf ${s.confidence}) — ${s.reason}
+          </div>`).join("");
+      }
+    };
+
+    $("btn-ingest").onclick = async () => {
+      const folder = $("ingest-dir").value.trim();
+      if (!folder) return;
+      const res = await api("/api/catalog/ingest", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ folder }) });
+      alert(`Ingested ${res.ingested} files into ${res.sequence_count} sequences.`);
+      loadCatalog();
+    };
+
+    $("btn-search").onclick = async () => {
+      const q = $("search-q").value.trim();
+      if (!q) return loadCatalog();
+      const res = await api(`/api/catalog/search?q=${encodeURIComponent(q)}`);
+      const ids = new Set((res.results || []).map(r => r.asset_id));
+      assets = assets.filter(a => ids.has(a.asset_id));
+      renderList();
+      if (assets.length) selectAsset(0);
+    };
+
+    $("btn-xmp-dry").onclick = async () => {
+      const res = await api("/api/catalog/xmp", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ dry_run: true }) });
+      alert(`XMP dry-run prepared ${res.count} sidecar merges (no files modified).`);
+    };
+
+    $("btn-export-csv").onclick = async () => {
+      const res = await api("/api/catalog/csv", { method: "POST", headers: {"Content-Type":"application/json"}, body: "{}" });
+      alert(`CSV exported to: ${res.csv_path}`);
+    };
+
+    $("btn-send-merge").onclick = () => {
+      if (selectedIdx < 0) return;
+      const a = assets[selectedIdx];
+      const seqId = a.sequence_id;
+      const peers = seqId ? assets.filter(x => x.sequence_id === seqId) : [a];
+      $("m-inputs").value = peers.map(p => p.path).join("\n");
+      const mapEng = { focus_stack: "focus_stack", exposure_bracket: "hdr", panorama: "panorama", astro: "astro", timelapse: "timelapse" };
+      if (mapEng[a.sequence_type]) $("m-engine").value = mapEng[a.sequence_type];
+      $("ba-before-img").src = `/api/preview/${peers[0].asset_id}`;
+      switchView("merge");
+    };
+
+    $("ba-slider").oninput = (e) => {
+      const pct = e.target.value;
+      $("ba-after-box").style.clipPath = `inset(0 0 0 ${pct}%)`;
+      $("ba-divider").style.left = pct + "%";
+    };
+
+    $("ba-wrap").onclick = (e) => {
+      if ($("m-engine").value !== "focus_stack") return;
+      const rect = $("ba-wrap").getBoundingClientRect();
+      const img = $("ba-after-img");
+      const nw = img.naturalWidth || 1000, nh = img.naturalHeight || 1000;
+      const rx = (e.clientX - rect.left) / rect.width * nw;
+      const ry = (e.clientY - rect.top) / rect.height * nh;
+      retouchRegions.push({ x: Math.round(rx), y: Math.round(ry), radius: Number($("retouch-rad").value || 48), frame_index: Number($("retouch-idx").value || 0) });
+      $("retouch-list").textContent = `${retouchRegions.length} retouch region(s) queued`;
+    };
+    $("btn-clear-retouch").onclick = () => { retouchRegions = []; $("retouch-list").textContent = "0 retouch regions"; };
+
+    $("btn-run-merge").onclick = async () => {
+      const inputs = $("m-inputs").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      if (!inputs.length) return alert("Enter at least 2 input paths");
+      const payload = {
+        engine: $("m-engine").value,
+        inputs,
+        output_path: $("m-output").value.trim(),
+        mode: $("m-mode").value,
+        color_space: $("m-cs").value,
+        save_float_tiff: $("m-float").checked,
+        save_exr: $("m-exr").checked,
+        retouch_regions: retouchRegions
+      };
+      const job = await api("/api/merge/run", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+      activeJobId = job.job_id;
+      pollJob();
+    };
+
+    $("btn-cancel-merge").onclick = async () => {
+      if (!activeJobId) return;
+      await api(`/api/jobs/${activeJobId}/cancel`, { method: "POST" });
+    };
+
+    async function pollJob() {
+      if (!activeJobId) return;
+      const j = await api(`/api/jobs/${activeJobId}`);
+      $("m-prog-bar").style.width = `${j.progress}%`;
+      $("m-prog-text").textContent = `${j.status.toUpperCase()} — ${j.message} (${j.progress.toFixed(0)}%)`;
+      $("m-log").textContent = (j.logs || []).join("\n");
+      if (j.status === "completed" && j.result) {
+        const outP = j.result.output_path || j.result.first_frame;
+        if (outP) $("ba-after-img").src = `/api/output_preview?path=${encodeURIComponent(outP)}&t=${Date.now()}`;
+        $("m-metrics").textContent = JSON.stringify(j.result.metrics || {}, null, 2);
+        return;
+      }
+      if (j.status === "running" || j.status === "pending") setTimeout(pollJob, 400);
+    }
+
+    async function loadDoctorAndJobs() {
+      const doc = await api("/api/doctor");
+      $("doctor-pre").textContent = doc.formatted;
+      const jobs = await api("/api/jobs");
+      $("jobs-list").innerHTML = (jobs.jobs || []).map(j => `
+        <div style="border-bottom:1px solid var(--rule);padding:8px 0">
+          <strong>${j.kind}</strong> (${j.job_id}) · <span>${j.status}</span> · ${j.progress.toFixed(0)}%
+          <div style="font-size:12px;color:var(--muted)">${j.message}</div>
+        </div>`).join("");
+    }
+
+    loadCatalog().catch(() => {});
+  </script>
+</body>
+</html>

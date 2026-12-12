@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install &amp; Hardware Setup | Landscape &amp; Night-Sky Lab</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="../planner/index.html">Field Planner</a>
+        <a href="./index.html" aria-current="page">Docs</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:var(--space-6)">
+    <p><a href="./index.html">← Back to Docs</a></p>
+    <h1>Install &amp; Setup Guide (macOS &amp; Windows)</h1>
+    <p style="color:var(--ink-2)">Every core scientific dependency installs via binary wheels (no C++ compiler required). Heavy ML dependencies (<code>torch</code>, <code>open_clip</code>, <code>faster-whisper</code>) are clean optional extras.</p>
+
+    <div class="grid-2" style="margin-top:var(--space-4)">
+      <section class="card">
+        <h2>macOS (Apple Silicon)</h2>
+        <p style="font-size:var(--text-sm);color:var(--ink-2)">Uses VideoToolbox hardware encoding when <code>ffmpeg</code> is installed, built-in <code>sips</code> for HEIF, and optional Apple MPS for PyTorch CLIP.</p>
+        <pre>brew install ffmpeg exiftool
+python3 -m venv ~/.venvs/lsl
+source ~/.venvs/lsl/bin/activate
+cd code
+pip install -e .
+# Optional ML &amp; transcription:
+pip install -e ".[ml,video]"
+lsl doctor</pre>
+      </section>
+
+      <section class="card">
+        <h2>Windows (RTX 4070 Ti + Ryzen)</h2>
+        <p style="font-size:var(--text-sm);color:var(--ink-2)">Uses NVIDIA NVENC for H.264/HEVC proxies and CUDA (<code>float16</code>) for <code>faster-whisper</code> and multilingual CLIP.</p>
+        <pre>winget install Gyan.FFmpeg
+winget install OliverBetz.ExifTool
+py -m venv %USERPROFILE%\.venvs\lsl
+%USERPROFILE%\.venvs\lsl\Scripts\activate
+cd code
+pip install -e .
+# Install CUDA PyTorch first per pytorch.org, then:
+pip install -e ".[ml,video,heif]"
+lsl doctor</pre>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2>Sony a7R VI (<code>ILCE-7RM6</code>) Decoding Policy</h2>
+      <p>Checked empirically against <code>rawpy 0.28.0</code> / <code>LibRaw 0.22.2</code>: LibRaw currently lists Sony ILCE-7RM bodies through <code>ILCE-7RM5</code> and does not yet include <code>ILCE-7RM6</code>.</p>
+      <ul>
+        <li><strong>Metadata &amp; Previews:</strong> Our Python TIFF/IFD/EXIF reader still parses camera make/model, exposure, focal length, lens, and embedded JPEG previews directly from <code>.ARW</code> files for catalog review and sequence grouping.</li>
+        <li><strong>Linear Merge Engine Inputs:</strong> Convert <code>ILCE-7RM6</code> <code>.ARW</code> files to <strong>Lossless DNG</strong> using Adobe DNG Converter (free, preserves full 14-bit/16-bit Bayer data) or export <strong>16-bit linear TIFF</strong>. If an unsupported <code>.ARW</code> is passed to Merge Engine, <code>lsl</code> raises an explicit <code>UnsupportedRawError</code> explaining the exact conversion step—never silently failing or falling back to wrong colors.</li>
+      </ul>
+    </section>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2><code>lsl doctor</code> Diagnostic Checklist</h2>
+      <p>Run <code>lsl doctor</code> (or <code>lsl doctor --json</code>) to verify Python, NumPy, SciPy, OpenCV, tifffile, imagecodecs (OpenEXR), rawpy/LibRaw version, <code>ffmpeg</code> hardware encoders, <code>exiftool</code>, SSL CA certificates (<code>certifi</code>), optional GPU backends, and free scratch disk space.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/landscape-sky-lab/code">Code on GitHub</a></div></footer>
+  <script>
+    (function(){
+      const KEY = "lsl_theme";
+      function apply(t){
+        document.documentElement.setAttribute("data-theme", t);
+        try{ localStorage.setItem(KEY, t); }catch(e){}
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+      }
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.onclick = () => apply(b.dataset.themeBtn));
+      try{ const s = localStorage.getItem(KEY); if(s) apply(s); }catch(e){}
+    })();
+  </script>
+</body>
+</html>

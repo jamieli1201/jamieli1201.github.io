@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation | Landscape &amp; Night-Sky Lab</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="../planner/index.html">Field Planner</a>
+        <a href="./index.html" aria-current="page">Docs</a>
+        <a href="https://jamieli1201.github.io/video-field-kit/" rel="noopener">Video Field Kit ↗</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:var(--space-6)">
+    <h1>Documentation &amp; Verification</h1>
+    <p style="color:var(--ink-2);max-width:52em">Every module, mathematical formula, external API limit, install command, and measured benchmark in one place.</p>
+
+    <div class="grid-2" style="margin-top:var(--space-5)">
+      <article class="card">
+        <h2><a href="./install.html">1. Install &amp; Setup Guide</a></h2>
+        <p style="color:var(--ink-2)">macOS (Apple Silicon / VideoToolbox) and Windows (Ryzen + NVIDIA RTX CUDA / NVENC) installation, <code>lsl doctor</code>, and handling <code>ILCE-7RM6</code> ARW via Adobe DNG Converter.</p>
+      </article>
+      <article class="card">
+        <h2><a href="./workflows.html">2. End-to-End Workflows</a></h2>
+        <p style="color:var(--ink-2)">Card-to-Timeline documentary pipeline (offload → catalog → selects FCPXML → Resolve) and High-Altitude Tibet Night-Sky workflow.</p>
+      </article>
+      <article class="card">
+        <h2><a href="./formulas.html">3. Formulas &amp; Sources</a></h2>
+        <p style="color:var(--ink-2)">Exact equations behind the astronomy ephemeris, 4500 m refraction &amp; horizon dip, terrain mask, image QA, merge math, and FCPXML rational time.</p>
+      </article>
+      <article class="card">
+        <h2><a href="./benchmarks.html">4. Benchmarks, Comparisons &amp; Status</a></h2>
+        <p style="color:var(--ink-2)">Measured synthetic ground-truth PSNR/SSIM/RMS, 67 MP memmap stress timings, OpenCV Stitcher &amp; Mertens comparisons, and Astropy 400-point validation.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/landscape-sky-lab/code">Source code on GitHub</a> ·
+      <a href="https://jamieli1201.github.io/video-field-kit/">Video Field Kit</a> ·
+      <a href="https://github.com/jamieli1201/photo-exif-stats">EXIF Lens Stats</a>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      const KEY = "lsl_theme";
+      function apply(t){
+        document.documentElement.setAttribute("data-theme", t);
+        try{ localStorage.setItem(KEY, t); }catch(e){}
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+      }
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.onclick = () => apply(b.dataset.themeBtn));
+      try{ const s = localStorage.getItem(KEY); if(s) apply(s); }catch(e){}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landscape &amp; Night-Sky Lab | Jamie Li</title>
+  <meta name="description" content="Local-first computational photography workbench, travel-footage engine for DaVinci Resolve, and offline high-altitude field planner.">
+  <link rel="stylesheet" href="./styles/theme.css">
+  <style>
+    .hero { padding: var(--space-6) 0 var(--space-5); }
+    .hero p.lead { font-size: var(--text-lg); color: var(--ink-2); max-width: 48em; margin: 0 0 var(--space-4); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-4); }
+    .problem-line { font-size: var(--text-sm); color: var(--ink-2); border-left: 3px solid var(--accent); padding-left: 10px; margin: 8px 0 12px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .ba-card h3 { margin-bottom: 6px; }
+    .ba-box { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--rule); background: #0c1016; }
+    .ba-box img { display: block; width: 100%; height: auto; }
+    .ba-overlay { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+    .ba-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,0.8); pointer-events: none; }
+    .ba-ctrl { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; font-size: var(--text-xs); color: var(--ink-2); }
+    .ba-ctrl input { flex: 1; accent-color: var(--accent); }
+    @media (max-width: 860px) { .demo-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html" aria-current="page">Hub</a>
+        <a href="./planner/index.html">Field Planner PWA</a>
+        <a href="./docs/index.html">Docs &amp; Formulas</a>
+        <a href="https://jamieli1201.github.io/video-field-kit/" rel="noopener">Video Field Kit ↗</a>
+        <a href="https://github.com/jamieli1201/photo-exif-stats" rel="noopener">EXIF Stats ↗</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Landscape &amp; Night-Sky Lab</h1>
+      <p class="lead">A local-first computational photography lab replacing paid stacking, pano, HDR, deflicker, and offload tools—paired with a DaVinci Resolve travel-footage engine and an offline 4,500 m+ field planner built for a Sony a7R VI workflow across macOS and Windows.</p>
+      <div class="pill-row">
+        <span class="chip">Python CLI + Local Web Workbench</span>
+        <span class="chip">ARW / DNG / 16-bit TIFF / 32-bit EXR</span>
+        <span class="chip">macOS Apple Silicon &amp; Windows CUDA/NVENC</span>
+        <span class="chip">Zero Telemetry · Offline Ready</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-primary" href="./planner/index.html">Open Field Planner PWA</a>
+        <a class="btn" href="./docs/install.html">Install Guide (Mac &amp; PC)</a>
+        <a class="btn" href="./docs/benchmarks.html">Full Benchmarks &amp; Astropy Validation</a>
+      </div>
+      <p style="margin-top:var(--space-4);font-size:var(--text-sm);color:var(--ink-2)">
+        <strong>A personal project by Jamie Li, built with AI assistance. It runs locally and never uploads your photos or footage.</strong>
+        <br>Complements (never rebuilds) Jamie's <a href="https://jamieli1201.github.io/video-field-kit/" rel="noopener">Video Field Kit</a> and <a href="https://github.com/jamieli1201/photo-exif-stats" rel="noopener">EXIF Lens-Usage Stats</a>.
+      </p>
+    </section>
+
+    <!-- FOUR MODULES + CONCRETE PROBLEM SOLVED -->
+    <section style="margin-bottom:var(--space-6)">
+      <h2>Four Modules, One Concrete Problem Solved Each</h2>
+      <div class="grid-2" style="margin-top:var(--space-3)">
+        <article class="card">
+          <h3>1. Ingest &amp; Library (<code>lsl.ingest</code>)</h3>
+          <p class="problem-line"><strong>Problem solved:</strong> Replaces ShotPut + manual culling by verifying dual-drive card backups with SHA-256, isolating sensor dust, and grouping brackets/stacks before editing.</p>
+          <ul style="font-size:var(--text-sm);color:var(--ink-2);padding-left:18px;margin:0">
+            <li>Resumable 1-to-2 drive offload with SHA-256 manifest re-verification</li>
+            <li>SQLite catalog: shallow-DoF-aware tiled sharpness, shake anisotropy, RAW Bayer clipping, Immerkaer noise, Hough horizon tilt, persistent sensor-dust detection</li>
+            <li>Sequence grouping (AEB, focus stack, pano, astro, time-lapse, burst) + reason codes</li>
+            <li>Keyboard Review UI + non-clobbering XMP sidecar merge (dry-run &amp; backup first) + bilingual EN/ZH semantic search</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>2. Merge Engine (<code>lsl.merge</code>)</h3>
+          <p class="problem-line"><strong>Problem solved:</strong> Replaces Helicon, Starry Landscape Stacker, PTGui, and LRTimelapse with linear scene-referred 16-bit ICC TIFF &amp; 32-bit EXR merges backed by memmap tiling.</p>
+          <ul style="font-size:var(--text-sm);color:var(--ink-2);padding-left:18px;margin:0">
+            <li><strong>Focus Stack:</strong> breathing-scale ECC alignment, pyramid &amp; depth-map fusion, halo clamp, wind motion lock, retouch brush</li>
+            <li><strong>Exposure / HDR:</strong> gradient-ECC align, deghosting, Mertens fusion, bilateral local-contrast tone map</li>
+            <li><strong>Panorama:</strong> SIFT + global rotation BA, featureless sky EXIF fallback, vignette/gain comp, DP seams, inscribed crop</li>
+            <li><strong>Night Sky &amp; Time-Lapse:</strong> poly2 star registration, trail mask, foreground/sky mask, skyglow removal, comet star trails, holy-grail deflicker + Resolve sequence</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>3. Travel Footage Engine (<code>lsl.footage</code>)</h3>
+          <p class="problem-line"><strong>Problem solved:</strong> Turns hours of unorganized Sony travel clips into an audited, transcribed, speech-aligned FCPXML selects timeline for DaVinci Resolve without copying media.</p>
+          <ul style="font-size:var(--text-sm);color:var(--ink-2);padding-left:18px;margin:0">
+            <li><code>ffprobe</code> + Sony <code>*M01.XML</code> sidecar metadata, scene keyframes &amp; filmstrip sheets, VideoToolbox/NVENC proxies</li>
+            <li>Shake vs pan stability, blur, S-Log3 clipping &amp; black/accidental clip detection</li>
+            <li>Local <code>faster-whisper</code> (CUDA/CPU) EN/ZH word-timestamp transcription + SRT/VTT</li>
+            <li>Exact rational-time FCPXML (<code>1001/24000s</code>, <code>1001/30000s</code>) + EDL &amp; OTIO JSON fallbacks</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>4. Field Planner PWA (<code>planner/</code>)</h3>
+          <p class="problem-line"><strong>Problem solved:</strong> Lets you time golden hour, Milky Way windows, terrain shadows, and tripod weather in Tibet at 4,500–5,200 m with zero cell signal.</p>
+          <ul style="font-size:var(--text-sm);color:var(--ink-2);padding-left:18px;margin:0">
+            <li>Offline plain-JS ephemeris: Sun/Moon/twilights, Milky Way core, Polaris clock, polar day/night handling</li>
+            <li>Altitude pressure refraction &amp; geometric horizon dip + 360° cached Copernicus DEM terrain mask</li>
+            <li>Explainable layered-cloud + AOD/dust weather scoring with editable weights</li>
+            <li>GPX/ICS import-export, printable sheet, 44px touch UI, true Red Night theme</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SYNTHETIC BEFORE / AFTER DEMOS -->
+    <section style="margin-bottom:var(--space-6)">
+      <h2>Interactive Before / After Demos (Procedurally Generated Synthetic Scenes)</h2>
+      <p style="color:var(--ink-2);font-size:var(--text-sm)">Every demo below is rendered directly by <code>lsl.merge</code> from deterministic synthetic ground-truth datasets—never real photographs passed off as synthetic or vice versa.</p>
+      <div class="demo-grid">
+        <div class="card ba-card">
+          <h3>Focus Stack (Pyramid Fusion, 7 Synthetic Frames)</h3>
+          <p style="font-size:var(--text-xs);color:var(--muted);margin:0 0 8px">Before: single frame #0 (PSNR 40.22 dB) · After: pyramid stack with 1.2% breathing aligned (<strong>PSNR 46.34 dB, SSIM 0.9871</strong>)</p>
+          <div class="ba-box">
+            <img src="./assets/demo_focus_before.png" alt="Synthetic focus stack single out-of-focus frame">
+            <div class="ba-overlay" id="ov-focus"><img src="./assets/demo_focus_after.png" alt="Synthetic focus stack all-in-focus result"></div>
+            <div class="ba-line" id="ln-focus"></div>
+          </div>
+          <div class="ba-ctrl"><span>Single Frame</span><input type="range" min="0" max="100" value="50" data-ba="focus"><span>Focus Stack</span></div>
+        </div>
+
+        <div class="card ba-card">
+          <h3>HDR Merge &amp; Deghosting (±4 EV Synthetic Bracket)</h3>
+          <p style="font-size:var(--text-xs);color:var(--muted);margin:0 0 8px">Before: middle 0 EV frame · After: linear HDR + bilateral tone map with 4.89% moving-cloud ghost rejected</p>
+          <div class="ba-box">
+            <img src="./assets/demo_hdr_before.png" alt="Synthetic 0 EV HDR input frame">
+            <div class="ba-overlay" id="ov-hdr"><img src="./assets/demo_hdr_after.png" alt="Synthetic deghosted HDR tone-mapped output"></div>
+            <div class="ba-line" id="ln-hdr"></div>
+          </div>
+          <div class="ba-ctrl"><span>0 EV Frame</span><input type="range" min="0" max="100" value="50" data-ba="hdr"><span>HDR Output</span></div>
+        </div>
+
+        <div class="card ba-card">
+          <h3>Night-Sky Stack (12 Synthetic Frames + Trail + Skyglow)</h3>
+          <p style="font-size:var(--text-xs);color:var(--muted);margin:0 0 8px">Before: single noisy frame w/ satellite streak · After: <strong>0.35 px RMS</strong> star align, <strong>3.65× SNR</strong>, trail removed, static ridge preserved (3× gamma gain for display)</p>
+          <div class="ba-box">
+            <img src="./assets/demo_astro_before.png" alt="Synthetic single night-sky frame with satellite streak">
+            <div class="ba-overlay" id="ov-astro"><img src="./assets/demo_astro_after.png" alt="Synthetic stacked night-sky output with trail removed"></div>
+            <div class="ba-line" id="ln-astro"></div>
+          </div>
+          <div class="ba-ctrl"><span>Single + Streak</span><input type="range" min="0" max="100" value="50" data-ba="astro"><span>Stacked + Clean</span></div>
+        </div>
+
+        <div class="card ba-card">
+          <h3>Spherical Panorama (4 Frames + Vignette/Exposure Comp)</h3>
+          <p style="font-size:var(--text-xs);color:var(--muted);margin:0 0 8px">Before: 4 unaligned overlapping inputs · After: <strong>0.223 px</strong> BA reprojection RMS, DP seams, multi-band blend &amp; inscribed auto-crop</p>
+          <div class="ba-box">
+            <img src="./assets/demo_pano_before.png" alt="Synthetic unaligned panorama input frames">
+            <div class="ba-overlay" id="ov-pano"><img src="./assets/demo_pano_after.png" alt="Synthetic stitched panorama output"></div>
+            <div class="ba-line" id="ln-pano"></div>
+          </div>
+          <div class="ba-ctrl"><span>4 Input Frames</span><input type="range" min="0" max="100" value="50" data-ba="pano"><span>Stitched Crop</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEADLINE BENCHMARKS + HONEST STATUS -->
+    <section class="grid-2" style="margin-bottom:var(--space-6)">
+      <div class="card">
+        <h2>Headline Benchmarks</h2>
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Measured Result</th></tr></thead>
+          <tbody>
+            <tr><td>Focus Stack (Pyramid vs GT)</td><td>PSNR <strong>46.34 dB</strong>, SSIM <strong>0.9871</strong> (0.77 s)</td></tr>
+            <tr><td>Astro Star Reg &amp; SNR (12 frames)</td><td>RMS <strong>0.3488 px</strong>, SNR <strong>3.654×</strong> (vs √12 = 3.464×)</td></tr>
+            <tr><td>Panorama BA Reprojection</td><td>RMS <strong>0.223 px</strong>; pure-sky fallback kept full width</td></tr>
+            <tr><td>Time-Lapse Deflicker (30 frames)</td><td><strong>92.96%</strong> jitter reduction (0.158 → 0.011 RMS)</td></tr>
+            <tr><td>67 MP Memmap Stress (3 frames)</td><td><strong>12.14 s</strong> wall time, <strong>5,835 MB</strong> peak traced heap</td></tr>
+            <tr><td>Planner vs Astropy 8.0.3 (400 pts)</td><td>Sun <strong>0.0038°</strong>, Moon <strong>0.0008°</strong>, Sgr A* <strong>0.0041°</strong> RMS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Honest Verification Status</h2>
+        <table class="data-table">
+          <thead><tr><th>Subsystem</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>CC0 ARW / DNG / 16-bit TIFF / EXR Decode</td><td><span class="chip badge-ok">Tested on real files</span></td></tr>
+            <tr><td><code>ILCE-7RM6</code> ARW Pixel Decode</td><td><span class="chip badge-warn">LibRaw 0.22.2 unsupported (clear DNG error)</span></td></tr>
+            <tr><td>Ingest, Dust, Sequences, XMP, 5 Merge Engines</td><td><span class="chip badge-ok">Tested on synthetic data (13 tests pass)</span></td></tr>
+            <tr><td>FCPXML / EDL / OTIO-JSON Export</td><td><span class="chip badge-ok">Schema-validated</span> · <span class="chip badge-warn">Resolve untested</span></td></tr>
+            <tr><td>ffmpeg / faster-whisper / OpenCLIP</td><td><span class="chip badge-warn">Experimental (absent in sandbox)</span></td></tr>
+            <tr><td>Field Planner PWA &amp; Open-Meteo CORS</td><td><span class="chip badge-ok">Astropy + Headless Chrome + Live API</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <span>Landscape &amp; Night-Sky Lab · Jamie Li</span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/landscape-sky-lab/code">View code on GitHub</a> · <a href="https://jamieli1201.github.io/video-field-kit/">Video Field Kit</a> · <a href="https://github.com/jamieli1201/photo-exif-stats">EXIF Lens Stats</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const KEY = "lsl_theme";
+      function apply(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+      }
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.onclick = () => apply(b.dataset.themeBtn));
+      try { const s = localStorage.getItem(KEY); if (s) apply(s); } catch (e) {}
+
+      document.querySelectorAll("input[data-ba]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const id = inp.dataset.ba;
+          const pct = inp.value;
+          document.getElementById("ov-" + id).style.clipPath = `inset(0 0 0 ${pct}%)`;
+          document.getElementById("ln-" + id).style.left = pct + "%";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

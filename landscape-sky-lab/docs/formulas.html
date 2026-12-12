@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulas &amp; Sources | Landscape &amp; Night-Sky Lab</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">Landscape &amp; Night-Sky Lab</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Hub</a>
+        <a href="../planner/index.html">Field Planner</a>
+        <a href="./index.html" aria-current="page">Docs</a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="red-night" aria-pressed="false">Red Night</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:var(--space-6)">
+    <p><a href="./index.html">← Back to Docs</a></p>
+    <h1>Formulas, Algorithms &amp; Primary Sources</h1>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2>Module 4 — High-Altitude Astronomy &amp; Terrain Mask</h2>
+      <table class="data-table">
+        <thead><tr><th>Quantity</th><th>Formula / Model</th><th>Reference / Verification</th></tr></thead>
+        <tbody>
+          <tr><td>Solar Equatorial (α, δ)</td><td>Mean longitude/anomaly, equation of center, nutation &amp; aberration → apparent ecliptic longitude λ<sub>☉</sub></td><td>Meeus (1998) Ch. 25; RMS 0.0038° vs Astropy 8.0.3</td></tr>
+          <tr><td>Lunar Equatorial (α, δ, Δ)</td><td>Truncated ELP2000-82 (60 Σl/Σr + 60 Σb periodic terms) + Espenak ΔT + WGS84 oblate topocentric parallax</td><td>Meeus Ch. 40 &amp; Ch. 47; RMS 0.0008° vs Astropy 8.0.3</td></tr>
+          <tr><td>ISA Pressure P(h)</td><td><code>P = 1013.25 · (1 − 2.25577×10⁻⁵ · h)<sup>5.25588</sup></code> hPa (≈560 hPa at 4725 m)</td><td>ICAO Standard Atmosphere (troposphere)</td></tr>
+          <tr><td>Atmospheric Refraction</td><td>Bennett (1982) iterative formula scaled by <code>(P / 1010) · (283.15 / (273.15 + T))</code></td><td>Bennett (1982) <em>J. Navigation</em> 35(2); RMS 0.0305° vs Astropy ERFA</td></tr>
+          <tr><td>Geometric Horizon Dip</td><td><code>θ_dip = arccos(R_earth / (R_earth + h_rel))</code></td><td>Spherical Earth geometry (user enters height above valley/horizon)</td></tr>
+          <tr><td>Terrain Horizon α(az)</td><td><code>max_d atan2(E(d,az) − E_obs − d² / (2·R_eff), d)</code> across 72 azimuths × 5 radii (1.2–42 km)</td><td>Open-Meteo Elevation (Copernicus DEM GLO-90), <code>k = 0.13·P/1013.25</code></td></tr>
+          <tr><td>Milky Way &amp; Polaris</td><td>Sgr A* J2000 (17h45m40.04s, −29°00′28.1″) &amp; Polaris J2000 + proper motion; rigorous 3D equatorial precession + nutation</td><td>Reid &amp; Brunthaler (2004); Hipparcos; Meeus Ch. 21; RMS 0.0041° vs Astropy</td></tr>
+          <tr><td>NPF Star-Trail Limit</td><td><code>t = (16.9·N + 0.1·f + 13.7·p) / (f·cos δ)</code> (user-editable pixel pitch <em>p</em> μm; never guessed)</td><td>Frédéric Michaud / SAHavre NPF rule vs 500/300 rules</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2>Modules 1–3 — Image QA, Merge Math &amp; Timeline Rational Time</h2>
+      <table class="data-table">
+        <thead><tr><th>Operation</th><th>Algorithm</th><th>Source / Design Note</th></tr></thead>
+        <tbody>
+          <tr><td>Shallow-DoF Tiled Sharpness</td><td>8×6 tile Tenengrad energy <code>√(P₉₀(gₓ² + gᵧ²)) / (0.35 + 0.65·(P₉₅ − P₅))</code>; compares peak vs median tile</td><td>Preserves sharp subject on soft bokeh background</td></tr>
+          <tr><td>Directional Motion Blur</td><td>Structure tensor anisotropy <code>(λ₁ − λ₂)/(λ₁ + λ₂)</code> fused with 2D FFT radial ring angular notch ratio</td><td>Separates camera shake from isotropic lens defocus</td></tr>
+          <tr><td>Sensor Dust Persistence</td><td>Multi-scale DoG dark blobs inside smooth bright tiles clustered across ≥3 distinct frames in normalized (x,y)</td><td>Rejects transient birds/rocks that do not persist across shots</td></tr>
+          <tr><td>Focus Stack Alignment &amp; Fusion</td><td>Multi-scale affine ECC (compensating focus-breathing scale + shift), Modified Laplacian + Tenengrad focus measure, Laplacian pyramid / smoothed depth map, envelope clamp + temporal motion lock</td><td>Memmap-backed stack + overlapping tiles for 67 MP RAM safety</td></tr>
+          <tr><td>HDR &amp; Deghosting</td><td>EXIF EV₁₀₀ + midtone median irradiance calibration, gradient-domain ECC alignment, anchor irradiance consistency penalty + Mertens (2007) exposure fusion + bilateral local-contrast tone mapping</td><td>Exports both 16-bit ICC TIFF and unbounded 32-bit float TIFF/EXR</td></tr>
+          <tr><td>Panorama Stitching</td><td>SIFT + RANSAC homography → nonlinear Levenberg-Marquardt bundle adjustment on 3D camera rotations + focal length; low-texture sky EXIF/order fallback; joint exposure/vignette LSQ; DP seam + Burt-Adelson multi-band blend; O(HW) maximal inscribed crop</td><td>Fallback prevents stitch collapse on blank sky frames</td></tr>
+          <tr><td>Night-Sky Stacking</td><td>Optional dark frame + MAD hot-pixel clean; triangle-asterism geometric hashing → 2nd-order polynomial registration (handles rotation + radial distortion); Hough trail mask + κ-σ clip; temporal sky/ground mask; 2D quadratic robust skyglow removal</td><td>Also supports comet-fade &amp; arc gap-filled star trails</td></tr>
+          <tr><td>Time-Lapse Holy Grail</td><td>EV-compensated log-luminance reconstruction + Savitzky-Golay smoothing in log luminance &amp; log R/G, B/G WB ratios</td><td>Outputs lossless 16-bit Resolve TIFF sequence + ProRes/H.265 via ffmpeg</td></tr>
+          <tr><td>FCPXML Rational Time</td><td>Exact <code>fractions.Fraction</code> quantization to integer multiples of <code>frameDuration</code> (<code>1001/24000s</code>, <code>1001/30000s</code>)</td><td>Zero floating-point drift; validates sequence &amp; marker alignment</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/landscape-sky-lab/code">Code on GitHub</a></div></footer>
+  <script>
+    (function(){
+      const KEY = "lsl_theme";
+      function apply(t){
+        document.documentElement.setAttribute("data-theme", t);
+        try{ localStorage.setItem(KEY, t); }catch(e){}
+        document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+      }
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.onclick = () => apply(b.dataset.themeBtn));
+      try{ const s = localStorage.getItem(KEY); if(s) apply(s); }catch(e){}
+    })();
+  </script>
+</body>
+</html>

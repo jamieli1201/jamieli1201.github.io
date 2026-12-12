@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "landscape-sky-lab"
+version = "0.1.0"
+description = "Local-first computational photography and travel-footage lab for landscape, night-sky, and DaVinci Resolve workflows."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jamie Li" }]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "pillow>=10.0",
+  "tifffile>=2024.5",
+  "imagecodecs>=2024.6",
+  "opencv-python-headless>=4.9",
+  "rawpy>=0.21",
+  "defusedxml>=0.7",
+  "certifi>=2024.0",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.2",
+  "open-clip-torch>=2.24",
+]
+video = [
+  "faster-whisper>=1.0",
+]
+heif = [
+  "pillow-heif>=0.16",
+]
+dev = [
+  "pytest>=8.0",
+  "astropy>=6.0",
+  "scikit-image>=0.23",
+  "lxml>=5.0",
+]
+
+[project.scripts]
+lsl = "lsl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lsl = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
