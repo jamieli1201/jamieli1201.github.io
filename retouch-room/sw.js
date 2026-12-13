@@ -1,4 +1,4 @@
-const CACHE_NAME = 'retouch-room-shell-v1';
+const CACHE_NAME = 'retouch-room-shell-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

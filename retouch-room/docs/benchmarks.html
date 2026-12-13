@@ -28,9 +28,9 @@
     <main class="doc-wrap">
       <div class="doc-card">
         <h1 style="margin-top:0;">Automated Unit, Image-Quality &amp; 67 MP Benchmark Report</h1>
-        <p>All tests below execute directly inside headless Chromium 159 (<code>source/tests/suite.html</code> via <code>source/tests/run_all_tests.py</code>) against synthetic ground-truth data. Real Sony a7R VI <code>.ARW</code> files, Safari, and hardware WebGPU GPUs were not available in this test environment and are marked untested on <a href="../about.html">About &amp; Status</a>.</p>
+        <p>All tests below execute directly inside headless Chromium 159 (<code>source/tests/suite.html</code> via <code>source/tests/run_all_tests.py</code>) against synthetic ground-truth data. The preview shader is also compiled and drawn through Chrome's software WebGPU (SwiftShader) and compared against WebGL2. Real Sony a7R VI <code>.ARW</code> files, Safari, and real GPU hardware were not available in this test environment and are marked untested on <a href="../about.html">About &amp; Status</a>.</p>
 
-        <h2>1. Color Science, LUT &amp; Container Unit Tests (20 / 20 Passed)</h2>
+        <h2>1. Color Science, LUT &amp; Container Unit Tests (21 / 21 Passed)</h2>
         <table class="doc-table">
           <thead>
             <tr><th>Test Case</th><th>Result</th><th>Measured Detail</th></tr>
@@ -42,6 +42,7 @@
             <tr><td>Oklab forward/inverse roundtrip</td><td>PASS</td><td>max error = <code>4.00e-15</code></td></tr>
             <tr><td>33-pt &amp; 65-pt <code>.cube</code> LUT build/parse + trilinear roundtrip</td><td>PASS</td><td>mean ΔE₂₀₀₀ = <code>0.015</code>, max = <code>0.278</code></td></tr>
             <tr><td>Neutral ("Natural") look is an identity LUT on sRGB input</td><td>PASS</td><td>max error = <code>1.66e-04</code> (white stays white)</td></tr>
+            <tr><td>GPU preview draws a frame without validation errors</td><td>PASS</td><td>Runs on the WebGPU backend when the browser offers an adapter (software SwiftShader here), otherwise WebGL2. This test was added after a WebGPU shader error left the preview black on real Macs.</td></tr>
             <tr><td>Display P3 ICC v2.4 profile binary structure</td><td>PASS</td><td><code>acsp</code> magic verified, <code>2144 bytes</code></td></tr>
             <tr><td>Synthetic Sony <code>ILCE-7RM6</code> ARW TIFF parser &amp; GPS strip</td><td>PASS</td><td>Extracts model, ISO 400, embedded JPEG; exported JPEG strips GPS while keeping EXIF</td></tr>
             <tr><td>16-bit RGB TIFF strip encoder</td><td>PASS</td><td>Valid II* header + embedded ICC tag 34675</td></tr>
@@ -79,7 +80,7 @@
       </div>
       <div class="doc-card">
         <h2 style="margin-top:0;">4. Re-run on a second machine</h2>
-        <p>The same suite was re-run on a 2-core, CPU-only Linux machine (software WebGL, no GPU) with headless Chrome. All 20 tests passed and every image-quality number above reproduced exactly. Timings are slower than on a Mac with a GPU, as expected:</p>
+        <p>The same suite was re-run on a 2-core, CPU-only Linux machine (software WebGL, no GPU) with headless Chrome. All 21 tests passed and every image-quality number above reproduced exactly. Timings are slower than on a Mac with a GPU, as expected:</p>
         <table class="doc-table">
           <tbody>
             <tr><th>67 MP tiled export (suite, 10000 × 6700)</th><td>about 28 to 30 s (CPU worker); peak Chrome RSS about 2.1 GB</td></tr>

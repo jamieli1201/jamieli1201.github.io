@@ -114,16 +114,23 @@ class CDP:
             f.write(base64.b64decode(res["data"]))
         return path
 
-    def click(self, selector):
-        box = self.eval(f"""(() => {{
-            const el = document.querySelector({json.dumps(selector)});
-            if (!el) return null;
-            el.scrollIntoView({{ block: 'center', inline: 'center' }});
-            const r = el.getBoundingClientRect();
-            return {{ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }};
-        }})()""")
-        if not box or box["w"] == 0:
-            raise RuntimeError(f"Element not clickable: {selector}")
+    def click(self, selector, wait_s=15.0):
+        # Wait for the element to be visible: after a reload the page (and the GPU renderer) may still be starting.
+        box = None
+        deadline = time.time() + wait_s
+        while True:
+            box = self.eval(f"""(() => {{
+                const el = document.querySelector({json.dumps(selector)});
+                if (!el) return null;
+                el.scrollIntoView({{ block: 'center', inline: 'center' }});
+                const r = el.getBoundingClientRect();
+                return {{ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }};
+            }})()""")
+            if box and box["w"] > 0:
+                break
+            if time.time() > deadline:
+                raise RuntimeError(f"Element not clickable: {selector}")
+            time.sleep(0.2)
         x, y = box["x"], box["y"]
         self.send("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
         self.send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": x, "y": y, "button": "left", "clickCount": 1})
@@ -140,6 +147,9 @@ def launch_chrome(profile_dir, debug_port):
         "--use-angle=swiftshader-webgl",
         "--enable-webgl",
         "--enable-unsafe-swiftshader",
+        "--enable-unsafe-webgpu",
+        "--enable-features=Vulkan",
+        "--use-webgpu-adapter=swiftshader",
         "--enable-precise-memory-info",
         "--window-size=1440,900",
         "about:blank",

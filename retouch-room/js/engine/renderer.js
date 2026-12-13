@@ -423,7 +423,7 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
     vec3<f32>(${P3_FROM_REC2020[2].toFixed(7)}, ${P3_FROM_REC2020[5].toFixed(7)}, ${P3_FROM_REC2020[8].toFixed(7)})
   );
 
-  let rawPx = textureSample(imgTex, samp, in.uv);
+  let rawPx = textureSampleLevel(imgTex, samp, in.uv, 0.0);
   let meta0 = params.u[28];
   let meta1 = params.u[29];
   let cmpMode = meta1.x;
@@ -437,7 +437,7 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
   }
 
   if (profCode > 0.5 && meta0.w > 0.5) {
-    let lutOut = textureSample(lutTex, samp, clamp(rawPx.rgb, vec3<f32>(0.0), vec3<f32>(1.0))).rgb;
+    let lutOut = textureSampleLevel(lutTex, samp, clamp(rawPx.rgb, vec3<f32>(0.0), vec3<f32>(1.0)), 0.0).rgb;
     return vec4<f32>(clamp(mix(rawPx.rgb, lutOut, meta0.z), vec3<f32>(0.0), vec3<f32>(1.0)), 1.0);
   }
 
@@ -449,16 +449,16 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
     let yc = max(1e-5, dot(lin, vec3<f32>(0.2627, 0.6780, 0.0593)));
     let lumaW = vec3<f32>(0.2126, 0.7152, 0.0722);
     let avg3 = 0.25 * (
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv + vec2<f32>(px.x * 2.5, 0.0)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv - vec2<f32>(px.x * 2.5, 0.0)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv + vec2<f32>(0.0, px.y * 2.5)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv - vec2<f32>(0.0, px.y * 2.5)).rgb), lumaW)
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv + vec2<f32>(px.x * 2.5, 0.0), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv - vec2<f32>(px.x * 2.5, 0.0), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv + vec2<f32>(0.0, px.y * 2.5), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv - vec2<f32>(0.0, px.y * 2.5), 0.0).rgb), lumaW)
     );
     let hf = 0.25 * (
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv + vec2<f32>(px.x, 0.0)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv - vec2<f32>(px.x, 0.0)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv + vec2<f32>(0.0, px.y)).rgb), lumaW) +
-      dot(srgbToLin3(textureSample(imgTex, samp, in.uv - vec2<f32>(0.0, px.y)).rgb), lumaW)
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv + vec2<f32>(px.x, 0.0), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv - vec2<f32>(px.x, 0.0), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv + vec2<f32>(0.0, px.y), 0.0).rgb), lumaW) +
+      dot(srgbToLin3(textureSampleLevel(imgTex, samp, in.uv - vec2<f32>(0.0, px.y), 0.0).rgb), lumaW)
     );
     let gain = clarity * 0.62 * ((yc - avg3) / (yc + 0.08)) + sharpen * 1.05 * ((yc - hf) / (yc + 0.05));
     lin *= clamp(1.0 + gain, 0.4, 1.8);
@@ -466,8 +466,8 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
 
   lin = applyLayer(lin, params.u[0], params.u[1], params.u[2], params.u[3]);
 
-  let m0 = textureSample(maskTex0, samp, in.uv);
-  let m1 = textureSample(maskTex1, samp, in.uv);
+  let m0 = textureSampleLevel(maskTex0, samp, in.uv, 0.0);
+  let m1 = textureSampleLevel(maskTex1, samp, in.uv, 0.0);
   var masks = array<f32, 6>(m0.r, m0.g, m0.b, m0.a, m1.r, m1.g);
   var activeOverlay = 0.0;
   for (var i = 0; i < 6; i++) {
@@ -488,7 +488,7 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
   outRgb = linToSrgb3(gamutComp(outRgb));
 
   if (meta0.w > 0.5 && meta0.z > 0.001) {
-    let lutCol = textureSample(lutTex, samp, clamp(outRgb, vec3<f32>(0.0), vec3<f32>(1.0))).rgb;
+    let lutCol = textureSampleLevel(lutTex, samp, clamp(outRgb, vec3<f32>(0.0), vec3<f32>(1.0)), 0.0).rgb;
     outRgb = mix(outRgb, lutCol, meta0.z);
   }
   if (overlayIdx >= 0) {
@@ -527,15 +527,17 @@ export class PreviewRenderer {
 
   async _initWebGPU() {
     if (!navigator.gpu) return false;
+    let device = null;
     try {
       const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
       if (!adapter) return false;
-      const device = await adapter.requestDevice();
-      const context = this.canvas.getContext('webgpu');
-      if (!context) return false;
+      device = await adapter.requestDevice();
+      device.addEventListener?.('uncapturederror', (e) => console.warn('WebGPU error:', e.error?.message || e));
       const format = navigator.gpu.getPreferredCanvasFormat();
-      context.configure({ device, format, alphaMode: 'opaque' });
 
+      // Compile and validate everything first. If anything is rejected (a shader problem on this browser or GPU),
+      // return false before the canvas is claimed, so the WebGL2 path can still use it.
+      device.pushErrorScope('validation');
       const module = device.createShaderModule({ code: WGSL_SRC });
       const pipeline = device.createRenderPipeline({
         layout: 'auto',
@@ -543,15 +545,26 @@ export class PreviewRenderer {
         fragment: { module, entryPoint: 'fsMain', targets: [{ format }] },
         primitive: { topology: 'triangle-list' },
       });
-
       const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' });
       const uniformBuf = device.createBuffer({ size: UNIFORM_FLOATS * 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      const validationError = await device.popErrorScope();
+      if (validationError) {
+        console.warn('WebGPU shader/pipeline rejected, using WebGL2 instead:', validationError.message);
+        device.destroy?.();
+        return false;
+      }
+
+      const context = this.canvas.getContext('webgpu');
+      if (!context) { device.destroy?.(); return false; }
+      context.configure({ device, format, alphaMode: 'opaque' });
 
       this.gpu = { device, context, format, pipeline, sampler, uniformBuf, imgTex: null, maskTex0: null, maskTex1: null, lutTex: null, bindGroup: null };
       this._uploadGpuMasks([], 4, 4);
       this._uploadGpuLut(null, 2);
       return true;
-    } catch {
+    } catch (err) {
+      console.warn('WebGPU unavailable, using WebGL2 instead:', err?.message || err);
+      try { device?.destroy?.(); } catch { /* ignore */ }
       return false;
     }
   }
