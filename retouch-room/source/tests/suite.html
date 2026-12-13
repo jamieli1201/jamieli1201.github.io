@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Retouch Room Automated Test Suite</title></head>
+<body>
+<pre id="results">Running...</pre>
+<script type="module">
+import {
+  srgbToLinear, linearToSrgb, linearToSlog3, slog3ToLinear,
+  mat3MulVec, SRGB_FROM_XYZ, XYZ_FROM_SGAMUT3_CINE,
+  linearSrgbToOklab, oklabToLinearSrgb, linearSrgbToLab, deltaE2000,
+} from '../../js/engine/color.js';
+import {
+  buildCubeLut, parseCubeLut, extractColorSamples, computeLookMatchParams, measureLookDeltaE,
+} from '../../js/engine/lut.js';
+import { getIccProfile } from '../../js/engine/icc.js';
+import { parseImageMetadataAndPreview, buildSanitizedTiffExif } from '../../js/engine/rawParser.js';
+import { injectJpegMetadata, encodeTiff16FromStrips } from '../../js/engine/encoders.js';
+import { generateSampleScene } from '../../js/engine/samples.js';
+import { processTileCpu, defaultAdjustments } from '../../js/engine/cpuPipeline.js';
+import { SegmentationEngine } from '../../js/masks/segmentation.js';
+
+const report = { passed: true, unitTests: [], iqTests: {}, benchmark67Mp: {}, errors: [] };
+
+function assert(name, cond, detail = '') {
+  report.unitTests.push({ name, ok: Boolean(cond), detail });
+  if (!cond) {
+    report.passed = false;
+    report.errors.push(`FAIL: ${name} (${detail})`);
+  }
+}
+
+try {
+  // 1. Color Math Tests
+  let maxSrgbErr = 0;
+  for (let i = 0; i <= 1000; i++) {
+    const x = i / 1000;
+    const rt = linearToSrgb(srgbToLinear(x));
+    maxSrgbErr = Math.max(maxSrgbErr, Math.abs(rt - x));
+  }
+  assert('sRGB EOTF roundtrip < 1e-12', maxSrgbErr < 1e-12, `maxErr=${maxSrgbErr.toExponential(2)}`);
+
+  let maxSlogErr = 0;
+  for (let i = 0; i <= 500; i++) {
+    const lin = (i / 500) * 12;
+    const enc = linearToSlog3(lin);
+    const dec = slog3ToLinear(enc);
+    maxSlogErr = Math.max(maxSlogErr, Math.abs(dec - lin));
+  }
+  const midGreyCode = linearToSlog3(0.18) * 1023;
+  assert('Sony S-Log3 18% grey ~420 code', Math.abs(midGreyCode - 420) < 0.01, `code=${midGreyCode.toFixed(4)}`);
+  assert('Sony S-Log3 exact roundtrip < 1e-7', maxSlogErr < 1e-7, `maxErr=${maxSlogErr.toExponential(2)}`);
+
+  const [wx, wy, wz] = mat3MulVec(XYZ_FROM_SGAMUT3_CINE, 1, 1, 1);
+  const [wr, wg, wb] = mat3MulVec(SRGB_FROM_XYZ, wx, wy, wz);
+  const wpErr = Math.max(Math.abs(wr - 1), Math.abs(wg - 1), Math.abs(wb - 1));
+  assert('S-Gamut3.Cine D65 white preservation < 1e-5', wpErr < 1e-5, `err=${wpErr.toExponential(2)}`);
+
+  let maxOkErr = 0;
+  for (let r = 0; r <= 1; r += 0.25) for (let g = 0; g <= 1; g += 0.25) for (let b = 0; b <= 1; b += 0.25) {
+    const [L, a, ob] = linearSrgbToOklab(r, g, b);
+    const [rr, gg, bb] = oklabToLinearSrgb(L, a, ob);
+    maxOkErr = Math.max(maxOkErr, Math.abs(rr - r), Math.abs(gg - g), Math.abs(bb - b));
+  }
+  assert('Oklab roundtrip < 1e-6', maxOkErr < 1e-6, `maxErr=${maxOkErr.toExponential(2)}`);
+
+  const deZero = deltaE2000([50, 10, -20], [50, 10, -20]);
+  assert('CIEDE2000 identity == 0', deZero === 0, `de=${deZero}`);
+
+  // 2. .cube 3D LUT Build & Parse + Roundtrip Fidelity
+  const lut33 = buildCubeLut({ size: 33, title: 'TestLook', contrast: 15, splitWarmth: 20, vibrance: 12, highlightKnee: 0.7 });
+  const parsed33 = parseCubeLut(lut33.cubeText);
+  assert('33-pt .cube size & entries', parsed33.size === 33 && parsed33.table.length === 33 * 33 * 33 * 4);
+  const lut65 = buildCubeLut({ size: 65, title: 'TestLook65', contrast: 15, splitWarmth: 20, highlightKnee: 0.7 });
+
+  // The neutral look (no match, no grading) must be an exact identity on display-referred sRGB input,
+  // so a "Natural" LUT never dims whites or shifts colour.
+  const idLut = parseCubeLut(buildCubeLut({ size: 33, title: 'Identity' }).cubeText);
+  let idErr = 0;
+  for (let bi = 0; bi < 33; bi++) for (let gi = 0; gi < 33; gi++) for (let ri = 0; ri < 33; ri++) {
+    const k = ((bi * 33 + gi) * 33 + ri) * 4;
+    idErr = Math.max(idErr, Math.abs(idLut.table[k] - ri / 32), Math.abs(idLut.table[k + 1] - gi / 32), Math.abs(idLut.table[k + 2] - bi / 32));
+  }
+  assert('Neutral look is an identity LUT on sRGB input (max err < 2e-3)', idErr < 2e-3, `maxErr=${idErr.toExponential(2)}`);
+  assert('65-pt .cube line count', lut65.cubeText.trim().split('\n').length >= 65 * 65 * 65);
+
+  const syntheticGrid = [];
+  for (let i = 0; i < 200; i++) {
+    syntheticGrid.push([(i % 7) / 6, ((i * 3) % 11) / 10, ((i * 5) % 13) / 12]);
+  }
+  const lutMetrics = measureLookDeltaE(syntheticGrid, syntheticGrid, lut33.table, 33, { contrast: 15, splitWarmth: 20, vibrance: 12, highlightKnee: 0.7 });
+  assert('33-pt LUT roundtrip mean ΔE2000 < 0.35', lutMetrics.meanLutRoundtripDeltaE < 0.35, `meanDE=${lutMetrics.meanLutRoundtripDeltaE.toFixed(3)}, maxDE=${lutMetrics.maxLutRoundtripDeltaE.toFixed(3)}`);
+
+  // 3. ICC + Synthetic ARW TIFF Parser + GPS Strip + 16-bit TIFF Encoder
+  const iccP3 = getIccProfile('p3');
+  const asc = String.fromCharCode(iccP3[36], iccP3[37], iccP3[38], iccP3[39]);
+  assert('Display P3 ICC header acsp magic', asc === 'acsp' && iccP3.length > 500, `len=${iccP3.length}`);
+
+  // Construct synthetic JPEG for embedding
+  const tmpCan = new OffscreenCanvas(32, 24);
+  tmpCan.getContext('2d').fillRect(0, 0, 32, 24);
+  const jpegBlob = await tmpCan.convertToBlob({ type: 'image/jpeg', quality: 0.9 });
+  const jpegU8 = new Uint8Array(await jpegBlob.arrayBuffer());
+
+  // Build synthetic Sony ILCE-7RM6 TIFF/ARW container WITH GPS IFD + Embedded JPEG preview
+  const makeFakeArw = () => {
+    const enc = new TextEncoder();
+    const makeB = enc.encode('SONY\0\0');
+    const modelB = enc.encode('ILCE-7RM6\0');
+    // IFD0: 271(Make), 272(Model), 513(JpegOff), 514(JpegLen), 34665(ExifIFD), 34853(GPSIFD)
+    const ifd0Off = 8;
+    const ifd0Len = 2 + 6 * 12 + 4;
+    const exifOff = ifd0Off + ifd0Len;
+    const exifLen = 2 + 1 * 12 + 4; // ISO=400
+    const gpsOff = exifOff + exifLen;
+    const gpsLen = 2 + 1 * 12 + 4;
+    const dataOff = gpsOff + gpsLen;
+    const makeOff = dataOff;
+    const modelOff = makeOff + makeB.length;
+    const jpgOff = modelOff + modelB.length;
+    const total = jpgOff + jpegU8.length;
+    const out = new Uint8Array(total);
+    const dv = new DataView(out.buffer);
+    out[0] = 0x49; out[1] = 0x49; dv.setUint16(2, 42, true); dv.setUint32(4, ifd0Off, true);
+    const wEnt = (p, t, ty, cnt, val) => { dv.setUint16(p, t, true); dv.setUint16(p+2, ty, true); dv.setUint32(p+4, cnt, true); dv.setUint32(p+8, val, true); };
+    dv.setUint16(ifd0Off, 6, true);
+    wEnt(ifd0Off + 2, 271, 2, makeB.length, makeOff);
+    wEnt(ifd0Off + 14, 272, 2, modelB.length, modelOff);
+    wEnt(ifd0Off + 26, 513, 4, 1, jpgOff);
+    wEnt(ifd0Off + 38, 514, 4, 1, jpegU8.length);
+    wEnt(ifd0Off + 50, 34665, 4, 1, exifOff);
+    wEnt(ifd0Off + 62, 34853, 4, 1, gpsOff);
+    dv.setUint16(exifOff, 1, true);
+    wEnt(exifOff + 2, 34855, 3, 1, 400);
+    dv.setUint16(gpsOff, 1, true);
+    wEnt(gpsOff + 2, 0, 1, 4, 0x02020000);
+    out.set(makeB, makeOff); out.set(modelB, modelOff); out.set(jpegU8, jpgOff);
+    return out;
+  };
+  const fakeArw = makeFakeArw();
+  const parsedMeta = parseImageMetadataAndPreview(fakeArw);
+  assert('ARW TIFF parser extracts ILCE-7RM6, ISO, GPS flag & JPEG preview',
+    parsedMeta.model === 'ILCE-7RM6' && parsedMeta.iso === 400 && parsedMeta.hasGps === true && parsedMeta.previewJpeg?.length === jpegU8.length,
+    `model=${parsedMeta.model}, iso=${parsedMeta.iso}, prev=${parsedMeta.previewJpeg?.length}`);
+
+  const sanitizedExif = buildSanitizedTiffExif(parsedMeta, { width: 32, height: 24, stripGps: true });
+  const taggedJpg = injectJpegMetadata(jpegU8, iccP3, sanitizedExif);
+  const reParsed = parseImageMetadataAndPreview(taggedJpg);
+  assert('Exported JPEG retains ILCE-7RM6 & strips GPS by default',
+    reParsed.model === 'ILCE-7RM6' && reParsed.hasGps === false,
+    `model=${reParsed.model}, hasGps=${reParsed.hasGps}`);
+
+  const strip16 = new Uint8Array(16 * 16 * 6);
+  const tiffBlob = encodeTiff16FromStrips({ width: 16, height: 16, rowsPerStrip: 16, strips: [strip16], iccBytes: iccP3, meta: parsedMeta });
+  const tiffBytes = new Uint8Array(await tiffBlob.arrayBuffer());
+  assert('16-bit TIFF encoder valid header & size', tiffBytes[0] === 0x49 && tiffBytes[1] === 0x49 && tiffBytes.length > 16 * 16 * 6 + iccP3.length);
+
+  // 4. Synthetic Ground-Truth IQ Tests
+  const scene = generateSampleScene('tibet-valley', 384, 256, true);
+  const seg = new SegmentationEngine();
+  const calcIoU = (maskBytes, mW, mH, targetLabelSet) => {
+    let inter = 0, union = 0;
+    for (let y = 0; y < mH; y++) {
+      for (let x = 0; x < mW; x++) {
+        const pred = maskBytes[y * mW + x] >= 128;
+        const gt = targetLabelSet.has(scene.labels[y * mW + x]);
+        if (pred && gt) inter++;
+        if (pred || gt) union++;
+      }
+    }
+    return union ? inter / union : 0;
+  };
+  const skyRes = await seg.computeMask('sky', 'iq-test', scene.rgba, scene.width, scene.height);
+  const subjRes = await seg.computeMask('subject', 'iq-test', scene.rgba, scene.width, scene.height);
+  const gndRes = await seg.computeMask('ground', 'iq-test', scene.rgba, scene.width, scene.height);
+  const fgRes = await seg.computeMask('foreground', 'iq-test', scene.rgba, scene.width, scene.height);
+
+  const skyIoU = calcIoU(skyRes.maskBytes, skyRes.maskWidth, skyRes.maskHeight, new Set([1]));
+  const subjIoU = calcIoU(subjRes.maskBytes, subjRes.maskWidth, subjRes.maskHeight, new Set([2]));
+  const gndIoU = calcIoU(gndRes.maskBytes, gndRes.maskWidth, gndRes.maskHeight, new Set([3, 4]));
+  const fgIoU = calcIoU(fgRes.maskBytes, fgRes.maskWidth, fgRes.maskHeight, new Set([2, 3, 4]));
+  assert('Synthetic Sky Mask IoU > 0.78', skyIoU > 0.78, `IoU=${skyIoU.toFixed(3)} (${skyRes.engineUsed})`);
+  assert('Synthetic Subject Mask IoU > 0.50', subjIoU > 0.50, `IoU=${subjIoU.toFixed(3)} (${subjRes.engineUsed})`);
+  assert('Synthetic Ground Mask IoU > 0.70', gndIoU > 0.70, `IoU=${gndIoU.toFixed(3)} (${gndRes.engineUsed})`);
+
+  // Denoise PSNR test on noisy synthetic ramp
+  const dw = 128, dh = 128;
+  const clean = new Uint8ClampedArray(dw * dh * 4);
+  const noisy = new Uint8ClampedArray(dw * dh * 4);
+  let seed = 1337;
+  const nextRand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let y = 0; y < dh; y++) for (let x = 0; x < dw; x++) {
+    const i = (y * dw + x) * 4;
+    const baseR = Math.round(60 + (x / dw) * 140);
+    const baseG = Math.round(70 + (y / dh) * 120);
+    const baseB = Math.round(90 + (x / dw) * 100);
+    clean[i] = baseR; clean[i+1] = baseG; clean[i+2] = baseB; clean[i+3] = 255;
+    const n = (nextRand() + nextRand() - 1) * 28;
+    noisy[i] = Math.max(0, Math.min(255, Math.round(baseR + n)));
+    noisy[i+1] = Math.max(0, Math.min(255, Math.round(baseG + n)));
+    noisy[i+2] = Math.max(0, Math.min(255, Math.round(baseB + n)));
+    noisy[i+3] = 255;
+  }
+  const denoised = processTileCpu({
+    srcRgba: noisy, srcWidth: dw, srcHeight: dh, fullWidth: dw, fullHeight: dh,
+    globalAdj: { ...defaultAdjustments(), noiseReduce: 75 }, outputBpc: 8,
+  });
+  const calcPsnr = (a, b) => {
+    let mse = 0;
+    for (let i = 0; i < dw * dh; i++) {
+      for (let c = 0; c < 3; c++) {
+        const d = (a[i * 4 + c] - b[i * 4 + c]);
+        mse += d * d;
+      }
+    }
+    mse /= (dw * dh * 3);
+    return 10 * Math.log10((255 * 255) / Math.max(1e-6, mse));
+  };
+  const psnrBefore = calcPsnr(clean, noisy);
+  const psnrAfter = calcPsnr(clean, denoised);
+  assert('Denoise improves PSNR on noisy gradient', psnrAfter > psnrBefore + 2.5, `before=${psnrBefore.toFixed(2)}dB -> after=${psnrAfter.toFixed(2)}dB`);
+
+  // Look Match ΔE2000 test
+  const refShifted = processTileCpu({
+    srcRgba: scene.rgba, srcWidth: scene.width, srcHeight: scene.height, fullWidth: scene.width, fullHeight: scene.height,
+    globalAdj: { ...defaultAdjustments(), warmth: 28, contrast: 22, exposure: 0.25 }, outputBpc: 8,
+  });
+  const srcS = extractColorSamples(scene.rgba, scene.width, scene.height, false, 600);
+  const refS = extractColorSamples(refShifted, scene.width, scene.height, false, 600);
+  const match = computeLookMatchParams(srcS, refS);
+  const matchedLut = buildCubeLut({ size: 33, match, matchStrength: 1.0 });
+  const lookMatchMetrics = measureLookDeltaE(srcS, refS, matchedLut.table, 33, { match, matchStrength: 1.0 });
+  assert('Look Match reduces mean ΔE2000 substantially', lookMatchMetrics.meanDeltaEAfter < lookMatchMetrics.meanDeltaEBefore * 0.45,
+    `before=${lookMatchMetrics.meanDeltaEBefore.toFixed(2)} -> after=${lookMatchMetrics.meanDeltaEAfter.toFixed(2)}`);
+
+  report.iqTests = {
+    skyIoU, subjIoU, gndIoU, fgIoU,
+    skyEngine: skyRes.engineUsed, subjEngine: subjRes.engineUsed,
+    psnrBefore, psnrAfter,
+    lookDeltaEBefore: lookMatchMetrics.meanDeltaEBefore,
+    lookDeltaEAfter: lookMatchMetrics.meanDeltaEAfter,
+    lutRoundtripMeanDE: lutMetrics.meanLutRoundtripDeltaE,
+    lutRoundtripMaxDE: lutMetrics.maxLutRoundtripDeltaE,
+  };
+
+  // 5. Real 67 MP (10000 x 6700) Tiled Export Benchmark in Web Worker
+  const W67 = 10000, H67 = 6700;
+  const memBeforeMB = performance.memory ? Math.round(performance.memory.usedJSHeapSize / (1024 * 1024)) : null;
+  const bigCanvas = new OffscreenCanvas(W67, H67);
+  const bctx = bigCanvas.getContext('2d');
+  const grad = bctx.createLinearGradient(0, 0, W67, H67);
+  grad.addColorStop(0, '#2c5b8c'); grad.addColorStop(0.5, '#c48358'); grad.addColorStop(1, '#1d2b24');
+  bctx.fillStyle = grad;
+  bctx.fillRect(0, 0, W67, H67);
+  const bigBmp = bigCanvas.transferToImageBitmap();
+
+  const wRes = await new Promise((resolve, reject) => {
+    const wk = new Worker('../../js/workers/exportWorker.js', { type: 'module' });
+    let lastPct = 0;
+    wk.onmessage = (ev) => {
+      if (ev.data.type === 'progress') lastPct = ev.data.pct;
+      else if (ev.data.type === 'done') { wk.terminate(); resolve({ ...ev.data, lastPct }); }
+      else if (ev.data.type === 'error') { wk.terminate(); reject(new Error(ev.data.error)); }
+    };
+    wk.postMessage({
+      type: 'export',
+      sourceKind: 'bitmap',
+      bitmap: bigBmp,
+      width: W67,
+      height: H67,
+      globalAdj: { ...defaultAdjustments(), shadows: 22, highlights: -18, clarity: 15 },
+      layers: [{ enabled: true, invert: false, maskWidth: skyRes.maskWidth, maskHeight: skyRes.maskHeight, maskBytes: skyRes.maskBytes, adjustments: { ...defaultAdjustments(), warmth: -15 } }],
+      format: 'jpeg',
+      quality: 0.9,
+      outputSpace: 'p3',
+      stripGps: true,
+      meta: parsedMeta,
+    }, [bigBmp]);
+  });
+
+  const out67Head = new Uint8Array(await wRes.blob.slice(0, 64).arrayBuffer());
+  const memAfterMB = performance.memory ? Math.round(performance.memory.usedJSHeapSize / (1024 * 1024)) : null;
+  assert('67 MP (10000x6700) tiled export produces valid JPEG', out67Head[0] === 0xff && out67Head[1] === 0xd8 && wRes.blob.size > 100000,
+    `time=${wRes.elapsedMs}ms, size=${(wRes.blob.size / (1024*1024)).toFixed(2)}MB`);
+
+  report.benchmark67Mp = {
+    width: W67,
+    height: H67,
+    megapixels: 67.0,
+    elapsedMs: wRes.elapsedMs,
+    outputSizeMB: Number((wRes.blob.size / (1024 * 1024)).toFixed(2)),
+    jsHeapBeforeMB: memBeforeMB,
+    jsHeapAfterMB: memAfterMB,
+  };
+} catch (err) {
+  report.passed = false;
+  report.errors.push(err?.stack || String(err));
+}
+
+window.__TEST_REPORT__ = report;
+document.getElementById('results').textContent = JSON.stringify(report, null, 2);
+</script>
+</body>
+</html>

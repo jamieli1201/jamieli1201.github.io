@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retouch Room — Selective Photo Darkroom &amp; Look Lab</title>
+  <meta name="description" content="Private, browser-only photo retouching with selective Subject/Sky/Foreground masks, Sony ARW preview &amp; DNG support, 67 MP tiled export, and DaVinci Resolve 3D LUT matching.">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="./index.html">
+          <img src="./assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room</span>
+        </a>
+        <button type="button" id="quality-pill" class="status-pill" title="Click for quality details &amp; RAW workflow tips">
+          <span id="quality-pill-text">Local · Offline Ready</span>
+        </button>
+      </div>
+
+      <div class="topbar-center" role="tablist" aria-label="Workspace Mode">
+        <button type="button" class="mode-btn" id="mode-retouch" role="tab" aria-selected="true" title="Selective photo editing (Shortcut: 1)">Retouch</button>
+        <button type="button" class="mode-btn" id="mode-look" role="tab" aria-selected="false" title="Color matching, S-Log3 &amp; 3D LUTs for DaVinci Resolve (Shortcut: 2)">Look &amp; LUT</button>
+      </div>
+
+      <div class="topbar-right">
+        <input type="file" id="file-input" class="sr-only" accept=".arw,.dng,.jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mp4,.mov,.webm,image/*,video/*">
+        <input type="file" id="ref-input" class="sr-only" accept="image/*">
+        <input type="file" id="video-input" class="sr-only" accept="video/*,.mp4,.mov,.webm">
+        <button type="button" class="btn btn-sm" id="btn-open" title="Open a photo, Sony ARW, DNG, or video clip">Open</button>
+        <button type="button" class="btn btn-sm" id="btn-undo" disabled title="Undo last change (Ctrl/Cmd+Z)">Undo</button>
+        <button type="button" class="btn btn-sm" id="btn-redo" disabled title="Redo change (Ctrl/Cmd+Shift+Z)">Redo</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-export" disabled title="Export full-resolution color-managed photo or .cube LUT">Export</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-theme" title="Switch dark / light theme">Light mode</button>
+        <a class="btn btn-sm btn-ghost" href="./docs/index.html" title="2-minute quick start guide, UX audit &amp; benchmarks">Guide</a>
+      </div>
+    </header>
+
+    <main class="workspace is-empty" id="workspace">
+      <section class="stage" id="stage" aria-label="Photo canvas">
+        <!-- Empty First Screen -->
+        <div class="welcome-card" id="welcome-view">
+          <h1>Make every part of your photo shine.</h1>
+          <p>Select the sky, subject, foreground, or ground with one click, refine light and color naturally, or build DaVinci Resolve 3D LUTs. Everything runs privately inside your browser.</p>
+
+          <div class="welcome-actions">
+            <button type="button" class="btn btn-primary" id="welcome-open-btn">Open Photo or RAW</button>
+            <button type="button" class="btn" id="welcome-sample-btn">Try Sample Photo</button>
+          </div>
+
+          <div class="sample-chooser" role="group" aria-label="Sample scene choice">
+            <button type="button" class="sample-chip" data-sample="tibet-valley" aria-pressed="true">Tibet Alpine Morning</button>
+            <button type="button" class="sample-chip" data-sample="monastery-dusk" aria-pressed="false">Monastery Dusk</button>
+          </div>
+
+          <div class="restore-banner" id="restore-banner" hidden>
+            <div>
+              <strong>Previous edit saved locally</strong>
+              <div id="restore-desc">Resume where you left off.</div>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-restore-yes">Restore</button>
+              <button type="button" class="btn btn-sm" id="btn-restore-no">Start fresh</button>
+            </div>
+          </div>
+
+          <div class="welcome-reassure">
+            Drop JPEG, PNG, TIFF, DNG, HEIF (Safari), or Sony ARW (instant preview + EXIF) · 67&nbsp;MP tiled export · Zero uploads
+          </div>
+        </div>
+
+        <!-- Loaded Photo / Video Viewport -->
+        <div class="canvas-wrap" id="canvas-wrap" hidden>
+          <div class="canvas-box" id="canvas-box">
+            <canvas id="preview-canvas" aria-label="Photo preview"></canvas>
+            <video id="clip-video" class="sr-only" playsinline muted loop crossorigin="anonymous"></video>
+            <div class="split-line" id="split-line" hidden>
+              <span class="split-knob" id="split-knob">Before ⇄ After</span>
+            </div>
+            <div class="split-badge-left" id="split-badge-left" hidden>Original</div>
+            <div class="split-badge-right" id="split-badge-right" hidden>Edited</div>
+            <div class="brush-cursor" id="brush-cursor" hidden></div>
+          </div>
+        </div>
+
+        <div class="stage-bar" id="stage-bar" hidden>
+          <button type="button" class="btn btn-sm" id="btn-zoom" title="Toggle fit-to-screen vs 100% pixel zoom">Zoom: Fit</button>
+          <button type="button" class="btn btn-sm" id="btn-compare" title="Press and hold (or hold Space) to see original photo">Hold to Compare</button>
+          <button type="button" class="btn btn-sm" id="btn-split" aria-pressed="false" title="Show draggable Before / After curtain">Split View</button>
+          <button type="button" class="btn btn-sm" id="btn-mask-overlay" aria-pressed="false" hidden title="Highlight the active mask area in amber">Show Mask</button>
+          <button type="button" class="btn btn-sm" id="btn-scopes-toggle" aria-pressed="false" hidden title="Show Waveform and Vectorscope with plain-English guides">Scopes</button>
+        </div>
+
+        <!-- Annotated Scopes Tray (Look Lab) -->
+        <div class="scopes-tray" id="scopes-tray" hidden>
+          <div class="scope-card">
+            <h3>Waveform (Brightness Left → Right)</h3>
+            <canvas id="wf-canvas" width="320" height="150"></canvas>
+            <p id="scope-summary">Shows light across your frame. Keep peaks below 100% to avoid blown-out skies.</p>
+          </div>
+          <div class="scope-card">
+            <h3>Vectorscope (Color Hue &amp; Strength)</h3>
+            <canvas id="vs-canvas" width="180" height="180"></canvas>
+            <p>Neutral greys sit in the center; the dashed amber line marks natural skin tones.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Inspector -->
+      <aside class="inspector" id="inspector" hidden aria-label="Editing controls">
+        <!-- RAW / Format / Status Notice -->
+        <div class="banner-note" id="raw-notice" hidden>
+          <div id="raw-notice-text"></div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-sm" id="btn-raw-help">How to get full 16-bit RAW</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-raw-cancel" hidden>Cancel</button>
+          </div>
+        </div>
+
+        <!-- Smart Start Explanation Banner -->
+        <div class="banner-note is-auto" id="smart-banner" hidden>
+          <div id="smart-banner-text"></div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-sm" id="btn-undo-auto">Undo Auto</button>
+          </div>
+        </div>
+
+        <!-- RETOUCH MODE PANEL -->
+        <div id="panel-retouch">
+          <div>
+            <p class="section-label">1. Choose Area to Edit</p>
+            <div class="mask-grid" id="mask-grid">
+              <button type="button" class="mask-chip" data-target="global" aria-pressed="true" title="Adjust the entire photograph">Whole Photo</button>
+              <button type="button" class="mask-chip" data-mask="subject" aria-pressed="false" title="Select main subject automatically">Subject</button>
+              <button type="button" class="mask-chip" data-mask="sky" aria-pressed="false" title="Select sky above horizon">Sky</button>
+              <button type="button" class="mask-chip" data-mask="foreground" aria-pressed="false" title="Select closest foreground elements">Foreground</button>
+              <button type="button" class="mask-chip" data-mask="ground" aria-pressed="false" title="Select lower terrain or ground">Ground</button>
+              <button type="button" class="mask-chip" data-mask="gradient" aria-pressed="false" title="Soft top-down or radial gradient mask">Gradient</button>
+              <button type="button" class="mask-chip" data-mask="luminance" aria-pressed="false" title="Target highlights, midtones, or shadows by brightness">Brightness</button>
+            </div>
+          </div>
+
+          <div class="brush-bar" id="brush-bar" hidden>
+            <button type="button" class="btn btn-sm" id="btn-brush-add" aria-pressed="false" title="Paint directly on canvas to add to this mask">Brush +</button>
+            <button type="button" class="btn btn-sm" id="btn-brush-erase" aria-pressed="false" title="Paint directly on canvas to erase from this mask">Erase −</button>
+            <button type="button" class="btn btn-sm" id="btn-mask-invert" aria-pressed="false" title="Invert selection">Invert</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-mask-remove" title="Delete this selective mask">Remove</button>
+          </div>
+
+          <!-- Strictly 7 Visible Default Controls (1 Auto button + 6 friendly sliders) -->
+          <div style="margin-top: var(--space-3);">
+            <button type="button" class="btn btn-primary" id="btn-auto" style="width:100%;" title="Auto Balance: analyzes exposure, shadows, highlights, and color cast">Auto Balance</button>
+          </div>
+
+          <div class="controls-list" id="retouch-primary-controls" style="margin-top: var(--space-2);"></div>
+
+          <!-- Progressive Disclosure: More Panels -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-2); margin-top:var(--space-3);">
+            <details class="more-panel" id="more-tone">
+              <summary>More: Tone &amp; Color</summary>
+              <div class="more-body" id="retouch-more-tone"></div>
+            </details>
+
+            <details class="more-panel" id="more-detail">
+              <summary>More: Clean &amp; Sharpen</summary>
+              <div class="more-body" id="retouch-more-detail"></div>
+            </details>
+
+            <details class="more-panel" id="more-mask-ai">
+              <summary>More: Mask Refine &amp; AI Models</summary>
+              <div class="more-body" id="mask-refine-body">
+                <div class="ctrl-row" id="brush-size-row">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label" title="Brush diameter as fraction of image width">Brush size</span>
+                    <span class="ctrl-val" id="brush-size-val">6%</span>
+                  </div>
+                  <input type="range" class="studio-slider" id="brush-size-slider" min="2" max="20" value="6">
+                </div>
+                <div id="lum-range-box" hidden>
+                  <div class="ctrl-row">
+                    <div class="ctrl-head"><span class="ctrl-label">Brightness minimum</span><span class="ctrl-val" id="lum-min-val">55%</span></div>
+                    <input type="range" class="studio-slider" id="lum-min-slider" min="0" max="95" value="55">
+                  </div>
+                  <div class="ctrl-row">
+                    <div class="ctrl-head"><span class="ctrl-label">Brightness maximum</span><span class="ctrl-val" id="lum-max-val">100%</span></div>
+                    <input type="range" class="studio-slider" id="lum-max-slider" min="5" max="100" value="100">
+                  </div>
+                </div>
+                <div id="grad-mode-box" hidden>
+                  <button type="button" class="btn btn-sm" id="btn-grad-radial">Switch Linear / Radial Gradient</button>
+                </div>
+                <div style="border-top:1px solid var(--hairline); padding-top:var(--space-2);">
+                  <p class="section-label">Optional High-Accuracy AI Weights</p>
+                  <p style="margin:0 0 8px; font-size:var(--text-sm); color:var(--ink-2);">MODNet (6.6 MB) is bundled offline. Download extra Apache-2.0 weights from Hugging Face once to cache locally:</p>
+                  <div style="display:flex; flex-direction:column; gap:8px;" id="ai-models-list"></div>
+                  <div id="ai-dl-progress" hidden style="margin-top:8px;">
+                    <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:4px;">
+                      <span id="ai-dl-label">Downloading...</span>
+                      <button type="button" class="btn btn-sm btn-ghost" id="btn-ai-cancel">Cancel</button>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="ai-dl-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="more-panel" id="more-history">
+              <summary>More: History &amp; Camera Info</summary>
+              <div class="more-body">
+                <p class="section-label" style="margin-top:var(--space-2);">Edit History</p>
+                <div class="history-list" id="history-list"></div>
+                <p class="section-label" style="margin-top:var(--space-2);">Camera &amp; File Info</p>
+                <dl class="exif-grid" id="exif-grid"></dl>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- LOOK & LUT MODE PANEL (Strictly <= 6 visible default controls) -->
+        <div id="panel-look" hidden>
+          <div class="controls-list">
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="look-camera-profile" title="Input color space &amp; transfer curve">1. Camera Input Profile</label>
+              <select class="field-select" id="look-camera-profile" style="margin-top:6px;">
+                <option value="standard">Standard Photo / Rec.709 (sRGB / P3)</option>
+                <option value="slog3">Sony S-Log3 / S-Gamut3.Cine → Rec.709</option>
+                <option value="scinetone">Sony S-Cinetone → Rec.709 [VERIFY]</option>
+              </select>
+            </div>
+
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="look-preset" title="Pick a starting look or match any reference photo">2. Look Preset or Reference Photo</label>
+              <div style="display:flex; gap:8px; margin-top:6px;">
+                <select class="field-select" id="look-preset" style="flex:1;"></select>
+                <button type="button" class="btn btn-sm" id="btn-match-ref" title="Drop or select a reference frame to match its tone &amp; colors">Match Photo</button>
+              </div>
+              <div id="look-match-badge" style="margin-top:6px; font-size:var(--text-sm); color:var(--ink-2);" hidden></div>
+            </div>
+
+            <div id="look-sliders"></div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:var(--space-2);">
+              <button type="button" class="btn btn-primary" id="btn-export-lut-33" style="flex:1;" title="Export 33-point .cube 3D LUT for DaVinci Resolve">Export 33-pt .cube</button>
+              <button type="button" class="btn" id="btn-export-lut-65" title="Export 65-point high-precision .cube 3D LUT">65-pt .cube</button>
+            </div>
+          </div>
+
+          <div class="video-controls-bar" style="margin-top:var(--space-3);">
+            <button type="button" class="btn btn-sm" id="btn-load-video" style="flex:1;" title="Preview look live on an MP4/MOV/WebM clip">Load Video Clip</button>
+            <button type="button" class="btn btn-sm" id="btn-play-video" hidden>Play / Pause</button>
+          </div>
+          <div id="video-notice" class="banner-note is-warn" style="margin-top:var(--space-2);" hidden></div>
+
+          <details class="more-panel" style="margin-top:var(--space-3);">
+            <summary>More: LUT Verification &amp; Output Space</summary>
+            <div class="more-body">
+              <div class="ctrl-row" style="margin-top:8px;">
+                <label class="ctrl-label" for="look-out-space">LUT Target Output Space</label>
+                <select class="field-select" id="look-out-space" style="margin-top:6px;">
+                  <option value="srgb">Rec.709 / sRGB (Standard Video &amp; Web)</option>
+                  <option value="p3">Display P3 (Wide Gamut Mac / iPhone)</option>
+                </select>
+              </div>
+              <div id="lut-verify-metrics" style="font-size:var(--text-sm); color:var(--ink-2);"></div>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>Retouch Room · Local browser processing only · No uploads, cookies, or tracking</span>
+      <span>
+        <a href="./about.html">About &amp; Status</a> ·
+        <a href="./docs/index.html">Guide &amp; UX Audit</a> ·
+        <a href="./docs/models.html">Models &amp; Licenses</a> ·
+        <a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- 3-Step First-Run Walkthrough -->
+  <div class="tour-card" id="tour-card" hidden role="dialog" aria-labelledby="tour-title">
+    <div class="tour-step" id="tour-step-label">Step 1 of 3</div>
+    <h3 id="tour-title">Smart Start &amp; Instant Compare</h3>
+    <p id="tour-desc">Retouch Room balanced your shadows and bright highlights automatically. Hold Compare (or press Space) anytime to check the original.</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-tour-skip">Skip tour</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-tour-next">Next</button>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal-card">
+      <h2 id="export-title">Export Full-Resolution Photo</h2>
+      <p id="export-dims-info" style="margin:0; color:var(--ink-2); font-size:var(--text-sm);"></p>
+      <div class="form-stack">
+        <div>
+          <label class="ctrl-label" for="exp-format">File Format</label>
+          <select class="field-select" id="exp-format" style="margin-top:4px;">
+            <option value="jpeg">JPEG (8-bit, ICC + EXIF, universal)</option>
+            <option value="png">PNG (8-bit lossless, ICC + EXIF)</option>
+            <option value="tiff16">16-bit TIFF (uncompressed archive quality, ICC + EXIF)</option>
+          </select>
+        </div>
+        <div>
+          <label class="ctrl-label" for="exp-space">Color Profile (ICC Embedded)</label>
+          <select class="field-select" id="exp-space" style="margin-top:4px;">
+            <option value="srgb">sRGB IEC61966-2.1 (Recommended for web &amp; sharing)</option>
+            <option value="p3">Display P3 (Wide gamut for Mac, iPhone &amp; modern screens)</option>
+          </select>
+        </div>
+        <div id="exp-quality-row">
+          <div class="ctrl-head"><span class="ctrl-label">Quality</span><span class="ctrl-val" id="exp-quality-val">92%</span></div>
+          <input type="range" class="studio-slider" id="exp-quality" min="60" max="100" value="92">
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="exp-strip-gps" checked>
+          <span>Remove GPS location from exported file (recommended)</span>
+        </label>
+        <div id="exp-progress-box" hidden>
+          <div style="font-size:var(--text-sm); margin-bottom:6px;" id="exp-progress-text">Preparing export...</div>
+          <div class="progress-track"><div class="progress-fill" id="exp-progress-fill"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn" id="btn-export-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-export-go">Save Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAW Quality & DNG Help Modal -->
+  <div class="modal-backdrop" id="raw-help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="raw-help-title">
+    <div class="modal-card">
+      <h2 id="raw-help-title">Image Quality &amp; Sony ARW Guide</h2>
+      <div id="raw-help-body" style="font-size:var(--text-sm); color:var(--ink-2); display:flex; flex-direction:column; gap:10px; margin:12px 0;"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" id="btn-raw-help-close">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

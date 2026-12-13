@@ -1,0 +1,22 @@
+{
+  "name": "Retouch Room",
+  "short_name": "Retouch Room",
+  "description": "Local-first selective photo retouching and Resolve 3D LUT color grading.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101216",
+  "theme_color": "#E2A04C",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

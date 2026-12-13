@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Models, Runtimes &amp; Licenses — Retouch Room</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room Docs</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-sm" href="../index.html">Open App</a>
+        <a class="btn btn-sm" href="./index.html">Start Here</a>
+        <a class="btn btn-sm" href="./ux-audit.html">UX Audit</a>
+        <a class="btn btn-sm" href="./benchmarks.html">Benchmarks</a>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="doc-card">
+        <h1 style="margin-top:0;">Runtimes, Models &amp; Licenses</h1>
+        <p>All runtime libraries and small models are vendored locally inside <code>vendor/</code> with no third-party CDN scripts executed at runtime. Large optional ML models can be fetched once from Hugging Face and cached in Browser Cache Storage.</p>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Location / Exact Source URL</th>
+              <th>Size</th>
+              <th>License</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ONNX Runtime Web (<code>1.20.1</code>)</td>
+              <td>Vendored locally in <code>vendor/ort/</code> (from npm <code>onnxruntime-web@1.20.1</code>)</td>
+              <td>21.0 MB</td>
+              <td>MIT (<code>vendor/ort/LICENSE.txt</code>)</td>
+            </tr>
+            <tr>
+              <td>LibRaw WASM (<code>libraw-wasm-nothread 1.6.0-nothread.1</code>, LibRaw 0.22.1)</td>
+              <td>Vendored locally in <code>vendor/libraw/</code> (single-threaded build for GitHub Pages)</td>
+              <td>1.4 MB</td>
+              <td>ISC wrapper + LGPL-2.1 / CDDL-1.0 LibRaw (<code>vendor/libraw/</code>)</td>
+            </tr>
+            <tr>
+              <td>MODNet Portrait Matting (<code>model_uint8.onnx</code>)</td>
+              <td>Vendored locally in <code>vendor/models/modnet_uint8.onnx</code> (<a href="https://huggingface.co/Xenova/modnet/resolve/main/onnx/model_uint8.onnx" rel="noopener">Xenova/modnet ↗</a>)</td>
+              <td>6.3 MB</td>
+              <td>Apache-2.0 (<code>vendor/models/MODNET-LICENSE.txt</code>)</td>
+            </tr>
+            <tr>
+              <td>Depth Anything V2 Small (<code>model_q4f16.onnx</code>, optional on-demand)</td>
+              <td><code>https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_q4f16.onnx</code></td>
+              <td>19.1 MB</td>
+              <td>Apache-2.0 (HF model card verified)</td>
+            </tr>
+            <tr>
+              <td>ORMBG General Subject (<code>model_uint8.onnx</code>, optional on-demand)</td>
+              <td><code>https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_uint8.onnx</code></td>
+              <td>44.3 MB</td>
+              <td>Apache-2.0 (HF model card verified)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Color Science Formulas &amp; Verification</h2>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Transform</th>
+              <th>Basis</th>
+              <th>Verification Flag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>sRGB / Display P3 EOTF &amp; Bradford D65→D50 ICC matrices</td>
+              <td>IEC 61966-2-1, Apple Display P3 chromaticities, ICC v2.4 specification</td>
+              <td>Verified mathematically</td>
+            </tr>
+            <tr>
+              <td>Sony S-Log3 &amp; S-Gamut3.Cine → Rec.709 / BT.2020</td>
+              <td>Sony Technical Summary for S-Gamut3.Cine/S-Log3 (official piecewise log formula &amp; chromaticity primaries)</td>
+              <td>Verified round-trip &lt; 1e-6</td>
+            </tr>
+            <tr>
+              <td>Sony S-Cinetone → Rec.709</td>
+              <td>Proprietary Sony look; parametric approximation of softened highlight knee</td>
+              <td><strong>VERIFY</strong> (Sony does not publish closed-form formula)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="doc-card">
+        <h2 style="margin-top:0;">How the S-Log3 &rarr; Rec.709 LUT is built</h2>
+        <p>The LUT decodes S-Log3 with Sony's published formula, converts S-Gamut3.Cine to the output gamut, then applies three look decisions you should know about before using it on a Rec.709 timeline in DaVinci Resolve:</p>
+        <ul>
+          <li><strong>+0.2 stop lift:</strong> scene-linear light is multiplied by 1.15 (a gentle brightening).</li>
+          <li><strong>Highlight roll-off:</strong> values above a knee are compressed smoothly instead of clipped, so S-Log3 highlights above diffuse white are kept.</li>
+          <li><strong>sRGB output curve:</strong> the result is encoded with the sRGB curve (close to gamma 2.2), not BT.709 or BT.1886 gamma 2.4. On a Gamma 2.4 timeline it will look a little brighter and lower in contrast than a strict colorimetric conversion.</li>
+        </ul>
+        <p>For a strict, unlifted conversion, use Resolve's own Color Space Transform. The "Natural (Neutral)" look on ordinary sRGB or Rec.709 input is an exact identity: it changes nothing until you move a control.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="../about.html">About &amp; Honest Status</a></span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>

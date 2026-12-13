@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Honest Status — Retouch Room</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="./index.html">
+          <img src="./assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-sm" href="./index.html">Open App</a>
+        <a class="btn btn-sm" href="./docs/index.html">Guide &amp; Docs</a>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="doc-card">
+        <h1 style="margin-top:0;">About Retouch Room</h1>
+        <p><strong>A personal project by Jamie Li, built with AI assistance. It runs entirely in your browser; your photos and footage never leave your device.</strong></p>
+        <p>Retouch Room combines a calm selective photo darkroom (one-click Subject, Sky, Foreground, Ground, Gradient, and Brightness masks with brush refinement and 67 MP tiled export) with a Look Lab mode that matches reference shots and exports 33-point and 65-point <code>.cube</code> 3D LUTs for DaVinci Resolve Studio.</p>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Privacy &amp; Architecture</h2>
+        <ul>
+          <li>Zero server uploads, zero analytics, zero cookies, and zero third-party runtime scripts.</li>
+          <li>Every edit is non-destructive and autosaved locally to your browser's IndexedDB.</li>
+          <li>Exported JPEG, PNG, and 16-bit TIFF files embed accurate sRGB or Display P3 ICC profiles and strip GPS location tags by default.</li>
+          <li>Installable as an offline PWA; runtime ONNX Runtime Web, LibRaw WASM, and MODNet (6.6 MB) are vendored locally so core masking works with no internet connection.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Honest Status &amp; Limits</h2>
+        <p>Full test metrics are published in <a href="./docs/benchmarks.html">Benchmarks &amp; Tests</a> and <a href="./docs/ux-audit.html">UX Audit</a>.</p>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Area / Feature</th>
+              <th>Status</th>
+              <th>Notes &amp; Verified Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Color math, S-Log3/S-Gamut3.Cine → Rec.709, .cube 3D LUT &amp; ICC/TIFF/JPEG metadata</td>
+              <td><strong>Tested on synthetic data</strong></td>
+              <td>Verified in unit &amp; round-trip tests (CIEDE2000, S-Log3 exact inverse, ICC tag alignment, 16-bit TIFF strip encoding).</td>
+            </tr>
+            <tr>
+              <td>67 MP (9504×6336) tiled export pipeline</td>
+              <td><strong>Tested on synthetic data</strong></td>
+              <td>Measured in headless Chromium using a synthetic 9504×6336 test image through the 512×512 tiled Web Worker.</td>
+            </tr>
+            <tr>
+              <td>Selective masks (Sky, Subject, Foreground, Ground, Gradient, Brightness + Brush)</td>
+              <td><strong>Tested on synthetic data</strong></td>
+              <td>IoU measured against synthetic ground-truth scenes; MODNet &amp; Depth-Anything-V2 verified in headless Chromium WASM.</td>
+            </tr>
+            <tr>
+              <td>Real Sony <code>ILCE-7RM6</code> ARW, Apple HEIC &amp; Safari/Windows RTX 4070 Ti GPU</td>
+              <td><strong>Untested here</strong></td>
+              <td>No physical a7R VI ARW file, Safari browser, or hardware WebGPU GPU was present in this headless Chromium environment; ARW TIFF parser &amp; LibRaw DNG decode were verified on synthetic files.</td>
+            </tr>
+            <tr>
+              <td>Full Sony ARW WebAssembly decode &amp; 10-bit 4:2:2 video clip preview</td>
+              <td><strong>Experimental</strong></td>
+              <td>LibRaw 0.22.1 WASM decodes uncompressed/standard DNGs but may reject newer Sony ARW compression; browsers generally reject 10-bit 4:2:2 XAVC clips. Both fall back cleanly with step-by-step instructions.</td>
+            </tr>
+            <tr>
+              <td>Selective masks on real photographs, and 6 MP and 67 MP exports of real JPEG files</td>
+              <td><strong>Tested on real JPEG files</strong></td>
+              <td>Tried on two real photographs and on a 6 MP and a 67 MP JPEG; exports checked in other software for size, EXIF, GPS removal and ICC profile. Masks are soft and automatic; refine with the brush.</td>
+            </tr>
+            <tr>
+              <td>Optional Depth Anything V2 / ORMBG downloads from Hugging Face</td>
+              <td><strong>Untested here</strong></td>
+              <td>These are fetched on demand and could not be reached from the test environment. If a download fails, the app says so and the built-in masks keep working.</td>
+            </tr>
+            <tr>
+              <td>Sony S-Cinetone → Rec.709 inverse curve</td>
+              <td><strong>Experimental [VERIFY]</strong></td>
+              <td>Sony does not publish a closed-form S-Cinetone formula; curve is marked <code>[VERIFY]</code> in UI and docs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Retouch Room · Jamie Li</span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>

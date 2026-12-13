@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Retouch Room">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14171D" stroke="#2D333E" stroke-width="2"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#E2A04C" stroke-width="4.5"/>
+  <path d="M23 41 A13 13 0 0 1 41 23 Z" fill="#F2CC8A"/>
+  <path d="M41 23 A13 13 0 0 1 23 41 Z" fill="#3D4859"/>
+</svg>

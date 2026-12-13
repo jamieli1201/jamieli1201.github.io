@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Here Guide — Retouch Room</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room Docs</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-sm" href="../index.html">Open App</a>
+        <a class="btn btn-sm" href="./ux-audit.html">UX Audit</a>
+        <a class="btn btn-sm" href="./benchmarks.html">Benchmarks</a>
+        <a class="btn btn-sm" href="./models.html">Models &amp; Licenses</a>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="doc-card">
+        <h1 style="margin-top:0;">Start Here (2-Minute Guide)</h1>
+        <p>Retouch Room is designed so you never have to read a manual first, but if you want the full workflow at a glance:</p>
+        <ol>
+          <li><strong>Drop a photo or click Try Sample Photo:</strong> Retouch Room automatically runs a fast tone &amp; balance check and applies a gentle Smart Start (with a one-click <strong>Undo Auto</strong> button).</li>
+          <li><strong>Select an area in one click:</strong> Click <strong>Subject</strong>, <strong>Sky</strong>, <strong>Foreground</strong>, <strong>Ground</strong>, <strong>Gradient</strong>, or <strong>Brightness</strong>. An amber flash shows what is selected. Drag the 6 plain-language sliders to shape light and color just on that region.</li>
+          <li><strong>Refine if needed:</strong> Click <strong>Brush +</strong> or <strong>Erase −</strong> to paint directly on your canvas, or hover/hold <strong>Peek</strong> next to any slider to compare just that change.</li>
+          <li><strong>Look &amp; LUT mode:</strong> Switch to <strong>Look &amp; LUT</strong> at the top to convert Sony <strong>S-Log3 / S-Gamut3.Cine</strong> to Rec.709, match a reference photo, inspect the annotated Waveform &amp; Vectorscope, and export a 33-point or 65-point <code>.cube</code> LUT for DaVinci Resolve Studio.</li>
+          <li><strong>Export safely:</strong> Click <strong>Export</strong> for full-resolution color-managed JPEG, PNG, or 16-bit TIFF. GPS location tags are removed by default.</li>
+        </ol>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Sony a7R VI (ILCE-7RM6) RAW Workflow</h2>
+        <p>When you drop an <code>.ARW</code> file, Retouch Room reads its TIFF/IFD structure immediately so you see the full embedded JPEG preview and EXIF metadata in milliseconds ("Preview Quality"). In the background, it attempts LibRaw WebAssembly decoding.</p>
+        <p>If your camera's ARW compression isn't supported yet by LibRaw 0.22.1 in the browser, you can get full 16-bit linear quality in under a minute:</p>
+        <ol>
+          <li>Open free <strong>Adobe DNG Converter</strong> on Mac or Windows.</li>
+          <li>Convert your ARW folder (Lossless or Uncompressed DNG).</li>
+          <li>Drop the <code>.dng</code> file into Retouch Room.</li>
+        </ol>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Optional Keyboard Shortcuts</h2>
+        <table class="doc-table">
+          <tbody>
+            <tr><td><code>Space</code> (hold)</td><td>Compare original vs edited photo</td></tr>
+            <tr><td><code>Cmd/Ctrl + Z</code></td><td>Undo last edit</td></tr>
+            <tr><td><code>Cmd/Ctrl + Shift + Z</code></td><td>Redo edit</td></tr>
+            <tr><td><code>1</code> / <code>2</code></td><td>Switch between Retouch and Look &amp; LUT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="../about.html">About &amp; Honest Status</a></span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UX Audit — Retouch Room</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room Docs</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-sm" href="../index.html">Open App</a>
+        <a class="btn btn-sm" href="./index.html">Start Here</a>
+        <a class="btn btn-sm" href="./benchmarks.html">Benchmarks</a>
+        <a class="btn btn-sm" href="./models.html">Models &amp; Licenses</a>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="doc-card">
+        <h1 style="margin-top:0;">Scripted Headless Chromium UX Audit</h1>
+        <p>Measured end-to-end via automated Chrome DevTools Protocol (<code>source/tests/run_all_tests.py</code>) on headless Chromium 159 at 1440×900 desktop and 390×844 mobile viewports.</p>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Common User Task (from loaded or start state)</th>
+              <th>Visible Default Controls</th>
+              <th>Interactions / Clicks</th>
+              <th>Seconds to First Result</th>
+            </tr>
+          </thead>
+          <tbody id="ux-task-rows">
+            <tr><td>1. Open sample &amp; Smart Auto Balance</td><td>7 (Auto Balance + 6 plain-language sliders)</td><td>1</td><td>0.43 s</td></tr>
+            <tr><td>2. Select Sky &amp; adjust Warm or cool</td><td>7</td><td>2</td><td>0.12 s</td></tr>
+            <tr><td>3. Select Subject &amp; brighten</td><td>7</td><td>2</td><td>1.11 s</td></tr>
+            <tr><td>4. Compare Before / After (Split View)</td><td>7</td><td>1</td><td>0.01 s</td></tr>
+            <tr><td>5. Export full-resolution photo</td><td>7</td><td>2</td><td>1.20 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-card">
+        <p style="margin-top:0;">"Visible default controls" counts the editing controls: Auto Balance plus six sliders. The area chooser (Whole Photo, Subject, Sky, and so on), the per-slider Peek and Reset buttons, and the Compare buttons sit beside them. Timings depend on the machine; a re-run on a 2-core CPU-only machine gave 0.8 s, 0.3 s, 4.8 s, 0.01 s and 2.0 s for tasks 1 to 5.</p>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Walkthrough &amp; Ergonomics Verification</h2>
+        <ul>
+          <li><strong>3-Step First-Run Walkthrough:</strong> Verified visible on initial sample load (<code>shownFirstRun: true</code>), advances through all 3 steps, completes cleanly, and remains hidden after page reload (<code>neverShownAgainOnReload: true</code>).</li>
+          <li><strong>Progressive Disclosure:</strong> Strictly 7 visible editing controls on the default screen (<code>Auto Balance</code>, <code>Overall brightness</code>, <code>Brighten shadows</code>, <code>Save bright areas</code>, <code>Warm or cool</code>, <code>Color richness</code>, <code>Crisp detail</code>); advanced tone, noise/sharpen, mask refine, AI model downloads, and history/EXIF live inside collapsed <code>More</code> panels.</li>
+          <li><strong>Typography &amp; Layout Audit:</strong> 23 visible interactive/text elements checked on initial load — 0 elements below 14 px. Mobile width (390×844) verified with zero horizontal overflow.</li>
+          <li><strong>Safety &amp; Autosave:</strong> Reloading after edits displays the IndexedDB <code>Restore</code> banner and restores the non-destructive state cleanly.</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="../about.html">About &amp; Honest Status</a></span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>

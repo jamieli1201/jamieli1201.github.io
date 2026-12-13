@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test &amp; Benchmark Report — Retouch Room</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon.svg" alt="" width="28" height="28">
+          <span>Retouch Room Docs</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-sm" href="../index.html">Open App</a>
+        <a class="btn btn-sm" href="./index.html">Start Here</a>
+        <a class="btn btn-sm" href="./ux-audit.html">UX Audit</a>
+        <a class="btn btn-sm" href="./models.html">Models &amp; Licenses</a>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="doc-card">
+        <h1 style="margin-top:0;">Automated Unit, Image-Quality &amp; 67 MP Benchmark Report</h1>
+        <p>All tests below execute directly inside headless Chromium 159 (<code>source/tests/suite.html</code> via <code>source/tests/run_all_tests.py</code>) against synthetic ground-truth data. Real Sony a7R VI <code>.ARW</code> files, Safari, and hardware WebGPU GPUs were not available in this test environment and are marked untested on <a href="../about.html">About &amp; Status</a>.</p>
+
+        <h2>1. Color Science, LUT &amp; Container Unit Tests (20 / 20 Passed)</h2>
+        <table class="doc-table">
+          <thead>
+            <tr><th>Test Case</th><th>Result</th><th>Measured Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>sRGB EOTF roundtrip</td><td>PASS</td><td>max error = <code>1.11e-16</code></td></tr>
+            <tr><td>Sony S-Log3 18% grey code &amp; exact inverse roundtrip</td><td>PASS</td><td>18% grey = <code>420.0000</code>; max error = <code>8.88e-15</code></td></tr>
+            <tr><td>Sony S-Gamut3.Cine D65 white preservation</td><td>PASS</td><td>max error = <code>4.44e-16</code></td></tr>
+            <tr><td>Oklab forward/inverse roundtrip</td><td>PASS</td><td>max error = <code>4.00e-15</code></td></tr>
+            <tr><td>33-pt &amp; 65-pt <code>.cube</code> LUT build/parse + trilinear roundtrip</td><td>PASS</td><td>mean ΔE₂₀₀₀ = <code>0.015</code>, max = <code>0.278</code></td></tr>
+            <tr><td>Neutral ("Natural") look is an identity LUT on sRGB input</td><td>PASS</td><td>max error = <code>1.66e-04</code> (white stays white)</td></tr>
+            <tr><td>Display P3 ICC v2.4 profile binary structure</td><td>PASS</td><td><code>acsp</code> magic verified, <code>2144 bytes</code></td></tr>
+            <tr><td>Synthetic Sony <code>ILCE-7RM6</code> ARW TIFF parser &amp; GPS strip</td><td>PASS</td><td>Extracts model, ISO 400, embedded JPEG; exported JPEG strips GPS while keeping EXIF</td></tr>
+            <tr><td>16-bit RGB TIFF strip encoder</td><td>PASS</td><td>Valid II* header + embedded ICC tag 34675</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">2. Synthetic Ground-Truth Image Quality Benchmarks</h2>
+        <table class="doc-table">
+          <thead>
+            <tr><th>Metric</th><th>Dataset</th><th>Measured Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sky Mask IoU</td><td>Synthetic Tibet Alpine scene (384×256 ground-truth labels)</td><td><strong>0.998</strong> (Horizon Connectivity + Guided Filter)</td></tr>
+            <tr><td>Ground Mask IoU</td><td>Synthetic Tibet Alpine scene</td><td><strong>0.863</strong> (Bottom-Plane Terrain + Guided Filter)</td></tr>
+            <tr><td>Foreground Mask IoU</td><td>Synthetic Tibet Alpine scene</td><td><strong>0.767</strong> (Spatial Focus + Guided Filter)</td></tr>
+            <tr><td>Subject Mask IoU</td><td>Synthetic Tibet Alpine scene</td><td><strong>0.638</strong> (Lab Saliency + Guided Filter)</td></tr>
+            <tr><td>Bilateral Denoise PSNR (strength 75%)</td><td>Synthetic noisy RGB ramp</td><td><strong>26.91 dB → 30.95 dB</strong> (+4.04 dB)</td></tr>
+            <tr><td>3-Zone Oklab Look Match</td><td>Synthetic reference grade (+28 warmth, +22 contrast, +0.25 EV)</td><td>Mean ΔE₂₀₀₀ <strong>3.41 → 0.50</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">3. 67 MP Tiled Export Stress Test (10000 × 6700)</h2>
+        <table class="doc-table">
+          <tbody>
+            <tr><th>Input Dimensions</th><td><code>10000 × 6700</code> (67.0 MP; exceeds 9504×6336)</td></tr>
+            <tr><th>Pipeline</th><td>512×512 tiles in <code>exportWorker.js</code> with Sky mask layer, global grade, P3 ICC + sanitized EXIF</td></tr>
+            <tr><th>Wall-Clock Time</th><td><strong>12.3 s</strong> in headless Chromium (CPU worker)</td></tr>
+            <tr><th>JS Heap / Peak Browser RSS</th><td>JS Heap: <code>88 MB → 6 MB</code> after worker completion; Peak Chrome Process Tree RSS: <code>2.09 GB</code> (cleanly survives 4 GB tab limit)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="doc-card">
+        <h2 style="margin-top:0;">4. Re-run on a second machine</h2>
+        <p>The same suite was re-run on a 2-core, CPU-only Linux machine (software WebGL, no GPU) with headless Chrome. All 20 tests passed and every image-quality number above reproduced exactly. Timings are slower than on a Mac with a GPU, as expected:</p>
+        <table class="doc-table">
+          <tbody>
+            <tr><th>67 MP tiled export (suite, 10000 × 6700)</th><td>about 28 to 30 s (CPU worker); peak Chrome RSS about 2.1 GB</td></tr>
+            <tr><th>Real 9504 × 6336 JPEG, Sky edit, JPEG export</th><td>25.5 s; peak Chrome RSS about 1.7 GB; output has the same dimensions, an embedded ICC profile, and no GPS</td></tr>
+            <tr><th>UX audit tasks 1 to 5</th><td>0.8 s, 0.3 s, 4.8 s, 0.01 s, 2.0 s (the Subject mask runs the bundled MODNet model on the CPU here)</td></tr>
+          </tbody>
+        </table>
+        <p>JPEG, PNG and 16-bit TIFF exports were opened with independent tools (Pillow, OpenCV, tifffile) and checked for size, EXIF make and model, GPS removal, and ICC profile. Selective masks were also tried on two real photographs, not only the synthetic scene; the Sky, Subject, Foreground and Ground masks each changed the expected parts of the image, but they are soft, automatic masks, so refine them with the brush when the edge matters.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="../about.html">About &amp; Honest Status</a></span>
+      <span><a href="https://github.com/jamieli1201/jamieli1201.github.io/tree/main/retouch-room" rel="noopener">Source on GitHub ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* Retouch Room — Centralized Design Tokens
+ * Every color, font, spacing, radius, and shadow value lives here.
+ * Another assistant can completely restyle the app and docs by editing this file alone.
+ * Minimum readable UI text is 14px (--text-sm / --text-base) for effortless legibility.
+ */
+
+:root,
+[data-theme="dark"] {
+  /* Core Darkroom Surfaces */
+  --bg: #101216;
+  --bg-canvas: #0B0D10;
+  --surface: #171A20;
+  --surface-2: #1F232B;
+  --surface-3: #282D37;
+  --surface-glass: rgba(23, 26, 32, 0.90);
+
+  /* Typography Ink & Contrast (WCAG AA/AAA) */
+  --ink: #F2F4F8;
+  --ink-2: #C2C8D4;
+  --ink-muted: #9AA2B2;
+  --hairline: rgba(255, 255, 255, 0.11);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+
+  /* Single Primary Accent: Safelight Amber */
+  --accent: #E2A04C;
+  --accent-hover: #EEB162;
+  --accent-soft: rgba(226, 160, 76, 0.16);
+  --accent-ink: #101216;
+
+  /* Semantic Feedback */
+  --good: #4EC48E;
+  --good-soft: rgba(78, 196, 142, 0.14);
+  --warn: #E89652;
+  --warn-soft: rgba(232, 150, 82, 0.16);
+  --danger: #EE6F6A;
+  --danger-soft: rgba(238, 111, 106, 0.16);
+  --mask-overlay: rgba(226, 160, 76, 0.44);
+  --mask-stroke: #F5C37C;
+  --scrim: rgba(7, 9, 12, 0.72);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type Scale (Strict >= 14px for UI readability) */
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: clamp(26px, 3vw, 34px);
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* 8px Spacing Grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  /* Geometry & Depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.48);
+
+  /* Layout & Touch Targets */
+  --topbar-h: 64px;
+  --inspector-w: 368px;
+  --touch-min: 44px;
+  --slider-track-h: 6px;
+  --slider-thumb-sz: 20px;
+  --focus-ring: 0 0 0 3px rgba(226, 160, 76, 0.45);
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Color Chips & Scope Pens */
+  --scope-luma: #DCE3EE;
+  --scope-skin: #E2A04C;
+  --scope-clip: #EE6F6A;
+  --scope-grid: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="light"] {
+  --bg: #F3F4F6;
+  --bg-canvas: #E6E8ED;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F5;
+  --surface-3: #E4E7EC;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+
+  --ink: #14171F;
+  --ink-2: #3A4252;
+  --ink-muted: #566074;
+  --hairline: rgba(20, 23, 31, 0.12);
+  --hairline-strong: rgba(20, 23, 31, 0.24);
+
+  --accent: #9C5A08;
+  --accent-hover: #824904;
+  --accent-soft: rgba(156, 90, 8, 0.12);
+  --accent-ink: #FFFFFF;
+
+  --good: #1A7A4C;
+  --good-soft: rgba(26, 122, 76, 0.12);
+  --warn: #A8520A;
+  --warn-soft: rgba(168, 82, 10, 0.12);
+  --danger: #B92621;
+  --danger-soft: rgba(185, 38, 33, 0.12);
+  --mask-overlay: rgba(180, 104, 12, 0.36);
+  --mask-stroke: #9C5A08;
+  --scrim: rgba(20, 23, 31, 0.56);
+
+  --shadow-sm: 0 2px 8px rgba(20, 23, 31, 0.08);
+  --shadow-lg: 0 16px 36px rgba(20, 23, 31, 0.16);
+  --focus-ring: 0 0 0 3px rgba(156, 90, 8, 0.35);
+
+  --scope-luma: #1E2430;
+  --scope-skin: #9C5A08;
+  --scope-clip: #B92621;
+  --scope-grid: rgba(20, 23, 31, 0.18);
+}
